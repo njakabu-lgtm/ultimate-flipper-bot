@@ -1,0 +1,29 @@
+Kanha wants two major updates pushed together: 
+1. A pure, continuous Stop-and-Reverse loop (no OFI signals, wider trail, dynamic lot sizing).
+2. GitHub Actions caching to drop startup time from 8 minutes to under 1 minute.
+
+PHASE 1: PURE FLIP LOOP ENGINE (core/engine.py & config.py)
+- Delete the OFI entry logic. 
+- When the bot is idle, immediately open a trade in the direction of the current 1-minute momentum (or default to BUY).
+- Set `GOLD_TRAILING_POINTS = 100`. Remove the OCO straddle completely.
+- Once in a trade, it does NOT need a new signal to flip. The trailing stop IS the exit. When the SL hits, it instantly opens the reverse trade.
+
+PHASE 2: DYNAMIC LOT SIZING (core/risk.py)
+- Remove fixed lot sizes.
+- Implement `calculate_dynamic_lot(account_balance, trail_distance_points, risk_percent=2.0)`.
+- Formula: `risk_money = account_balance * (risk_percent / 100)`. `lot_size = risk_money / (trail_distance_points * tick_value)`.
+- Clamp the result strictly between broker's `volume_min` and `volume_max`. If math says 0.008, trade 0.01 (minimum).
+
+PHASE 3: GITHUB ACTIONS CACHING (.github/workflows/mt5_bot.yml)
+- Add `actions/cache@v4` for the MT5 terminal directory:
+  Paths: 
+  - C:\Program Files\MetaTrader 5
+  - C:\Users\runneradmin\AppData\Roaming\MetaQuotes
+  Key: mt5-terminal-v1-${{ runner.os }}
+- Wrap the "Install MT5" PowerShell step with `if: steps.cache-mt5.outputs.cache-hit != 'true'`.
+- Add `cache: 'pip'` to the `actions/setup-python@v5` step.
+
+PHASE 4: EXECUTE
+- Rewrite the core loop, update the tests for the new flip/trail logic.
+- Update the workflow YAML for caching.
+- Commit with "feat: pure flip loop, dynamic sizing, and github actions caching" and push to main.

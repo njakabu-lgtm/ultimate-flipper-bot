@@ -1,0 +1,5 @@
+# LightGBM text boosters index their trees by byte offset, so a Windows
+# checkout must not rewrite LF as CRLF or the parser aborts on load.
+*.txt -text
+*.pkl binary
+*.apk binary

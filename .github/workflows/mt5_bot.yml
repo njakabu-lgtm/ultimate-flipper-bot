@@ -1,0 +1,683 @@
+name: MT5 Flipper Bot
+
+# Rolling 5-hour continuous stream plus manual dispatch from the dashboard.
+# Scheduled runs use repository secrets and the DRY_RUN repository variable.
+# Manual runs can pass credentials as inputs, but inputs are NOT secret in
+# GitHub's event payload. Use repository secrets for a real account.
+on:
+  # Rolling 5-hour stream blocks.  Each block runs continuously, and the next
+  # scheduled block replaces it.  This is the maximum practical continuous
+  # execution on a GitHub-hosted Windows runner.
+  schedule:
+    - cron: "0 */5 * * *"
+  workflow_dispatch:
+    inputs:
+      mt5_login:
+        description: "MT5 login (blank = repository secret)"
+        required: false
+        type: string
+      mt5_password:
+        description: "MT5 password (blank = repository secret)"
+        required: false
+        type: string
+      mt5_server:
+        description: "MT5 server (blank = repository secret)"
+        required: false
+        type: string
+      symbols:
+        description: "Comma-separated symbols (blank = repository SYMBOLS variable)"
+        required: false
+        default: ""
+        type: string
+      profile:
+        description: "Direction profile: swing, institutional, scalp (blank = repository variable)"
+        required: false
+        default: ""
+        type: string
+      dry_run:
+        description: "Dry run (no orders)"
+        required: true
+        default: "false"
+        type: choice
+        options:
+          - "true"
+          - "false"
+      action:
+        description: "Trade, verify MT5 login, or flatten the account"
+        required: true
+        default: "trade"
+        type: choice
+        options:
+          - trade
+          - check
+          - inspect
+          - flatten
+      rsi_oversold:
+        description: "Optional RSI oversold override (blank = 30)"
+        required: false
+        type: string
+      rsi_overbought:
+        description: "Optional RSI overbought override (blank = 70)"
+        required: false
+        type: string
+      max_seconds:
+        description: "Continuous run seconds (default 20400 = 5h40m)"
+        required: false
+        default: "20400"
+        type: string
+
+concurrency:
+  group: mt5-flipper-${{ github.ref }}
+  # A manual restart or the next 5-hour block replaces the current stream.
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  flip:
+    # Emergency brake: set the BOT_ENABLED repository variable to "false" to
+    # idle every scheduled and dispatched run without touching the workflow.
+    if: vars.BOT_ENABLED != 'false'
+    runs-on: windows-latest
+    timeout-minutes: 360
+
+    env:
+      PYTHONUNBUFFERED: "1"
+      MT5_TIMEOUT_MS: "60000"
+      MT5_CONNECT_RETRIES: "3"
+      MT5_PORTABLE: "false"
+      MT5_PATH: 'C:\Program Files\XMGlobalKE MT5 Terminal\terminal64.exe'
+      STATE_FILE: "state.json"
+      LOG_FILE: "logs/flipper.log"
+      LOG_LEVEL: "INFO"
+      LOOP_INTERVAL: ${{ vars.LOOP_INTERVAL || '2' }}
+      MAX_SECONDS: ${{ inputs.max_seconds || vars.MAX_SECONDS || '20400' }}
+      FLIP_HANDOFF_SECONDS: ${{ vars.FLIP_HANDOFF_SECONDS || '600' }}
+      STATE_SYNC_INTERVAL: ${{ vars.STATE_SYNC_INTERVAL || '300' }}
+      ACTION: ${{ inputs.action || 'trade' }}
+      DRY_RUN: ${{ inputs.dry_run || vars.DRY_RUN || 'false' }}
+      SYMBOLS: ${{ inputs.symbols || vars.SYMBOLS || 'GOLD' }}
+      ENGINE: ${{ vars.ENGINE || 'flip' }}
+      TIMEFRAME: ${{ vars.TIMEFRAME || 'M1' }}
+      TIMEFRAMES: ${{ vars.TIMEFRAMES || 'M1' }}
+      OFI_THRESHOLD: ${{ vars.OFI_THRESHOLD || '0.4' }}
+      OFI_DEPTH: ${{ vars.OFI_DEPTH || '5' }}
+      OFI_ENTRY_BUFFER_POINTS: ${{ vars.OFI_ENTRY_BUFFER_POINTS || '50' }}
+      OFI_PENDING_TTL: ${{ vars.OFI_PENDING_TTL || '300' }}
+      OFI_TICK_FALLBACK: ${{ vars.OFI_TICK_FALLBACK || 'true' }}
+      OFI_TICK_THRESHOLD: ${{ vars.OFI_TICK_THRESHOLD || '0.01' }}
+      OFI_TICK_COUNT: ${{ vars.OFI_TICK_COUNT || '500' }}
+      OFI_TICK_WINDOW_MINUTES: ${{ vars.OFI_TICK_WINDOW_MINUTES || '30' }}
+      AI_ENABLED: ${{ vars.AI_ENABLED || 'true' }}
+      AI_INTERVAL_MS: ${{ vars.AI_INTERVAL_MS || '500' }}
+      AI_WINDOW: ${{ vars.AI_WINDOW || '50' }}
+      AI_CANDLE_WINDOW: ${{ vars.AI_CANDLE_WINDOW || '240' }}
+      AI_BUY_THRESHOLD: ${{ vars.AI_BUY_THRESHOLD || '0.52' }}
+      AI_SELL_THRESHOLD: ${{ vars.AI_SELL_THRESHOLD || '0.48' }}
+      AI_ENTROPY_LIMIT: ${{ vars.AI_ENTROPY_LIMIT || '0.90' }}
+      AI_MIN_SAMPLES: ${{ vars.AI_MIN_SAMPLES || '30' }}
+      AI_LEARNING_RATE: ${{ vars.AI_LEARNING_RATE || '0.01' }}
+      AI_MIN_LEARNING_RATE: ${{ vars.AI_MIN_LEARNING_RATE || '0.001' }}
+      AI_WEIGHT_DECAY: ${{ vars.AI_WEIGHT_DECAY || '0.01' }}
+      AI_LABEL_HORIZON: ${{ vars.AI_LABEL_HORIZON || '10' }}
+      STRUCTURE_LOOKBACK: ${{ vars.STRUCTURE_LOOKBACK || '120' }}
+      STRUCTURE_SWING_STRENGTH: ${{ vars.STRUCTURE_SWING_STRENGTH || '2' }}
+      MAX_OPEN_POSITIONS: ${{ vars.MAX_OPEN_POSITIONS || '20' }}
+      TRAILING_DISTANCE_POINTS: ${{ vars.TRAILING_DISTANCE_POINTS || '2000' }}
+      GOLD_TRAILING_POINTS: ${{ vars.GOLD_TRAILING_POINTS || '100' }}
+      FLIP_RISK_PERCENT: ${{ vars.FLIP_RISK_PERCENT || '2.0' }}
+      ATR_MIN_POINTS: ${{ vars.ATR_MIN_POINTS || '60' }}
+      OFI_FLIP_THRESHOLD: ${{ vars.OFI_FLIP_THRESHOLD || '0.05' }}
+      FLIP_COOLDOWN_SECONDS: ${{ vars.FLIP_COOLDOWN_SECONDS || '5' }}
+      FLIP_ATR_STOP_MULT: ${{ vars.FLIP_ATR_STOP_MULT || '1.5' }}
+      FLIP_STOP_COOLDOWN_SECONDS: ${{ vars.FLIP_STOP_COOLDOWN_SECONDS || '300' }}
+      FLIP_OFI_WINDOW: ${{ vars.FLIP_OFI_WINDOW || '10' }}
+      FLIP_OFI_MIN_SAMPLES: ${{ vars.FLIP_OFI_MIN_SAMPLES || '4' }}
+      FLIP_HTF: ${{ vars.FLIP_HTF || 'M5' }}
+      FLIP_HTF2: ${{ vars.FLIP_HTF2 || 'M15' }}
+      FLIP_HTF3: ${{ vars.FLIP_HTF3 || 'H1' }}
+      FLIP_H1_FILTER: ${{ vars.FLIP_H1_FILTER || 'true' }}
+      FLIP_H1_VETO: ${{ vars.FLIP_H1_VETO || 'true' }}
+      FLIP_SESSION_FILTER: ${{ vars.FLIP_SESSION_FILTER || 'true' }}
+      FLIP_TIMEFRAME_CONFIRM_BARS: ${{ vars.FLIP_TIMEFRAME_CONFIRM_BARS || '3' }}
+      FLIP_REQUIRE_HTF2: ${{ vars.FLIP_REQUIRE_HTF2 || 'true' }}
+      FLIP_RANGE_GUARD: ${{ vars.FLIP_RANGE_GUARD || 'true' }}
+      FLIP_MIN_EXTREME_ATR: ${{ vars.FLIP_MIN_EXTREME_ATR || '0.35' }}
+      FLIP_CHOCH_ENABLED: ${{ vars.FLIP_CHOCH_ENABLED || 'true' }}
+      FLIP_CHOCH_BODY_ATR: ${{ vars.FLIP_CHOCH_BODY_ATR || '0.60' }}
+      FLIP_CHOCH_BODY_AVG_MULT: ${{ vars.FLIP_CHOCH_BODY_AVG_MULT || '1.6' }}
+      FLIP_CHOCH_CLOSE_POS: ${{ vars.FLIP_CHOCH_CLOSE_POS || '0.65' }}
+      FLIP_CHOCH_RISK_PERCENT: ${{ vars.FLIP_CHOCH_RISK_PERCENT || '1.0' }}
+      FLIP_CHOCH_COOLDOWN_SECONDS: ${{ vars.FLIP_CHOCH_COOLDOWN_SECONDS || '90' }}
+      FLIP_CHOCH_LOOKBACK: ${{ vars.FLIP_CHOCH_LOOKBACK || '60' }}
+      FLIP_CHOCH_STOP_ATR: ${{ vars.FLIP_CHOCH_STOP_ATR || '1.2' }}
+      FLIP_CHOCH_RESPECT_ENTROPY: ${{ vars.FLIP_CHOCH_RESPECT_ENTROPY || 'true' }}
+      FLIP_STOP_ATR_FLOOR: ${{ vars.FLIP_STOP_ATR_FLOOR || '0.6' }}
+      FLIP_SMC_VETO: ${{ vars.FLIP_SMC_VETO || 'true' }}
+      FLIP_SMC_OB_NEAR_ATR: ${{ vars.FLIP_SMC_OB_NEAR_ATR || '1.0' }}
+      FLIP_SMC_VETO_SCORE: ${{ vars.FLIP_SMC_VETO_SCORE || '1.0' }}
+      FLIP_SCALE_IN_MAX_LEVELS: ${{ vars.FLIP_SCALE_IN_MAX_LEVELS || '10' }}
+      FLIP_SCALE_IN_MIN_AI: ${{ vars.FLIP_SCALE_IN_MIN_AI || '0.35' }}
+      FLIP_BASKET_RISK_CAP_PERCENT: ${{ vars.FLIP_BASKET_RISK_CAP_PERCENT || '2.0' }}
+      FLIP_STRUCTURE_FILTER: ${{ vars.FLIP_STRUCTURE_FILTER || 'true' }}
+      FLIP_FAKE_BREAK_VETO: ${{ vars.FLIP_FAKE_BREAK_VETO || 'true' }}
+      FLIP_STRUCTURE_RISK_MULT: ${{ vars.FLIP_STRUCTURE_RISK_MULT || '1.2' }}
+      FLIP_LOSS_GUARD_SECONDS: ${{ vars.FLIP_LOSS_GUARD_SECONDS || '900' }}
+      DAILY_DRAWDOWN_USE_BALANCE: ${{ vars.DAILY_DRAWDOWN_USE_BALANCE || 'true' }}
+      FLIP_PYRAMID_ATR_MULT: ${{ vars.FLIP_PYRAMID_ATR_MULT || '0.5' }}
+      FLIP_ADD_RISK_PERCENT: ${{ vars.FLIP_ADD_RISK_PERCENT || '0.5' }}
+      FLIP_BASKET_TP_USD: ${{ vars.FLIP_BASKET_TP_USD || '0' }}
+      FLIP_BASKET_TP_MIN_USD: ${{ vars.FLIP_BASKET_TP_MIN_USD || '3' }}
+      FLIP_BASKET_SL_USD: ${{ vars.FLIP_BASKET_SL_USD || '12' }}
+      FLIP_TRAIL_ENABLED: ${{ vars.FLIP_TRAIL_ENABLED || 'true' }}
+      FLIP_ADOPT_EXTERNAL: ${{ vars.FLIP_ADOPT_EXTERNAL || 'true' }}
+      FLIP_PROFILE: ${{ inputs.profile || vars.FLIP_PROFILE || 'swing' }}
+      FLIP_PROFIT_TARGET: ${{ vars.FLIP_PROFIT_TARGET || '0' }}
+      FLIP_SWING_MODEL_DIR: ${{ vars.FLIP_SWING_MODEL_DIR || 'models/ezee' }}
+      FLIP_SWING_TARGET: ${{ vars.FLIP_SWING_TARGET || 'THL_3H' }}
+      FLIP_SWING_CANDLE_TF: ${{ vars.FLIP_SWING_CANDLE_TF || 'M10' }}
+      FLIP_SWING_MIN_PROB: ${{ vars.FLIP_SWING_MIN_PROB || '0.55' }}
+      FLIP_SWING_SL_ATR: ${{ vars.FLIP_SWING_SL_ATR || '1.75' }}
+      FLIP_SWING_TP_ATR: ${{ vars.FLIP_SWING_TP_ATR || '1.75' }}
+      FLIP_SWING_PARTIAL_FRAC: ${{ vars.FLIP_SWING_PARTIAL_FRAC || '0.40' }}
+      FLIP_SWING_PARTIAL_AT: ${{ vars.FLIP_SWING_PARTIAL_AT || '0.35' }}
+      FLIP_SWING_TRAIL_ATR: ${{ vars.FLIP_SWING_TRAIL_ATR || '1.0' }}
+      FLIP_SWING_EXTEND_ATR: ${{ vars.FLIP_SWING_EXTEND_ATR || '3.5' }}
+      FLIP_SWING_RISK_PERCENT: ${{ vars.FLIP_SWING_RISK_PERCENT || '0.5' }}
+      FLIP_SWING_MAX_LEVELS: ${{ vars.FLIP_SWING_MAX_LEVELS || '4' }}
+      FLIP_QUANT_ENABLED: ${{ vars.FLIP_QUANT_ENABLED || 'true' }}
+      FLIP_QUANT_MODEL_DIR: ${{ vars.FLIP_QUANT_MODEL_DIR || 'models/quant' }}
+      FLIP_QUANT_CONTEXT_PATH: ${{ vars.FLIP_QUANT_CONTEXT_PATH || 'data/quant/macro_context.csv' }}
+      FLIP_QUANT_MIN_PROB: ${{ vars.FLIP_QUANT_MIN_PROB || '0.60' }}
+      FLIP_QUANT_A_PLUS_PROB: ${{ vars.FLIP_QUANT_A_PLUS_PROB || '0.85' }}
+      FLIP_QUANT_RISK_PERCENT: ${{ vars.FLIP_QUANT_RISK_PERCENT || '1.5' }}
+      FLIP_QUANT_MAX_RISK_PERCENT: ${{ vars.FLIP_QUANT_MAX_RISK_PERCENT || '2.0' }}
+      FLIP_QUANT_COT_Z: ${{ vars.FLIP_QUANT_COT_Z || '2.0' }}
+      FLIP_QUANT_SAFE_CAPITAL: ${{ vars.FLIP_QUANT_SAFE_CAPITAL || '300' }}
+      FLIP_QUANT_SAFE_SYMBOLS: ${{ vars.FLIP_QUANT_SAFE_SYMBOLS || 'GBPJPY,USDJPY,AUDUSD,NZDUSD,USDCAD,EURGBP' }}
+      FLIP_QUANT_HIGH_VOL_SYMBOLS: ${{ vars.FLIP_QUANT_HIGH_VOL_SYMBOLS || 'XAUUSD,GOLD,NAS100,US100' }}
+      FLIP_INST_WINDOWS: ${{ vars.FLIP_INST_WINDOWS || '13:00-16:00,18:00-21:00' }}
+      FLIP_INST_SLICES: ${{ vars.FLIP_INST_SLICES || '6' }}
+      FLIP_INST_SLICE_MINUTES: ${{ vars.FLIP_INST_SLICE_MINUTES || '20' }}
+      FLIP_INST_SLICE_ATR: ${{ vars.FLIP_INST_SLICE_ATR || '0.25' }}
+      FLIP_INST_STOP_ATR: ${{ vars.FLIP_INST_STOP_ATR || '1.5' }}
+      FLIP_INST_RISK_PERCENT: ${{ vars.FLIP_INST_RISK_PERCENT || '0.5' }}
+      FLIP_INST_MIN_AI: ${{ vars.FLIP_INST_MIN_AI || '0.35' }}
+      FLIP_INST_H1_CONVICTION: ${{ vars.FLIP_INST_H1_CONVICTION || '1.5' }}
+      FLIP_INST_VETO_CONVICTION: ${{ vars.FLIP_INST_VETO_CONVICTION || '1.2' }}
+      FLIP_INST_OVERRIDE_SCALE: ${{ vars.FLIP_INST_OVERRIDE_SCALE || '0.5' }}
+      FLIP_INST_M5_VETO: ${{ vars.FLIP_INST_M5_VETO || 'false' }}
+      FLIP_AI_GATE_SKILL: ${{ vars.FLIP_AI_GATE_SKILL || '0.0' }}
+      FLIP_AI_GATE_LABELS: ${{ vars.FLIP_AI_GATE_LABELS || '300' }}
+      FLIP_ENTRY_MODEL: ${{ vars.FLIP_ENTRY_MODEL || 'ai' }}
+      FLIP_ML_MODEL_PATH: ${{ vars.FLIP_ML_MODEL_PATH || 'models/entry_lgbm.txt' }}
+      FLIP_ML_MIN_PROB: ${{ vars.FLIP_ML_MIN_PROB || '0.60' }}
+      FLIP_AI_ENTRY_MIN_PROB: ${{ vars.FLIP_AI_ENTRY_MIN_PROB || '0.55' }}
+      FLIP_ML_FALLBACK_STRUCTURE: ${{ vars.FLIP_ML_FALLBACK_STRUCTURE || 'false' }}
+      FLIP_SPREAD_RATIO_MAX: ${{ vars.FLIP_SPREAD_RATIO_MAX || '0.35' }}
+      FLIP_BLOCK_HOURS: ${{ vars.FLIP_BLOCK_HOURS || '21,22' }}
+      FLIP_TRADE_DB: ${{ vars.FLIP_TRADE_DB || 'data/flipper.sqlite' }}
+      FLIP_TRAIL_ARM_USD: ${{ vars.FLIP_TRAIL_ARM_USD || '2' }}
+      FLIP_TRAIL_ARM_R: ${{ vars.FLIP_TRAIL_ARM_R || '0.25' }}
+      FLIP_TRAIL_GIVEBACK_USD: ${{ vars.FLIP_TRAIL_GIVEBACK_USD || '1.0' }}
+      FLIP_TRAIL_GIVEBACK_FRAC: ${{ vars.FLIP_TRAIL_GIVEBACK_FRAC || '0.30' }}
+      FLIP_AI_EXIT_ENABLED: ${{ vars.FLIP_AI_EXIT_ENABLED || 'true' }}
+      FLIP_AI_EXIT_MIN_SECONDS: ${{ vars.FLIP_AI_EXIT_MIN_SECONDS || '60' }}
+      FLIP_AI_EXIT_MIN_LOSS_USD: ${{ vars.FLIP_AI_EXIT_MIN_LOSS_USD || '1.5' }}
+      FLIP_AI_EXIT_ENTROPY: ${{ vars.FLIP_AI_EXIT_ENTROPY || '0.65' }}
+      FLIP_AI_EXIT_PROB: ${{ vars.FLIP_AI_EXIT_PROB || '0.72' }}
+      FLIP_AI_EXIT_CONFIRM_SECONDS: ${{ vars.FLIP_AI_EXIT_CONFIRM_SECONDS || '8' }}
+      FLIP_AI_EXIT_REQUIRE_STRUCTURE: ${{ vars.FLIP_AI_EXIT_REQUIRE_STRUCTURE || 'true' }}
+      FLIP_AI_EXIT_COOLDOWN_SECONDS: ${{ vars.FLIP_AI_EXIT_COOLDOWN_SECONDS || '300' }}
+      FLIP_CYCLE_COOLDOWN_SECONDS: ${{ vars.FLIP_CYCLE_COOLDOWN_SECONDS || '20' }}
+      PYRAMID_STEP_POINTS: ${{ vars.PYRAMID_STEP_POINTS || '1000' }}
+      SL_UPDATE_TOLERANCE_POINTS: ${{ vars.SL_UPDATE_TOLERANCE_POINTS || '5' }}
+      REVERSE_PENDING: ${{ vars.REVERSE_PENDING || 'true' }}
+      HISTORY_CANDLES: ${{ vars.HISTORY_CANDLES || '400' }}
+      RSI_PERIOD: ${{ vars.RSI_PERIOD || '7' }}
+      RSI_PROFILE: ${{ vars.RSI_PROFILE || 'M1:7:20:80,M5:9:25:75,M15:9:30:70,M30:14:30:70,H1:14:30:70,H4:14:30:70' }}
+      RSI_SYMBOL_LEVELS: ${{ vars.RSI_SYMBOL_LEVELS || '' }}
+      ATR_PERIOD: ${{ vars.ATR_PERIOD || '14' }}
+      CONFIRM_REVERSAL: ${{ vars.CONFIRM_REVERSAL || 'false' }}
+      TREND_TIMEFRAME: ${{ vars.TREND_TIMEFRAME || 'auto' }}
+      TREND_EMA_PERIOD: ${{ vars.TREND_EMA_PERIOD || '50' }}
+      TRADE_HOURS_UTC: ${{ vars.TRADE_HOURS_UTC || '' }}
+      MAX_BURSTS_PER_DAY: ${{ vars.MAX_BURSTS_PER_DAY || '0' }}
+      BASE_LOT: ${{ vars.BASE_LOT || '0.01' }}
+      MARTINGALE_MULT: ${{ vars.MARTINGALE_MULT || '1.6' }}
+      MAX_LEVELS: ${{ vars.MAX_LEVELS || '6' }}
+      MAX_BASKETS_PER_SYMBOL: ${{ vars.MAX_BASKETS_PER_SYMBOL || '100' }}
+      SIGNAL_RISK_PERCENT: ${{ vars.SIGNAL_RISK_PERCENT || '10' }}
+      BASKET_RISK_ATR: ${{ vars.BASKET_RISK_ATR || '0.75' }}
+      BASKET_TP_LADDER_ATR: ${{ vars.BASKET_TP_LADDER_ATR || '0.10' }}
+      MAX_GLOBAL_VOLUME: ${{ vars.MAX_GLOBAL_VOLUME || '10.0' }}
+      GRID_STEP_ATR: ${{ vars.GRID_STEP_ATR || '0.75' }}
+      BASKET_TP_ATR: ${{ vars.BASKET_TP_ATR || '0.15' }}
+      BASKET_TP_SPREAD_MULT: ${{ vars.BASKET_TP_SPREAD_MULT || '1.5' }}
+      TP_UPDATE_TOLERANCE_POINTS: ${{ vars.TP_UPDATE_TOLERANCE_POINTS || '20' }}
+      SIGNAL_ON_CLOSED_CANDLES: ${{ vars.SIGNAL_ON_CLOSED_CANDLES || 'true' }}
+      RSI_OVERSOLD: ${{ inputs.rsi_oversold || vars.RSI_OVERSOLD || '30' }}
+      RSI_OVERBOUGHT: ${{ inputs.rsi_overbought || vars.RSI_OVERBOUGHT || '70' }}
+      ENTRY_MODE: ${{ vars.ENTRY_MODE || 'signal' }}
+      MAX_DAILY_DRAWDOWN: ${{ vars.MAX_DAILY_DRAWDOWN || '30' }}
+      MAX_TOTAL_VOLUME: ${{ vars.MAX_TOTAL_VOLUME || '0.5' }}
+      MAX_SPREAD_POINTS: ${{ vars.MAX_SPREAD_POINTS || '0' }}
+      DEVIATION: ${{ vars.DEVIATION || '30' }}
+      BREAKER_CLOSE_SCOPE: ${{ vars.BREAKER_CLOSE_SCOPE || 'bot' }}
+      MAGIC: ${{ vars.MAGIC || '20261205' }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Resolve and mask credentials
+        shell: pwsh
+        env:
+          SECRET_LOGIN: ${{ secrets.MT5_LOGIN }}
+          SECRET_PASSWORD: ${{ secrets.MT5_PASSWORD }}
+          SECRET_SERVER: ${{ secrets.MT5_SERVER }}
+        run: |
+          $ErrorActionPreference = "Stop"
+          $event = Get-Content $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json
+          $login = $event.inputs.mt5_login
+          $password = $event.inputs.mt5_password
+          $server = $event.inputs.mt5_server
+
+          if ([string]::IsNullOrWhiteSpace($login)) { $login = $env:SECRET_LOGIN }
+          if ([string]::IsNullOrWhiteSpace($password)) { $password = $env:SECRET_PASSWORD }
+          if ([string]::IsNullOrWhiteSpace($server)) { $server = $env:SECRET_SERVER }
+
+          if ([string]::IsNullOrWhiteSpace($login) -or
+              [string]::IsNullOrWhiteSpace($password) -or
+              [string]::IsNullOrWhiteSpace($server)) {
+            Write-Output "::error::MT5 credentials missing. Set repository secrets MT5_LOGIN, MT5_PASSWORD, MT5_SERVER or dispatch with inputs."
+            exit 1
+          }
+
+          Write-Output "::add-mask::$login"
+          Write-Output "::add-mask::$password"
+          Write-Output "::add-mask::$server"
+          "MT5_LOGIN=$login" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          "MT5_PASSWORD=$password" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          "MT5_SERVER=$server" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install Python dependencies
+        shell: pwsh
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-bot.txt
+
+      - name: Cache MetaTrader 5
+        id: cache-mt5
+        uses: actions/cache@v4
+        with:
+          path: |
+            C:\Program Files\XMGlobalKE MT5 Terminal
+            C:\Program Files\XM Global KE MT5
+            C:\Program Files\XM Global MT5
+            C:\Program Files\XM MT5
+            C:\Program Files\MetaTrader 5
+            C:\Program Files (x86)\XM Global KE MT5
+            C:\Users\runneradmin\AppData\Roaming\MetaQuotes
+          key: mt5-terminal-xmke-v2-${{ runner.os }}
+
+      - name: Install MetaTrader 5
+        if: steps.cache-mt5.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          # Use the XM Global terminal so the XMGlobalKE-MT5 server list
+          # ships with the install. The generic MetaQuotes installer does not
+          # know the broker server on a fresh runner.
+          $url = "https://download.terminal.free/cdn/web/24564/mt5/xmglobalke5setup.exe"
+          $installer = Join-Path $env:RUNNER_TEMP "xmglobalke5setup.exe"
+          Invoke-WebRequest -Uri $url -OutFile $installer -UseBasicParsing
+          Write-Host "Downloaded XM MT5 installer ($((Get-Item $installer).Length) bytes)"
+          Start-Process -FilePath $installer -ArgumentList "/auto" -Wait
+          $deadline = (Get-Date).AddMinutes(5)
+          $path = $null
+          while (-not $path -and (Get-Date) -lt $deadline) {
+            $candidates = Get-ChildItem -Path "C:\Program Files", "C:\Program Files (x86)" -Filter "terminal64.exe" -Recurse -ErrorAction SilentlyContinue |
+              Where-Object { $_.FullName -match "XM|MetaTrader" } |
+              Sort-Object FullName
+            if ($candidates) {
+              $preferred = $candidates | Where-Object { $_.FullName -match "XM" } | Select-Object -First 1
+              if (-not $preferred) { $preferred = $candidates | Select-Object -First 1 }
+              $path = $preferred.FullName
+            }
+            if (-not $path) { Start-Sleep -Seconds 5 }
+          }
+          if (-not $path) {
+            throw "MetaTrader 5 installation failed: terminal64.exe not found"
+          }
+          Get-Process terminal64 -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+          "MT5_PATH=$path" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          Write-Host "MetaTrader 5 installed at $path"
+
+      - name: Locate cached MetaTrader 5
+        if: steps.cache-mt5.outputs.cache-hit == 'true'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $known = @(
+            "C:\Program Files\XMGlobalKE MT5 Terminal\terminal64.exe",
+            "C:\Program Files\XM Global KE MT5\terminal64.exe",
+            "C:\Program Files\XM Global MT5\terminal64.exe",
+            "C:\Program Files\XM MT5\terminal64.exe",
+            "C:\Program Files\MetaTrader 5\terminal64.exe",
+            "C:\Program Files (x86)\XM Global KE MT5\terminal64.exe",
+            "C:\Program Files (x86)\MetaTrader 5\terminal64.exe"
+          )
+          $path = $known | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $path) {
+            $candidates = Get-ChildItem -Path "C:\Program Files", "C:\Program Files (x86)" -Filter "terminal64.exe" -Recurse -ErrorAction SilentlyContinue |
+              Where-Object { $_.FullName -match "XM|MetaTrader" } |
+              Sort-Object FullName
+            if (-not $candidates) {
+              throw "Cached MetaTrader 5 installation not found"
+            }
+            $path = ($candidates | Where-Object { $_.FullName -match "XM" } | Select-Object -First 1).FullName
+            if (-not $path) { $path = $candidates[0].FullName }
+          }
+          Get-Process terminal64 -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+          "MT5_PATH=$path" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          Write-Host "Using cached MetaTrader 5 at $path"
+
+      - name: Save MetaTrader 5 cache
+        if: steps.cache-mt5.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            C:\Program Files\XMGlobalKE MT5 Terminal
+            C:\Program Files\XM Global KE MT5
+            C:\Program Files\XM Global MT5
+            C:\Program Files\XM MT5
+            C:\Program Files\MetaTrader 5
+            C:\Program Files (x86)\XM Global KE MT5
+            C:\Users\runneradmin\AppData\Roaming\MetaQuotes
+          key: mt5-terminal-xmke-v2-${{ runner.os }}
+
+      - name: Configure and start MT5
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $iniDir = "C:\mt5"
+          New-Item -ItemType Directory -Force -Path $iniDir | Out-Null
+          $iniPath = Join-Path $iniDir "start.ini"
+          $iniLines = @(
+            "[Common]",
+            "Login=$env:MT5_LOGIN",
+            "Password=$env:MT5_PASSWORD",
+            "Server=$env:MT5_SERVER",
+            "KeepPrivate=1",
+            "NewsEnable=0",
+            "[Experts]",
+            "AllowLiveTrading=1",
+            "Enabled=1",
+            "Api=0",
+            "Account=0",
+            "Profile=0"
+          )
+          $ini = $iniLines -join "`r`n"
+          [System.IO.File]::WriteAllText($iniPath, $ini, [System.Text.Encoding]::Unicode)
+          Get-Process terminal64,terminal -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+          Start-Sleep -Seconds 3
+          Start-Process -FilePath $env:MT5_PATH -ArgumentList "/config:$iniPath"
+          Start-Sleep -Seconds 5
+          $proc = Get-Process terminal64 -ErrorAction SilentlyContinue
+          if (-not $proc) {
+            Write-Host "::error::MetaTrader process did not stay running"
+            $dataRoot = Join-Path $env:APPDATA "MetaQuotes\Terminal"
+            if (Test-Path $dataRoot) {
+              Get-ChildItem $dataRoot -Directory | ForEach-Object {
+                $logDir = Join-Path $_.FullName "logs"
+                if (Test-Path $logDir) {
+                  Get-ChildItem $logDir -Filter "*.log" | ForEach-Object {
+                    Write-Host "--- $($_.FullName) ---"
+                    Get-Content $_.FullName -Tail 80
+                  }
+                }
+              }
+            }
+            throw "MetaTrader process exited during startup"
+          }
+          Write-Host "MetaTrader process running: PID=$($proc.Id) path=$($proc.Path)"
+          Start-Sleep -Seconds 45
+          $proc = Get-Process terminal64 -ErrorAction SilentlyContinue
+          if (-not $proc) {
+            throw "MetaTrader process exited after startup"
+          }
+          $dataRoot = Join-Path $env:APPDATA "MetaQuotes\Terminal"
+          if (Test-Path $dataRoot) {
+            Get-ChildItem $dataRoot -Directory | ForEach-Object {
+              Write-Host "MT5 data dir: $($_.FullName)"
+              $common = Join-Path $_.FullName "config\common.ini"
+              if (Test-Path $common) {
+                Write-Host "--- common.ini (filtered) ---"
+                Get-Content $common | Where-Object { $_ -match "Python|Community|^\[" } | ForEach-Object {
+                  $_ -replace "(?i)(Password|Login)=.*", '$1=***'
+                }
+              }
+              $logDir = Join-Path $_.FullName "logs"
+              if (Test-Path $logDir) {
+                Get-ChildItem $logDir -Filter "*.log" | ForEach-Object {
+                  Write-Host "--- $($_.Name) (tail) ---"
+                  Get-Content $_.FullName -Tail 30
+                }
+              }
+            }
+          }
+          Write-Host "MetaTrader started. The bot will verify trade_allowed and only toggle Ctrl+E if needed."
+
+      - name: Inspect MT5 symbols
+        if: env.ACTION == 'check'
+        shell: pwsh
+        run: |
+          @'
+          import os
+          from datetime import datetime, timedelta
+          import MetaTrader5 as mt5
+
+          ok = mt5.initialize(
+              path=os.environ.get("MT5_PATH"),
+              login=int(os.environ["MT5_LOGIN"]),
+              password=os.environ["MT5_PASSWORD"],
+              server=os.environ["MT5_SERVER"],
+              timeout=int(os.environ.get("MT5_TIMEOUT_MS", "60000")),
+          )
+          print("initialize", ok, mt5.last_error(), flush=True)
+          if ok:
+              print("symbols_total", mt5.symbols_total(), flush=True)
+              requested = [
+                  item.strip().upper()
+                  for item in os.environ.get("SYMBOLS", "").split(",")
+                  if item.strip()
+              ]
+              probe = list(dict.fromkeys(
+                  requested + ["GOLD", "XAUUSD", "BITCOIN", "BTCUSD"]
+              ))
+              tokens = (
+                  "EURUSD", "GBPUSD", "USDJPY", "USDCHF", "USDCAD",
+                  "AUDUSD", "NZDUSD", "XAU", "GOLD", "BITCOIN", "BTC",
+              )
+              for info in mt5.symbols_get() or []:
+                  upper = info.name.upper()
+                  if any(token in upper for token in tokens):
+                      print(
+                          "CANDIDATE",
+                          info.name,
+                          "|",
+                          getattr(info, "description", ""),
+                          "|",
+                          getattr(info, "path", ""),
+                          flush=True,
+                      )
+              for name in probe:
+                  mt5.symbol_select(name, True)
+                  info = mt5.symbol_info(name)
+                  print(
+                      "LOOKUP",
+                      name,
+                      "found=" + str(bool(info)),
+                      "visible=" + str(getattr(info, "visible", None) if info else None),
+                      flush=True,
+                  )
+                  if not info:
+                      continue
+                  print(
+                      "FIELDS",
+                      name,
+                      "point=" + str(getattr(info, "point", None)),
+                      "digits=" + str(getattr(info, "digits", None)),
+                      "stops_level=" + str(getattr(info, "trade_stops_level", None)),
+                      "freeze_level=" + str(getattr(info, "trade_freeze_level", None)),
+                      "spread=" + str(getattr(info, "spread", None)),
+                      "volume_min=" + str(getattr(info, "volume_min", None)),
+                      "volume_step=" + str(getattr(info, "volume_step", None)),
+                      "trade_mode=" + str(getattr(info, "trade_mode", None)),
+                      flush=True,
+                  )
+                  added = mt5.market_book_add(name)
+                  levels = 0
+                  if added:
+                      raw = mt5.market_book_get(name)
+                      levels = len(raw or [])
+                      mt5.market_book_release(name)
+                  print(
+                      "DOM",
+                      name,
+                      "added=" + str(added),
+                      "levels=" + str(levels),
+                      "last_error=" + str(mt5.last_error()),
+                      flush=True,
+                  )
+                  current = mt5.symbol_info_tick(name)
+                  stamp = getattr(current, "time", 0) if current else 0
+                  if stamp:
+                      start = datetime.fromtimestamp(stamp) - timedelta(minutes=30)
+                      ticks = mt5.copy_ticks_range(
+                          name,
+                          start,
+                          datetime.fromtimestamp(stamp),
+                          mt5.COPY_TICKS_ALL,
+                      )
+                      if ticks is not None and len(ticks) > 500:
+                          ticks = ticks[-500:]
+                      buy = sell = 0.0
+                      prev = None
+                      for row in ticks if ticks is not None else []:
+                          bid = float(row["bid"])
+                          ask = float(row["ask"])
+                          mid = (bid + ask) / 2.0 if bid > 0 and ask > 0 else bid or ask
+                          vol = float(row["volume_real"] or row["volume"] or 1)
+                          flags = int(row["flags"])
+                          if flags & 32:
+                              buy += vol
+                          elif flags & 64:
+                              sell += vol
+                          elif prev is not None and mid > 0:
+                              if mid > prev:
+                                  buy += vol
+                              elif mid < prev:
+                                  sell += vol
+                          if mid > 0:
+                              prev = mid
+                      print(
+                          "TICKFLOW",
+                          name,
+                          "ticks=" + str(len(ticks) if ticks is not None else 0),
+                          "buy=" + str(round(buy, 2)),
+                          "sell=" + str(round(sell, 2)),
+                          "bid=" + str(getattr(current, "bid", None) if current else None),
+                          "ask=" + str(getattr(current, "ask", None) if current else None),
+                          flush=True,
+                      )
+              mt5.shutdown()
+          '@ | Out-File -Encoding utf8 inspect_symbols.py
+          python inspect_symbols.py
+
+      - name: Run flipper
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if ($env:ACTION -eq "check") {
+            python main.py --check
+          } elseif ($env:ACTION -eq "inspect") {
+            python scripts/inspect_symbols.py
+          } elseif ($env:ACTION -eq "flatten") {
+            python main.py --flatten --live
+          } else {
+            $sync = Start-Process -FilePath "python" `
+              -ArgumentList "scripts/state_sync.py" `
+              -PassThru -NoNewWindow
+            try {
+              python main.py --max-seconds $env:MAX_SECONDS
+            } finally {
+              Stop-Process -Id $sync.Id -Force -ErrorAction SilentlyContinue
+            }
+          }
+
+      - name: Persist state
+        if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python scripts/state_sync.py --once
+
+      - name: Upload state and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: flipper-${{ github.run_id }}
+          path: |
+            state.json
+            logs/
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Remove credential file and stop terminal
+        if: always()
+        shell: pwsh
+        run: |
+          Remove-Item -Force "C:\mt5\start.ini" -ErrorAction SilentlyContinue
+          Get-Process terminal64,terminal -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+
+      - name: Restart continuous stream after check
+        if: always() && env.ACTION == 'check' && github.event_name == 'workflow_dispatch'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $body = @{
+            ref = "main"
+            inputs = @{
+              action = "trade"
+              dry_run = "false"
+              symbols = $env:SYMBOLS
+            }
+          } | ConvertTo-Json -Depth 5
+          $headers = @{
+            Authorization = "Bearer $env:GH_TOKEN"
+            Accept = "application/vnd.github+json"
+            "X-GitHub-Api-Version" = "2022-11-28"
+          }
+          $uri = "https://api.github.com/repos/${{ github.repository }}/actions/workflows/mt5_bot.yml/dispatches"
+          try {
+            Invoke-RestMethod -Method Post -Uri $uri -Headers $headers -Body $body -ContentType "application/json"
+            Write-Output "Continuous stream restart dispatched"
+          } catch {
+            Write-Output "::warning::Could not restart continuous stream: $($_.Exception.Message)"
+          }

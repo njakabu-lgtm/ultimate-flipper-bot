@@ -1,0 +1,68 @@
+name: Bot keep alive
+
+# Five-hour block chain: if mt5_bot.yml is idle, dispatch a fresh block.
+# The bot workflow also owns its own 5-hour schedule as a second trigger; the
+# concurrency group makes duplicate dispatches harmless.
+on:
+  schedule:
+    - cron: "0 */5 * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: flipper-keepalive
+  cancel-in-progress: false
+
+jobs:
+  activate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Dispatch bot when idle
+        env:
+          GH_TOKEN: ${{ secrets.BOT_PAT || secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if [ -z "${GH_TOKEN}" ]; then
+            echo "::error::Set the BOT_PAT repository secret (actions:write)."
+            exit 1
+          fi
+
+          api="https://api.github.com/repos/${REPO}/actions/workflows/mt5_bot.yml"
+          headers=(
+            -H "Authorization: Bearer ${GH_TOKEN}"
+            -H "Accept: application/vnd.github+json"
+            -H "X-GitHub-Api-Version: 2022-11-28"
+            -H "User-Agent: ultimate-flipper-keepalive"
+          )
+
+          # Respect the manual kill switch: do nothing while mt5_bot.yml is
+          # disabled in the Actions UI.  Enabling that workflow is the single
+          # switch that turns the 24/7 chain on.
+          state=$(curl -fsS "${headers[@]}" "${api}" | jq -r '.state // "unknown"')
+          if [ "${state}" != "active" ]; then
+            echo "mt5_bot.yml state=${state}; keep-alive is idle"
+            exit 0
+          fi
+
+          in_progress=$(curl -fsS "${headers[@]}" \
+            "${api}/runs?status=in_progress&per_page=1" | jq -r '.total_count // 0')
+          queued=$(curl -fsS "${headers[@]}" \
+            "${api}/runs?status=queued&per_page=1" | jq -r '.total_count // 0')
+
+          if [ "${in_progress}" -gt 0 ] || [ "${queued}" -gt 0 ]; then
+            echo "mt5_bot.yml already active (in_progress=${in_progress}, queued=${queued})"
+            exit 0
+          fi
+
+          echo "mt5_bot.yml is idle; dispatching a fresh block"
+          curl -fsS -X POST "${headers[@]}" \
+            -H "Content-Type: application/json" \
+            -d '{"ref":"main","inputs":{"action":"trade","dry_run":"false"}}' \
+            "https://api.github.com/repos/${REPO}/actions/workflows/mt5_bot.yml/dispatches"
+          echo "dispatched"

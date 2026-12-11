@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b10">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Ultimate Flipper</title>
+<style>
+:root{
+  --bg:#070a0f; --panel:#0d131c; --panel2:#121a25; --line:#1d2837;
+  --txt:#f8fafc; --muted:#8b9bb0; --green:#4ade80; --red:#f87171;
+  --amber:#fbbf24; --blue:#60a5fa; --radius:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,system-ui,sans-serif}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom));min-height:100vh;
+  background:radial-gradient(120% 60% at 50% -10%,#0f1a24 0%,#070a0f 55%)}
+.hidden{display:none!important}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.tiny{font-size:11px}
+
+/* gate */
+.gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px}
+.gate-card{width:100%;max-width:380px;display:flex;flex-direction:column;gap:14px;align-items:stretch}
+.logo{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;
+  background:linear-gradient(145deg,#4ade80,#22c58b);color:#04120a;font-weight:900;font-size:24px;
+  letter-spacing:.02em;box-shadow:0 12px 40px rgba(74,222,128,.22)}
+.gate h1{font-size:24px;margin:8px 0 0;letter-spacing:.12em;font-weight:800}
+.gate p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:700}
+input,select,textarea{width:100%;background:#0b1119;border:1px solid var(--line);border-radius:12px;
+  color:var(--txt);padding:13px 14px;font-size:15px;outline:none;transition:border-color .15s}
+input:focus,select:focus,textarea:focus{border-color:#2f8f63}
+.btn{border:0;border-radius:13px;padding:14px 16px;font-size:13px;font-weight:800;letter-spacing:.1em;
+  cursor:pointer;transition:transform .08s,opacity .15s;user-select:none}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.primary{background:linear-gradient(180deg,#4ade80,#2fbe69);color:#04120a}
+.btn.ghost{background:var(--panel2);color:var(--txt);border:1px solid var(--line)}
+.btn.danger{background:rgba(248,113,113,.12);color:var(--red);border:1px solid rgba(248,113,113,.35)}
+.btn.wide{width:100%}
+.error{color:var(--red);font-size:13px;min-height:18px}
+
+/* shell */
+.app{max-width:720px;margin:0 auto;padding:0 16px}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;
+  padding:calc(12px + env(safe-area-inset-top)) 0 12px;background:rgba(7,10,15,.9);
+  backdrop-filter:blur(14px);border-bottom:1px solid rgba(29,40,55,.6)}
+.mark{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;
+  background:linear-gradient(145deg,#4ade80,#22c58b);color:#04120a;font-weight:900;font-size:14px}
+.brand{flex:1;min-width:0}
+.brand b{display:block;font-size:13px;letter-spacing:.14em}
+.brand span{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;
+  font-size:10px;font-weight:800;letter-spacing:.12em;border:1px solid var(--line);color:var(--muted);
+  background:var(--panel);white-space:nowrap}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--muted)}
+.pill.live{color:var(--green);border-color:rgba(74,222,128,.35);background:rgba(74,222,128,.08)}
+.pill.live .dot{background:var(--green);box-shadow:0 0 0 4px rgba(74,222,128,.14)}
+.pill.halt{color:var(--amber);border-color:rgba(251,191,36,.35);background:rgba(251,191,36,.08)}
+.pill.halt .dot{background:var(--amber)}
+.pill.err{color:var(--red);border-color:rgba(248,113,113,.35);background:rgba(248,113,113,.08)}
+.pill.err .dot{background:var(--red)}
+
+main{padding-top:14px}
+.tab{display:none;flex-direction:column;gap:12px;animation:fade .18s ease}
+.tab.on{display:flex}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+.card{background:linear-gradient(180deg,var(--panel),#0b1119);border:1px solid var(--line);
+  border-radius:var(--radius);padding:16px;overflow:hidden}
+.card h3{margin:0 0 12px;font-size:11px;letter-spacing:.16em;color:var(--muted);font-weight:800}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.row + .row{margin-top:10px}
+
+.hero{padding:18px}
+.hero-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.eyebrow{font-size:10px;letter-spacing:.18em;color:var(--muted);font-weight:800}
+.equity{font-size:40px;line-height:1.05;font-weight:750;letter-spacing:-.02em}
+.hero-sub{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px;
+  padding-top:14px;border-top:1px solid var(--line)}
+.hero-sub span{display:block;font-size:10px;letter-spacing:.1em;color:var(--muted);font-weight:700;margin-bottom:4px}
+.hero-sub b{font-size:14px;font-weight:700}
+
+.up{color:var(--green)} .down{color:var(--red)}
+.bar{height:8px;border-radius:999px;background:#0a0f16;border:1px solid var(--line);overflow:hidden;margin:10px 0 8px}
+.bar i{display:block;height:100%;width:0%;border-radius:999px;
+  background:linear-gradient(90deg,#4ade80,#fbbf24 70%,#f87171);transition:width .4s}
+.haltbox{border:1px solid rgba(251,191,36,.35);background:rgba(251,191,36,.07);border-radius:14px;
+  padding:12px 14px;font-size:13px;line-height:1.45}
+.haltbox b{color:var(--amber);display:block;font-size:11px;letter-spacing:.12em;margin-bottom:4px}
+
+.actions{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px}
+.actions .btn{padding:14px 8px;font-size:12px}
+
+canvas{width:100%;height:120px;display:block}
+
+.basket{border:1px solid var(--line);border-radius:14px;padding:13px;background:#0b1119}
+.basket + .basket{margin-top:8px}
+.basket .head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.sym{font-weight:800;font-size:14px;letter-spacing:.04em}
+.side{font-size:10px;font-weight:800;letter-spacing:.1em;padding:4px 7px;border-radius:6px}
+.side.BUY{color:var(--green);background:rgba(74,222,128,.1)}
+.side.SELL{color:var(--red);background:rgba(248,113,113,.1)}
+.bname{margin-left:auto;color:var(--muted);font-size:11px;font-weight:700}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kv span{display:block;font-size:10px;letter-spacing:.08em;color:var(--muted);margin-bottom:2px}
+.kv b{font-size:13px}
+.empty{border:1px dashed var(--line);border-radius:14px;padding:26px 16px;text-align:center;color:var(--muted);font-size:13px}
+
+.list{display:flex;flex-direction:column;gap:0}
+.arow{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid rgba(29,40,55,.6);font-size:12px}
+.arow:first-child{border-top:0}
+.arow .t{color:var(--muted);width:58px;flex:none}
+.arow .a{font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:10px}
+.arow .s{color:var(--muted);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tag{font-size:9px;font-weight:800;padding:3px 6px;border-radius:5px}
+.tag.ok{color:var(--green);background:rgba(74,222,128,.1)}
+.tag.no{color:var(--red);background:rgba(248,113,113,.1)}
+
+pre.logs{background:#080d14;border:1px solid var(--line);border-radius:12px;padding:12px;
+  font-size:11px;line-height:1.55;max-height:52vh;overflow:auto;white-space:pre-wrap;word-break:break-word;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#c8d3e0;margin:0}
+
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.formgrid .full{grid-column:1/-1}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0}
+.switch input{width:auto;transform:scale(1.15);accent-color:#4ade80}
+.sectionlabel{font-size:10px;letter-spacing:.16em;color:var(--muted);font-weight:800;margin:4px 0 -2px}
+
+nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:center;
+  background:rgba(8,12,18,.94);backdrop-filter:blur(16px);border-top:1px solid var(--line);
+  padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+nav .navwrap{display:flex;width:100%;max-width:720px;gap:4px}
+nav button{flex:1;background:transparent;border:0;color:var(--muted);padding:8px 4px 7px;
+  font-size:10px;font-weight:800;letter-spacing:.1em;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer}
+nav button .ic{width:20px;height:20px;display:grid;place-items:center;border-radius:6px;font-size:13px;font-weight:900}
+nav button.on{color:var(--txt)}
+nav button.on .ic{background:rgba(74,222,128,.12);color:var(--green)}
+
+#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(12px);
+  background:#111a24;border:1px solid var(--line);color:var(--txt);padding:11px 16px;border-radius:12px;
+  font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:60;max-width:88vw;text-align:center;
+  box-shadow:0 16px 40px rgba(0,0,0,.5)}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#toast.bad{border-color:rgba(248,113,113,.4)}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(4,18,10,.3);
+  border-top-color:#04120a;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.hr{height:1px;background:var(--line);margin:4px 0}
+.foot{text-align:center;color:var(--muted);font-size:10px;letter-spacing:.1em;padding:14px 0 6px}
+</style>
+</head>
+<body>
+
+<!-- pairing -->
+<div id="gate" class="gate">
+  <div class="gate-card">
+    <div class="logo">UF</div>
+    <div>
+      <h1>ULTIMATE FLIPPER</h1>
+      <p>Pair with the agent running on your MT5 host. The token is printed by the agent at boot.</p>
+    </div>
+    <div class="field">
+      <label>PAIRING TOKEN</label>
+      <input id="gateToken" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="paste token">
+    </div>
+    <button id="gateBtn" class="btn primary wide">CONNECT</button>
+    <div id="gateErr" class="error"></div>
+  </div>
+</div>
+
+<!-- app -->
+<div id="app" class="app hidden">
+  <header class="topbar">
+    <div class="mark">UF</div>
+    <div class="brand">
+      <b>ULTIMATE FLIPPER</b>
+      <span id="brandSub">autonomous basket engine</span>
+    </div>
+    <div id="runPill" class="pill"><i class="dot"></i><span>STOPPED</span></div>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="tab-home" class="tab on">
+      <div id="haltbox" class="haltbox hidden">
+        <b>DAILY BREAKER HALTED</b>
+        <span id="haltReason"></span>
+      </div>
+
+      <div class="card hero">
+        <div class="hero-top">
+          <span class="eyebrow">EQUITY</span>
+          <span id="acctLabel" class="tiny muted mono">—</span>
+        </div>
+        <div id="equity" class="equity mono">—</div>
+        <div class="hero-sub">
+          <div><span>BALANCE</span><b id="balance" class="mono">—</b></div>
+          <div><span>FLOATING</span><b id="profit" class="mono">—</b></div>
+          <div><span>FREE MARGIN</span><b id="freeMargin" class="mono">—</b></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row"><span class="small muted">Daily drawdown</span><b id="dd" class="mono">0.00%</b></div>
+        <div class="bar"><i id="ddbar"></i></div>
+        <div class="row">
+          <span id="ddMeta" class="tiny muted">peak —</span>
+          <span id="burstMeta" class="tiny muted">bursts 0</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="btnStart" class="btn primary">START</button>
+        <button id="btnStop" class="btn ghost">STOP</button>
+        <button id="btnFlatten" class="btn danger">FLATTEN</button>
+      </div>
+
+      <div class="card">
+        <div class="row"><h3 style="margin:0">EQUITY CURVE</h3><span id="chartMeta" class="tiny muted mono">—</span></div>
+        <canvas id="chart"></canvas>
+      </div>
+
+      <div class="card">
+        <div class="row"><h3 style="margin:0">RECENT ACTIONS</h3><span id="actionCount" class="tiny muted mono">0</span></div>
+        <div id="actionsList" class="list"></div>
+      </div>
+
+      <div class="card">
+        <h3>ENGINE</h3>
+        <div class="row"><span class="small muted">Mode</span><b id="engMode" class="mono small">—</b></div>
+        <div class="row"><span class="small muted">Last run</span><b id="engRun" class="mono small">—</b></div>
+        <div class="row"><span class="small muted">Updated</span><b id="engUpdated" class="mono small">—</b></div>
+        <div class="row"><span class="small muted">Uptime</span><b id="engUptime" class="mono small">—</b></div>
+      </div>
+    </section>
+
+    <!-- BASKETS -->
+    <section id="tab-baskets" class="tab">
+      <div class="row">
+        <h3 style="margin:0;font-size:12px;letter-spacing:.16em;color:var(--muted)">OPEN BASKETS</h3>
+        <span id="basketMeta" class="tiny muted mono">0</span>
+      </div>
+      <div id="basketsList"></div>
+    </section>
+
+    <!-- LOGS -->
+    <section id="tab-logs" class="tab">
+      <div class="row">
+        <select id="logSource" style="max-width:170px">
+          <option value="bot">bot log</option>
+          <option value="out">process output</option>
+          <option value="agent">agent log</option>
+        </select>
+        <button id="btnLogs" class="btn ghost" style="padding:10px 14px;font-size:11px">REFRESH</button>
+      </div>
+      <pre id="logBox" class="logs">loading…</pre>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="tab-settings" class="tab">
+      <div class="card">
+        <h3>ACCOUNT</h3>
+        <div class="formgrid">
+          <div class="field full"><label>MT5 LOGIN</label><input id="mt5Login" type="text" inputmode="numeric" placeholder="login" autocomplete="off"></div>
+          <div class="field full"><label>MT5 PASSWORD</label><input id="mt5Password" type="password" placeholder="leave blank to keep" autocomplete="new-password"></div>
+          <div class="field full"><label>SERVER</label><input id="mt5Server" type="text" placeholder="FxPro-MT5 Demo" autocomplete="off"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>STRATEGY</h3>
+        <div class="formgrid">
+          <div class="field full"><label>SYMBOLS</label><input id="sSymbols" type="text" placeholder="BITCOIN" autocapitalize="characters"></div>
+          <div class="field full"><label>TIMEFRAMES</label><input id="sTimeframes" type="text" placeholder="M1,M5,M15,M30,H1,H4" autocapitalize="characters"></div>
+          <div class="field"><label>RISK %</label><input id="sRisk" type="text" inputmode="decimal"></div>
+          <div class="field"><label>MAX DAILY DD %</label><input id="sDrawdown" type="text" inputmode="decimal"></div>
+          <div class="field"><label>MARTINGALE</label><input id="sMartingale" type="text" inputmode="decimal"></div>
+          <div class="field"><label>GRID STEP ATR</label><input id="sGrid" type="text" inputmode="decimal"></div>
+          <div class="field"><label>BASKET TP ATR</label><input id="sTp" type="text" inputmode="decimal"></div>
+          <div class="field"><label>MAX BASKETS</label><input id="sBaskets" type="text" inputmode="numeric"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="switch">
+          <div>
+            <div class="small">Autostart after agent boot</div>
+            <div class="tiny muted">Agent restarts the engine automatically</div>
+          </div>
+          <input id="autostart" type="checkbox">
+        </div>
+      </div>
+
+      <button id="btnSave" class="btn primary wide">SAVE SETTINGS</button>
+      <div id="saveMsg" class="error" style="text-align:center"></div>
+
+      <div class="card">
+        <h3>PAIRING</h3>
+        <div class="row"><span class="small muted">Agent</span><b id="agentVer" class="mono small">—</b></div>
+        <div class="row"><span class="small muted">Host</span><b id="hostLabel" class="mono small">—</b></div>
+        <div class="hr"></div>
+        <button id="btnReconfigure" class="btn ghost wide">CHANGE SERVER / UNPAIR</button>
+      </div>
+
+      <div class="foot">ULTIMATE FLIPPER · AGENT 1.0</div>
+    </section>
+  </main>
+
+  <nav>
+    <div class="navwrap">
+      <button class="on" data-tab="home"><span class="ic">◉</span>HOME</button>
+      <button data-tab="baskets"><span class="ic">▤</span>BASKETS</button>
+      <button data-tab="logs"><span class="ic">≡</span>LOGS</button>
+      <button data-tab="settings"><span class="ic">⚙</span>SETUP</button>
+    </div>
+  </nav>
+</div>
+
+<div id="toast"></div>
+
+<script>
+"use strict";
+const $ = (s) => document.querySelector(s);
+const ORIGIN = location.origin;
+const EAT = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Africa/Nairobi", day: "2-digit", month: "short",
+  hour: "2-digit", minute: "2-digit", hour12: false
+});
+const EAT_TIME = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Africa/Nairobi", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+});
+
+let TOKEN = localStorage.getItem("flipper_token") || "";
+let STATUS = null;
+let TAB = "home";
+let BUSY = false;
+let SETTINGS_LOADED = false;
+let LAST_LOG = 0;
+
+const esc = (v) => String(v === null || v === undefined ? "" : v).replace(/[&<>"']/g, (c) => (
+  {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]
+));
+const num = (v, d = 2) => Number(v || 0).toLocaleString("en-US", {
+  minimumFractionDigits: d, maximumFractionDigits: d
+});
+function money(v, currency) {
+  const c = currency || "USD";
+  return c + " " + num(v, 2);
+}
+function dur(sec) {
+  sec = Number(sec || 0);
+  if (sec <= 0) return "—";
+  const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60);
+  if (h) return h + "h " + m + "m";
+  if (m) return m + "m";
+  return Math.max(1, Math.floor(sec)) + "s";
+}
+function toast(msg, bad) {
+  const el = $("#toast");
+  el.textContent = msg;
+  el.className = "show" + (bad ? " bad" : "");
+  clearTimeout(el._t);
+  el._t = setTimeout(() => { el.className = ""; }, 3200);
+}
+
+function headers() {
+  return {"Authorization": "Bearer " + TOKEN, "Content-Type": "application/json"};
+}
+
+async function api(path, opts = {}) {
+  const res = await fetch(ORIGIN + path, {
+    cache: "no-store",
+    ...opts,
+    headers: {...headers(), ...(opts.headers || {})}
+  });
+  let body = null;
+  try { body = await res.json(); } catch (_) {}
+  if (res.status === 401) { logout(); throw new Error("unauthorized"); }
+  if (!res.ok) throw new Error((body && (body.detail || body.error)) || ("HTTP " + res.status));
+  return body;
+}
+
+/* ------------------------------------------------------------------ gate */
+async function tryPair(token) {
+  token = (token || "").trim();
+  if (!token) throw new Error("Token required");
+  const res = await fetch(ORIGIN + "/api/status", {
+    headers: {"Authorization": "Bearer " + token}, cache: "no-store"
+  });
+  if (res.status === 401) throw new Error("Token rejected by the agent");
+  if (!res.ok) throw new Error("Agent returned HTTP " + res.status);
+  TOKEN = token;
+  localStorage.setItem("flipper_token", token);
+  if (location.hash) history.replaceState(null, "", location.pathname);
+  await showApp();
+}
+
+function showGate(err) {
+  $("#app").classList.add("hidden");
+  $("#gate").classList.remove("hidden");
+  $("#gateErr").textContent = err || "";
+  $("#gateBtn").disabled = false;
+  $("#gateBtn").textContent = "CONNECT";
+}
+
+function logout() {
+  TOKEN = "";
+  STATUS = null;
+  localStorage.removeItem("flipper_token");
+  showGate("");
+}
+
+$("#gateBtn").addEventListener("click", async () => {
+  const btn = $("#gateBtn");
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spin"></span>';
+  $("#gateErr").textContent = "";
+  try {
+    await tryPair($("#gateToken").value);
+  } catch (e) {
+    showGate(e.message || "Connection failed");
+    btn.disabled = false;
+    btn.textContent = "CONNECT";
+  }
+});
+$("#gateToken").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") $("#gateBtn").click();
+});
+
+/* ------------------------------------------------------------------ app */
+async function showApp() {
+  $("#gate").classList.add("hidden");
+  $("#app").classList.remove("hidden");
+  $("#hostLabel").textContent = location.host;
+  await poll();
+  setInterval(() => { if (!document.hidden) poll(); }, 3000);
+}
+
+function setTab(name) {
+  TAB = name;
+  document.querySelectorAll(".tab").forEach((el) => el.classList.remove("on"));
+  $("#tab-" + name).classList.add("on");
+  document.querySelectorAll("nav button").forEach((b) => {
+    b.classList.toggle("on", b.dataset.tab === name);
+  });
+  if (name === "logs") fetchLogs(true);
+  if (name === "settings") fillSettings();
+}
+document.querySelectorAll("nav button").forEach((b) => {
+  b.addEventListener("click", () => setTab(b.dataset.tab));
+});
+
+async function poll() {
+  if (!TOKEN || BUSY) return;
+  try {
+    const data = await api("/api/status");
+    STATUS = data;
+    render();
+  } catch (e) {
+    if (e.message !== "unauthorized") setPill("err", "OFFLINE");
+  }
+}
+
+function setPill(kind, text) {
+  const pill = $("#runPill");
+  pill.className = "pill " + (kind || "");
+  pill.innerHTML = '<i class="dot"></i><span>' + esc(text) + "</span>";
+}
+
+function render() {
+  if (!STATUS) return;
+  const st = STATUS.state || {};
+  const acct = st.account || {};
+  const daily = st.daily || {};
+  const bot = STATUS.bot || {};
+  const cfg = STATUS.config || {};
+  const running = !!bot.running;
+  const halted = !!daily.halted;
+  const currency = acct.currency || "USD";
+
+  if (halted) setPill("halt", "HALTED");
+  else if (running) setPill("live", "LIVE");
+  else setPill("", "STOPPED");
+
+  $("#brandSub").textContent = cfg.mt5 && cfg.mt5.server ? cfg.mt5.server : "autonomous basket engine";
+  $("#acctLabel").textContent = acct.login ? ("#" + acct.login) : "not connected";
+
+  $("#equity").textContent = acct.equity != null ? money(acct.equity, currency) : "—";
+  $("#balance").textContent = acct.balance != null ? money(acct.balance, currency) : "—";
+  $("#freeMargin").textContent = acct.margin_free != null ? money(acct.margin_free, currency) : "—";
+  const profit = Number(acct.profit || 0);
+  const pel = $("#profit");
+  pel.textContent = acct.profit != null ? money(profit, currency) : "—";
+  pel.className = "mono " + (profit > 0 ? "up" : profit < 0 ? "down" : "");
+
+  const dd = Number(daily.drawdown_pct || 0);
+  $("#dd").textContent = num(dd, 2) + "%";
+  $("#dd").className = "mono " + (dd >= 15 ? "down" : dd >= 8 ? "" : "up");
+  $("#ddbar").style.width = Math.max(0, Math.min(100, dd)) + "%";
+  $("#ddMeta").textContent = daily.peak_equity != null ? ("peak " + money(daily.peak_equity, currency)) : "peak —";
+  $("#burstMeta").textContent = "bursts " + (daily.bursts || 0);
+
+  $("#haltbox").classList.toggle("hidden", !halted);
+  $("#haltReason").textContent = daily.halt_reason || "daily drawdown limit reached";
+
+  $("#btnStart").disabled = BUSY || running;
+  $("#btnStop").disabled = BUSY || !running;
+  $("#btnFlatten").disabled = BUSY;
+
+  $("#engMode").textContent = (st.mode || "—").toUpperCase();
+  const lr = st.last_run || {};
+  $("#engRun").textContent = lr.status ? (String(lr.status).toUpperCase() + (lr.error ? " · " + lr.error : "")) : "—";
+  $("#engUpdated").textContent = st.updated_at ? EAT.format(new Date(st.updated_at)) : "—";
+  $("#engUptime").textContent = running ? dur(bot.uptime_seconds) : "stopped";
+
+  drawChart(st.history || []);
+
+  const actions = st.actions || [];
+  $("#actionCount").textContent = actions.length;
+  const al = $("#actionsList");
+  if (!actions.length) {
+    al.innerHTML = '<div class="empty">No actions yet.</div>';
+  } else {
+    al.innerHTML = actions.slice(-14).reverse().map((a) => {
+      const ok = a.ok !== false;
+      const bits = [a.symbol, a.side, a.volume != null ? a.volume : null].filter((x) => x !== null && x !== undefined && x !== "");
+      return '<div class="arow">'
+        + '<span class="t mono">' + esc(a.time ? EAT_TIME.format(new Date(a.time)) : "—") + "</span>"
+        + '<span class="a">' + esc(a.action || "—") + "</span>"
+        + '<span class="s mono">' + esc(bits.join(" ")) + "</span>"
+        + '<span class="tag ' + (ok ? "ok" : "no") + '">' + (ok ? "OK" : "FAIL") + "</span>"
+        + "</div>";
+    }).join("");
+  }
+
+  const baskets = st.baskets || [];
+  $("#basketMeta").textContent = baskets.length + " open";
+  const bl = $("#basketsList");
+  if (!baskets.length) {
+    bl.innerHTML = '<div class="empty">Flat. The engine is waiting for a signal.</div>';
+  } else {
+    bl.innerHTML = baskets.map((b) => {
+      const p = Number(b.profit || 0);
+      return '<div class="basket">'
+        + '<div class="head">'
+        + '<span class="sym">' + esc(b.symbol || "—") + "</span>"
+        + '<span class="side ' + esc(b.direction || "") + '">' + esc(b.direction || "—") + "</span>"
+        + '<span class="bname">' + esc(b.name || "") + (b.timeframe ? " · " + esc(b.timeframe) : "") + "</span>"
+        + "</div>"
+        + '<div class="grid2">'
+        + kv("LEVELS", b.levels != null ? b.levels : (b.positions || []).length)
+        + kv("VOLUME", num(b.volume, 2))
+        + kv("AVG ENTRY", num(b.avg_entry, 2))
+        + kv("TAKE PROFIT", b.tp != null ? num(b.tp, 2) : "—")
+        + kv("LAST ENTRY", num(b.last_entry, 2))
+        + '<div class="kv"><span>P/L</span><b class="mono ' + (p > 0 ? "up" : p < 0 ? "down" : "") + '">' + num(p, 2) + "</b></div>"
+        + "</div></div>";
+    }).join("");
+  }
+
+  if (TAB === "settings") fillSettings();
+  if (TAB === "logs" && Date.now() - LAST_LOG > 3500) fetchLogs(false);
+}
+
+function kv(k, v) {
+  return '<div class="kv"><span>' + k + '</span><b class="mono">' + esc(v) + "</b></div>";
+}
+
+function drawChart(history) {
+  const c = $("#chart");
+  const box = c.parentElement.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.max(200, box.width - 32);
+  const h = 120;
+  c.width = w * dpr; c.height = h * dpr;
+  c.style.width = "100%"; c.style.height = h + "px";
+  const ctx = c.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+
+  const pts = (history || []).map((x) => Number(x.equity)).filter((x) => isFinite(x));
+  $("#chartMeta").textContent = pts.length ? (pts.length + " pts") : "—";
+  if (pts.length < 2) {
+    ctx.strokeStyle = "#1d2837";
+    ctx.beginPath(); ctx.moveTo(0, h / 2); ctx.lineTo(w, h / 2); ctx.stroke();
+    return;
+  }
+  let lo = Math.min(...pts), hi = Math.max(...pts);
+  if (hi === lo) { hi += 1; lo -= 1; }
+  const pad = (hi - lo) * 0.12;
+  lo -= pad; hi += pad;
+  const x = (i) => (i / (pts.length - 1)) * w;
+  const y = (v) => h - ((v - lo) / (hi - lo)) * h;
+
+  const grad = ctx.createLinearGradient(0, 0, 0, h);
+  grad.addColorStop(0, "rgba(74,222,128,.22)");
+  grad.addColorStop(1, "rgba(74,222,128,0)");
+  ctx.beginPath();
+  ctx.moveTo(0, h);
+  pts.forEach((v, i) => ctx.lineTo(x(i), y(v)));
+  ctx.lineTo(w, h);
+  ctx.closePath();
+  ctx.fillStyle = grad; ctx.fill();
+
+  const up = pts[pts.length - 1] >= pts[0];
+  ctx.beginPath();
+  pts.forEach((v, i) => i ? ctx.lineTo(x(i), y(v)) : ctx.moveTo(x(i), y(v)));
+  ctx.strokeStyle = up ? "#4ade80" : "#f87171";
+  ctx.lineWidth = 2; ctx.lineJoin = "round"; ctx.stroke();
+
+  ctx.beginPath();
+  ctx.arc(x(pts.length - 1), y(pts[pts.length - 1]), 3, 0, Math.PI * 2);
+  ctx.fillStyle = up ? "#4ade80" : "#f87171"; ctx.fill();
+}
+
+/* --------------------------------------------------------------- actions */
+async function act(name, label, payload) {
+  if (BUSY) return;
+  BUSY = true;
+  render();
+  try {
+    const res = await api("/api/" + name, {
+      method: "POST",
+      body: JSON.stringify(payload || {})
+    });
+    if (name === "flatten") {
+      toast(res.ok ? "Flattened · breaker reset" : "Flatten failed", !res.ok);
+    } else {
+      toast(label + " · ok");
+    }
+    if (res.output) console.log(res.output);
+  } catch (e) {
+    toast(e.message || (label + " failed"), true);
+  } finally {
+    BUSY = false;
+    await poll();
+  }
+}
+
+$("#btnStart").addEventListener("click", () => act("start", "Engine started"));
+$("#btnStop").addEventListener("click", () => {
+  if (confirm("Stop the trading engine?")) act("stop", "Engine stopped");
+});
+$("#btnFlatten").addEventListener("click", () => {
+  if (confirm("Close every open position and reset the daily breaker?")) act("flatten", "Flattened");
+});
+
+/* ------------------------------------------------------------------ logs */
+async function fetchLogs(force) {
+  if (!TOKEN) return;
+  const src = $("#logSource").value;
+  try {
+    const res = await api("/api/logs?lines=260&source=" + encodeURIComponent(src));
+    $("#logBox").textContent = res.text || "(empty)";
+    const box = $("#logBox");
+    box.scrollTop = box.scrollHeight;
+    LAST_LOG = Date.now();
+  } catch (e) {
+    if (force) $("#logBox").textContent = "log unavailable: " + e.message;
+  }
+}
+$("#logSource").addEventListener("change", () => fetchLogs(true));
+$("#btnLogs").addEventListener("click", () => fetchLogs(true));
+
+/* -------------------------------------------------------------- settings */
+function fillSettings() {
+  if (!STATUS || SETTINGS_LOADED) return;
+  const cfg = STATUS.config || {};
+  const mt5 = cfg.mt5 || {};
+  const s = cfg.settings || {};
+  $("#mt5Login").value = "";
+  $("#mt5Login").placeholder = mt5.login ? ("current " + mt5.login) : "login";
+  $("#mt5Password").value = "";
+  $("#mt5Server").value = mt5.server || "";
+  $("#sSymbols").value = s.SYMBOLS || "";
+  $("#sTimeframes").value = s.TIMEFRAMES || s.TIMEFRAME || "";
+  $("#sRisk").value = s.SIGNAL_RISK_PERCENT || "";
+  $("#sDrawdown").value = s.MAX_DAILY_DRAWDOWN || "";
+  $("#sMartingale").value = s.MARTINGALE_MULT || "";
+  $("#sGrid").value = s.GRID_STEP_ATR || "";
+  $("#sTp").value = s.BASKET_TP_ATR || "";
+  $("#sBaskets").value = s.MAX_BASKETS_PER_SYMBOL || "";
+  $("#autostart").checked = !!cfg.autostart;
+  $("#agentVer").textContent = STATUS.version || "—";
+  SETTINGS_LOADED = true;
+}
+
+$("#btnSave").addEventListener("click", async () => {
+  const btn = $("#btnSave");
+  btn.disabled = true;
+  $("#saveMsg").textContent = "";
+  try {
+    const mt5 = {
+      login: $("#mt5Login").value.trim(),
+      server: $("#mt5Server").value.trim()
+    };
+    const pass = $("#mt5Password").value;
+    if (pass) mt5.password = pass;
+
+    const settings = {};
+    const add = (key, id) => {
+      const v = $(id).value.trim();
+      if (v !== "") settings[key] = v;
+    };
+    add("SYMBOLS", "#sSymbols");
+    add("TIMEFRAMES", "#sTimeframes");
+    add("SIGNAL_RISK_PERCENT", "#sRisk");
+    add("MAX_DAILY_DRAWDOWN", "#sDrawdown");
+    add("MARTINGALE_MULT", "#sMartingale");
+    add("GRID_STEP_ATR", "#sGrid");
+    add("BASKET_TP_ATR", "#sTp");
+    add("MAX_BASKETS_PER_SYMBOL", "#sBaskets");
+
+    await api("/api/config", {
+      method: "POST",
+      body: JSON.stringify({mt5, settings, autostart: $("#autostart").checked})
+    });
+    SETTINGS_LOADED = false;
+    toast("Settings saved");
+    await poll();
+  } catch (e) {
+    $("#saveMsg").textContent = e.message;
+    toast(e.message, true);
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+$("#btnReconfigure").addEventListener("click", () => {
+  if (window.Android && typeof window.Android.reconfigure === "function") {
+    window.Android.reconfigure();
+  } else {
+    localStorage.removeItem("flipper_token");
+    location.reload();
+  }
+});
+
+/* ------------------------------------------------------------------ boot */
+(async function boot() {
+  const m = location.hash.match(/token=([^&]+)/);
+  if (m) {
+    try { await tryPair(decodeURIComponent(m[1])); return; } catch (e) { showGate(e.message); return; }
+  }
+  if (TOKEN) {
+    try { await tryPair(TOKEN); return; } catch (e) { showGate(""); return; }
+  }
+  showGate("");
+})();
+</script>
+</body>
+</html>

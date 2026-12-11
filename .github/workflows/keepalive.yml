@@ -1,0 +1,39 @@
+name: Dashboard keepalive
+
+# Streamlit Community Cloud hibernates apps after 12 hours without traffic.
+# A scheduled visit every 6 hours keeps the dashboard awake without Termux.
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Visit dashboard
+        env:
+          DASHBOARD_URL: ${{ vars.DASHBOARD_URL }}
+        run: |
+          set -euo pipefail
+          if [ -z "${DASHBOARD_URL}" ]; then
+            echo "::warning::Set the DASHBOARD_URL repository variable to the deployed Streamlit URL."
+            exit 0
+          fi
+          base="${DASHBOARD_URL%/}"
+          for attempt in 1 2 3; do
+            echo "attempt ${attempt}: ${base}"
+            code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 45 "${base}" || true)
+            echo "status: ${code}"
+            if [ "${code}" = "200" ] || [ "${code}" = "303" ]; then
+              echo "dashboard is awake"
+              exit 0
+            fi
+            sleep 20
+          done
+          echo "::error::Dashboard did not answer after three attempts."
+          exit 1

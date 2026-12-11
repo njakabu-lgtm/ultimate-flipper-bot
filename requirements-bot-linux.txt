@@ -1,0 +1,11 @@
+# Linux bot dependencies. The native MetaTrader5 wheel is Windows-only, so the
+# container talks to MT5 inside the VNC container over RPyC.
+#
+# Keep this aligned with deploy/vps/linux/mt5-start.sh. mt5linux 1.x removed
+# the "-w wine python.exe" option that the MT5 image needs, so the server is
+# pinned to 0.2.3. mt5linux 0.2.3 metadata pins rpyc==5.2.3, which predates
+# Python 3.11 support; the Dockerfile installs this file with --no-deps and
+# supplies rpyc 5.3.1 explicitly.
+mt5linux==0.2.3
+numpy==1.26.4
+pandas>=2.1,<3

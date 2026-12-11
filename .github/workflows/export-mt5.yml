@@ -1,0 +1,64 @@
+name: export-mt5
+
+# One-off helper: install FxPro MetaTrader 5 on a clean Windows runner and
+# upload the program directory.  The Linux VPS then runs the same files under
+# Wine, which avoids the MT5 installer crashing inside the restricted sandbox.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  export:
+    runs-on: windows-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Install FxPro MetaTrader 5
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $url = "https://progroup-cdn.com/repo/website/assets/apps/fxpro5setup.exe"
+          $installer = Join-Path $env:RUNNER_TEMP "fxpro5setup.exe"
+          Invoke-WebRequest -Uri $url -OutFile $installer -UseBasicParsing
+
+          # Do not -Wait: the installer can leave a terminal process running,
+          # which would hang the step forever.  Poll for terminal64 instead.
+          Start-Process -FilePath $installer -ArgumentList "/auto"
+
+          $deadline = (Get-Date).AddMinutes(6)
+          $preferred = $null
+          while (-not $preferred -and (Get-Date) -lt $deadline) {
+            Start-Sleep -Seconds 10
+            $candidates = Get-ChildItem -Path "C:\Program Files", "C:\Program Files (x86)" `
+              -Filter "terminal64.exe" -Recurse -ErrorAction SilentlyContinue |
+              Where-Object { $_.FullName -match "FxPro|MetaTrader" }
+            $preferred = $candidates |
+              Where-Object { $_.FullName -match "FxPro" } |
+              Select-Object -First 1
+            if (-not $preferred) { $preferred = $candidates | Select-Object -First 1 }
+          }
+          Get-Process terminal64 -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+          if (-not $preferred) { throw "terminal64.exe not found after install" }
+          foreach ($candidate in $candidates) { Write-Host $candidate.FullName }
+
+          $dir = Split-Path $preferred.FullName -Parent
+          "MT5_DIR=$dir" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          Write-Host "MT5_DIR=$dir"
+
+      - name: Zip the program directory
+        shell: pwsh
+        run: |
+          $zip = "C:\mt5-install.zip"
+          Compress-Archive -Path "$env:MT5_DIR\*" -DestinationPath $zip -CompressionLevel Optimal
+          Get-Item $zip | Format-List Length, FullName
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mt5-install
+          path: C:\mt5-install.zip
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1

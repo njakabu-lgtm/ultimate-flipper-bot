@@ -1,0 +1,1046 @@
+{
+  "trained_at": "2026-12-10T07:30:06.047591+00:00",
+  "data_dir": "data/raw_macro",
+  "train_years": 5,
+  "test_years": 1,
+  "embargo_days": 10,
+  "horizon": 10,
+  "symbol_horizons": {
+    "XAUUSD": 30,
+    "NAS100": 10,
+    "GBPJPY": 3,
+    "USDJPY": 5,
+    "AUDUSD": 5,
+    "NZDUSD": 5,
+    "USDCAD": 5,
+    "EURGBP": 10
+  },
+  "symbols": {
+    "XAUUSD": {
+      "kind": "logistic",
+      "rows": 3589,
+      "oos_auc": 0.5261,
+      "oos_accuracy": 0.4524,
+      "folds": 10,
+      "horizon": 30,
+      "features": 29,
+      "feature_aucs": {
+        "53/lightgbm": 0.4274,
+        "53/logistic": 0.3899,
+        "37/lightgbm": 0.4681,
+        "37/logistic": 0.4619,
+        "24/lightgbm": 0.4753,
+        "24/logistic": 0.4865,
+        "29/lightgbm": 0.4841,
+        "29/logistic": 0.5261
+      },
+      "oos_backend": "logistic"
+    },
+    "GBPJPY": {
+      "kind": "logistic",
+      "rows": 3752,
+      "oos_auc": 0.6877,
+      "oos_accuracy": 0.6405,
+      "folds": 10,
+      "horizon": 3,
+      "features": 37,
+      "feature_aucs": {
+        "53/lightgbm": 0.6854,
+        "53/logistic": 0.6764,
+        "37/lightgbm": 0.6816,
+        "37/logistic": 0.6877,
+        "24/lightgbm": 0.5209,
+        "24/logistic": 0.53,
+        "29/lightgbm": 0.5326,
+        "29/logistic": 0.5224
+      },
+      "oos_backend": "logistic"
+    },
+    "USDJPY": {
+      "kind": "logistic",
+      "rows": 3687,
+      "oos_auc": 0.6094,
+      "oos_accuracy": 0.5823,
+      "folds": 10,
+      "horizon": 5,
+      "features": 37,
+      "feature_aucs": {
+        "53/lightgbm": 0.6063,
+        "53/logistic": 0.6049,
+        "37/lightgbm": 0.5946,
+        "37/logistic": 0.6094,
+        "24/lightgbm": 0.4852,
+        "24/logistic": 0.4977,
+        "29/lightgbm": 0.4838,
+        "29/logistic": 0.5014
+      },
+      "oos_backend": "logistic"
+    },
+    "AUDUSD": {
+      "kind": "lightgbm",
+      "rows": 3684,
+      "oos_auc": 0.5708,
+      "oos_accuracy": 0.5445,
+      "folds": 10,
+      "horizon": 5,
+      "features": 53,
+      "feature_aucs": {
+        "53/lightgbm": 0.5708,
+        "53/logistic": 0.561,
+        "37/lightgbm": 0.5529,
+        "37/logistic": 0.553,
+        "24/lightgbm": 0.4973,
+        "24/logistic": 0.4986,
+        "29/lightgbm": 0.4889,
+        "29/logistic": 0.4793
+      },
+      "oos_backend": "lightgbm"
+    },
+    "NZDUSD": {
+      "kind": "logistic",
+      "rows": 3688,
+      "oos_auc": 0.5957,
+      "oos_accuracy": 0.5717,
+      "folds": 10,
+      "horizon": 5,
+      "features": 37,
+      "feature_aucs": {
+        "53/lightgbm": 0.5935,
+        "53/logistic": 0.5943,
+        "37/lightgbm": 0.5885,
+        "37/logistic": 0.5957,
+        "24/lightgbm": 0.4863,
+        "24/logistic": 0.4955,
+        "29/lightgbm": 0.486,
+        "29/logistic": 0.4912
+      },
+      "oos_backend": "logistic"
+    },
+    "USDCAD": {
+      "kind": "logistic",
+      "rows": 3747,
+      "oos_auc": 0.6189,
+      "oos_accuracy": 0.5781,
+      "folds": 10,
+      "horizon": 5,
+      "features": 37,
+      "feature_aucs": {
+        "53/lightgbm": 0.5979,
+        "53/logistic": 0.6143,
+        "37/lightgbm": 0.5951,
+        "37/logistic": 0.6189,
+        "24/lightgbm": 0.5176,
+        "24/logistic": 0.5196,
+        "29/lightgbm": 0.5098,
+        "29/logistic": 0.5262
+      },
+      "oos_backend": "logistic"
+    },
+    "NAS100": {
+      "kind": "logistic",
+      "rows": 3669,
+      "oos_auc": 0.525,
+      "oos_accuracy": 0.4689,
+      "folds": 10,
+      "horizon": 10,
+      "features": 37,
+      "feature_aucs": {
+        "53/lightgbm": 0.4949,
+        "53/logistic": 0.4832,
+        "37/lightgbm": 0.5008,
+        "37/logistic": 0.525,
+        "24/lightgbm": 0.492,
+        "24/logistic": 0.525,
+        "29/lightgbm": 0.4966,
+        "29/logistic": 0.5023
+      },
+      "oos_backend": "logistic"
+    },
+    "EURGBP": {
+      "kind": "lightgbm",
+      "rows": 3684,
+      "oos_auc": 0.588,
+      "oos_accuracy": 0.5682,
+      "folds": 10,
+      "horizon": 10,
+      "features": 53,
+      "feature_aucs": {
+        "53/lightgbm": 0.588,
+        "53/logistic": 0.5834,
+        "37/lightgbm": 0.5516,
+        "37/logistic": 0.5502,
+        "24/lightgbm": 0.502,
+        "24/logistic": 0.5125,
+        "29/lightgbm": 0.5102,
+        "29/logistic": 0.5085
+      },
+      "oos_backend": "lightgbm"
+    }
+  },
+  "walk_forward": {
+    "XAUUSD": {
+      "backend": "logistic",
+      "oos_auc": 0.5261,
+      "oos_accuracy": 0.4524,
+      "oos_rows": 2354,
+      "folds": [
+        {
+          "symbol": "XAUUSD",
+          "train_start": "2012-02-15",
+          "train_end": "2017-02-14",
+          "test_start": "2017-02-27",
+          "test_end": "2018-02-23",
+          "rows": 237,
+          "auc": 0.6767,
+          "accuracy": 0.5654
+        },
+        {
+          "symbol": "XAUUSD",
+          "train_start": "2013-02-15",
+          "train_end": "2018-02-14",
+          "test_start": "2018-02-26",
+          "test_end": "2019-02-22",
+          "rows": 211,
+          "auc": 0.4975,
+          "accuracy": 0.4834
+        },
+        {
+          "symbol": "XAUUSD",
+          "train_start": "2014-02-18",
+          "train_end": "2019-02-14",
+          "test_start": "2019-02-25",
+          "test_end": "2020-02-24",
+          "rows": 228,
+          "auc": 0.6107,
+          "accuracy": 0.3509
+        },
+        {
+          "symbol": "XAUUSD",
+          "train_start": "2015-02-17",
+          "train_end": "2020-02-14",
+          "test_start": "2020-02-25",
+          "test_end": "2021-02-24",
+          "rows": 252,
+          "auc": 0.8134,
+          "accuracy": 0.7262
+        },
+        {
+          "symbol": "XAUUSD",
+          "train_start": "2016-02-16",
+          "train_end": "2021-02-12",
+          "test_start": "2021-02-25",
+          "test_end": "2022-02-24",
+          "rows": 253,
+          "auc": 0.8227,
+          "accuracy": 0.4901
+        },
+        {
+          "symbol": "XAUUSD",
+          "train_start": "2017-02-15",
+          "train_end": "2022-02-14",
+          "test_start": "2022-02-25",
+          "test_end": "2023-02-24",
+          "rows": 251,
+          "auc": 0.7123,
+          "accuracy": 0.4422
+        },
+        {
+          "symbol": "XAUUSD",
+          "train_start": "2018-02-15",
+          "train_end": "2023-02-14",
+          "test_start": "2023-02-27",
+          "test_end": "2024-02-23",
+          "rows": 251,
+          "auc": 0.6998,
+          "accuracy": 0.4502
+        },
+        {
+          "symbol": "XAUUSD",
+          "train_start": "2019-02-15",
+          "train_end": "2024-02-14",
+          "test_start": "2024-02-26",
+          "test_end": "2025-02-24",
+          "rows": 251,
+          "auc": 0.7946,
+          "accuracy": 0.2789
+        },
+        {
+          "symbol": "XAUUSD",
+          "train_start": "2020-02-18",
+          "train_end": "2025-02-14",
+          "test_start": "2025-02-25",
+          "test_end": "2026-02-24",
+          "rows": 252,
+          "auc": 0.7662,
+          "accuracy": 0.4127
+        },
+        {
+          "symbol": "XAUUSD",
+          "train_start": "2021-02-16",
+          "train_end": "2026-02-13",
+          "test_start": "2026-02-25",
+          "test_end": "2026-10-23",
+          "rows": 168,
+          "auc": 0.8684,
+          "accuracy": 0.2619
+        }
+      ]
+    },
+    "GBPJPY": {
+      "backend": "logistic",
+      "oos_auc": 0.6877,
+      "oos_accuracy": 0.6405,
+      "oos_rows": 2501,
+      "folds": [
+        {
+          "symbol": "GBPJPY",
+          "train_start": "2012-04-12",
+          "train_end": "2017-04-11",
+          "test_start": "2017-04-24",
+          "test_end": "2018-04-20",
+          "rows": 258,
+          "auc": 0.6623,
+          "accuracy": 0.624
+        },
+        {
+          "symbol": "GBPJPY",
+          "train_start": "2013-04-12",
+          "train_end": "2018-04-11",
+          "test_start": "2018-04-23",
+          "test_end": "2019-04-19",
+          "rows": 260,
+          "auc": 0.7505,
+          "accuracy": 0.6615
+        },
+        {
+          "symbol": "GBPJPY",
+          "train_start": "2014-04-14",
+          "train_end": "2019-04-11",
+          "test_start": "2019-04-22",
+          "test_end": "2020-04-21",
+          "rows": 262,
+          "auc": 0.7424,
+          "accuracy": 0.687
+        },
+        {
+          "symbol": "GBPJPY",
+          "train_start": "2015-04-13",
+          "train_end": "2020-04-10",
+          "test_start": "2020-04-22",
+          "test_end": "2021-04-21",
+          "rows": 261,
+          "auc": 0.6561,
+          "accuracy": 0.6284
+        },
+        {
+          "symbol": "GBPJPY",
+          "train_start": "2016-04-12",
+          "train_end": "2021-04-09",
+          "test_start": "2021-04-22",
+          "test_end": "2022-04-21",
+          "rows": 261,
+          "auc": 0.7063,
+          "accuracy": 0.6322
+        },
+        {
+          "symbol": "GBPJPY",
+          "train_start": "2017-04-12",
+          "train_end": "2022-04-11",
+          "test_start": "2022-04-22",
+          "test_end": "2023-04-21",
+          "rows": 261,
+          "auc": 0.6359,
+          "accuracy": 0.5709
+        },
+        {
+          "symbol": "GBPJPY",
+          "train_start": "2018-04-12",
+          "train_end": "2023-04-11",
+          "test_start": "2023-04-24",
+          "test_end": "2024-04-19",
+          "rows": 260,
+          "auc": 0.7232,
+          "accuracy": 0.6346
+        },
+        {
+          "symbol": "GBPJPY",
+          "train_start": "2019-04-12",
+          "train_end": "2024-04-11",
+          "test_start": "2024-04-22",
+          "test_end": "2025-04-17",
+          "rows": 258,
+          "auc": 0.7063,
+          "accuracy": 0.6744
+        },
+        {
+          "symbol": "GBPJPY",
+          "train_start": "2020-04-13",
+          "train_end": "2025-04-11",
+          "test_start": "2025-04-22",
+          "test_end": "2026-04-21",
+          "rows": 259,
+          "auc": 0.7232,
+          "accuracy": 0.668
+        },
+        {
+          "symbol": "GBPJPY",
+          "train_start": "2021-04-12",
+          "train_end": "2026-04-10",
+          "test_start": "2026-04-22",
+          "test_end": "2026-12-02",
+          "rows": 161,
+          "auc": 0.6844,
+          "accuracy": 0.6149
+        }
+      ]
+    },
+    "USDJPY": {
+      "backend": "logistic",
+      "oos_auc": 0.6094,
+      "oos_accuracy": 0.5823,
+      "oos_rows": 2497,
+      "folds": [
+        {
+          "symbol": "USDJPY",
+          "train_start": "2012-04-12",
+          "train_end": "2017-04-11",
+          "test_start": "2017-04-24",
+          "test_end": "2018-04-20",
+          "rows": 258,
+          "auc": 0.5873,
+          "accuracy": 0.5736
+        },
+        {
+          "symbol": "USDJPY",
+          "train_start": "2013-04-12",
+          "train_end": "2018-04-11",
+          "test_start": "2018-04-23",
+          "test_end": "2019-04-19",
+          "rows": 260,
+          "auc": 0.6228,
+          "accuracy": 0.5038
+        },
+        {
+          "symbol": "USDJPY",
+          "train_start": "2014-04-14",
+          "train_end": "2019-04-11",
+          "test_start": "2019-04-22",
+          "test_end": "2020-04-21",
+          "rows": 261,
+          "auc": 0.6749,
+          "accuracy": 0.636
+        },
+        {
+          "symbol": "USDJPY",
+          "train_start": "2015-04-13",
+          "train_end": "2020-04-10",
+          "test_start": "2020-04-22",
+          "test_end": "2021-04-21",
+          "rows": 261,
+          "auc": 0.6599,
+          "accuracy": 0.6475
+        },
+        {
+          "symbol": "USDJPY",
+          "train_start": "2016-04-12",
+          "train_end": "2021-04-09",
+          "test_start": "2021-04-22",
+          "test_end": "2022-04-21",
+          "rows": 261,
+          "auc": 0.7238,
+          "accuracy": 0.5211
+        },
+        {
+          "symbol": "USDJPY",
+          "train_start": "2017-04-12",
+          "train_end": "2022-04-11",
+          "test_start": "2022-04-22",
+          "test_end": "2023-04-21",
+          "rows": 261,
+          "auc": 0.587,
+          "accuracy": 0.5287
+        },
+        {
+          "symbol": "USDJPY",
+          "train_start": "2018-04-12",
+          "train_end": "2023-04-11",
+          "test_start": "2023-04-24",
+          "test_end": "2024-04-19",
+          "rows": 260,
+          "auc": 0.6352,
+          "accuracy": 0.6308
+        },
+        {
+          "symbol": "USDJPY",
+          "train_start": "2019-04-12",
+          "train_end": "2024-04-11",
+          "test_start": "2024-04-22",
+          "test_end": "2025-04-17",
+          "rows": 258,
+          "auc": 0.6492,
+          "accuracy": 0.6318
+        },
+        {
+          "symbol": "USDJPY",
+          "train_start": "2020-04-13",
+          "train_end": "2025-04-11",
+          "test_start": "2025-04-22",
+          "test_end": "2026-04-21",
+          "rows": 259,
+          "auc": 0.6062,
+          "accuracy": 0.583
+        },
+        {
+          "symbol": "USDJPY",
+          "train_start": "2021-04-12",
+          "train_end": "2026-04-10",
+          "test_start": "2026-04-22",
+          "test_end": "2026-11-30",
+          "rows": 158,
+          "auc": 0.654,
+          "accuracy": 0.557
+        }
+      ]
+    },
+    "AUDUSD": {
+      "backend": "lightgbm",
+      "oos_auc": 0.5708,
+      "oos_accuracy": 0.5445,
+      "oos_rows": 2437,
+      "folds": [
+        {
+          "symbol": "AUDUSD",
+          "train_start": "2012-07-05",
+          "train_end": "2017-07-04",
+          "test_start": "2017-07-17",
+          "test_end": "2018-07-13",
+          "rows": 259,
+          "auc": 0.5221,
+          "accuracy": 0.5483
+        },
+        {
+          "symbol": "AUDUSD",
+          "train_start": "2013-07-05",
+          "train_end": "2018-07-04",
+          "test_start": "2018-07-16",
+          "test_end": "2019-07-12",
+          "rows": 258,
+          "auc": 0.6086,
+          "accuracy": 0.5853
+        },
+        {
+          "symbol": "AUDUSD",
+          "train_start": "2014-07-07",
+          "train_end": "2019-07-04",
+          "test_start": "2019-07-15",
+          "test_end": "2020-07-14",
+          "rows": 262,
+          "auc": 0.5718,
+          "accuracy": 0.5382
+        },
+        {
+          "symbol": "AUDUSD",
+          "train_start": "2015-07-06",
+          "train_end": "2020-07-03",
+          "test_start": "2020-07-15",
+          "test_end": "2021-07-14",
+          "rows": 261,
+          "auc": 0.6566,
+          "accuracy": 0.5594
+        },
+        {
+          "symbol": "AUDUSD",
+          "train_start": "2016-07-05",
+          "train_end": "2021-07-02",
+          "test_start": "2021-07-15",
+          "test_end": "2022-07-14",
+          "rows": 261,
+          "auc": 0.5347,
+          "accuracy": 0.5441
+        },
+        {
+          "symbol": "AUDUSD",
+          "train_start": "2017-07-05",
+          "train_end": "2022-07-04",
+          "test_start": "2022-07-15",
+          "test_end": "2023-07-14",
+          "rows": 261,
+          "auc": 0.6563,
+          "accuracy": 0.5441
+        },
+        {
+          "symbol": "AUDUSD",
+          "train_start": "2018-07-05",
+          "train_end": "2023-07-04",
+          "test_start": "2023-07-17",
+          "test_end": "2024-07-12",
+          "rows": 259,
+          "auc": 0.612,
+          "accuracy": 0.5328
+        },
+        {
+          "symbol": "AUDUSD",
+          "train_start": "2019-07-05",
+          "train_end": "2024-07-04",
+          "test_start": "2024-07-15",
+          "test_end": "2025-07-14",
+          "rows": 258,
+          "auc": 0.5429,
+          "accuracy": 0.5233
+        },
+        {
+          "symbol": "AUDUSD",
+          "train_start": "2020-07-06",
+          "train_end": "2025-07-04",
+          "test_start": "2025-07-15",
+          "test_end": "2026-07-14",
+          "rows": 259,
+          "auc": 0.6362,
+          "accuracy": 0.5483
+        },
+        {
+          "symbol": "AUDUSD",
+          "train_start": "2021-07-05",
+          "train_end": "2026-07-03",
+          "test_start": "2026-07-15",
+          "test_end": "2026-11-30",
+          "rows": 99,
+          "auc": 0.465,
+          "accuracy": 0.4848
+        }
+      ]
+    },
+    "NZDUSD": {
+      "backend": "logistic",
+      "oos_auc": 0.5957,
+      "oos_accuracy": 0.5717,
+      "oos_rows": 2498,
+      "folds": [
+        {
+          "symbol": "NZDUSD",
+          "train_start": "2012-04-12",
+          "train_end": "2017-04-11",
+          "test_start": "2017-04-24",
+          "test_end": "2018-04-20",
+          "rows": 258,
+          "auc": 0.5889,
+          "accuracy": 0.5581
+        },
+        {
+          "symbol": "NZDUSD",
+          "train_start": "2013-04-12",
+          "train_end": "2018-04-11",
+          "test_start": "2018-04-23",
+          "test_end": "2019-04-19",
+          "rows": 260,
+          "auc": 0.6181,
+          "accuracy": 0.5308
+        },
+        {
+          "symbol": "NZDUSD",
+          "train_start": "2014-04-14",
+          "train_end": "2019-04-11",
+          "test_start": "2019-04-22",
+          "test_end": "2020-04-21",
+          "rows": 261,
+          "auc": 0.6646,
+          "accuracy": 0.5326
+        },
+        {
+          "symbol": "NZDUSD",
+          "train_start": "2015-04-13",
+          "train_end": "2020-04-10",
+          "test_start": "2020-04-22",
+          "test_end": "2021-04-21",
+          "rows": 261,
+          "auc": 0.6772,
+          "accuracy": 0.5479
+        },
+        {
+          "symbol": "NZDUSD",
+          "train_start": "2016-04-12",
+          "train_end": "2021-04-09",
+          "test_start": "2021-04-22",
+          "test_end": "2022-04-21",
+          "rows": 261,
+          "auc": 0.5802,
+          "accuracy": 0.5632
+        },
+        {
+          "symbol": "NZDUSD",
+          "train_start": "2017-04-12",
+          "train_end": "2022-04-11",
+          "test_start": "2022-04-22",
+          "test_end": "2023-04-21",
+          "rows": 261,
+          "auc": 0.5985,
+          "accuracy": 0.5632
+        },
+        {
+          "symbol": "NZDUSD",
+          "train_start": "2018-04-12",
+          "train_end": "2023-04-11",
+          "test_start": "2023-04-24",
+          "test_end": "2024-04-19",
+          "rows": 260,
+          "auc": 0.6541,
+          "accuracy": 0.5692
+        },
+        {
+          "symbol": "NZDUSD",
+          "train_start": "2019-04-12",
+          "train_end": "2024-04-11",
+          "test_start": "2024-04-22",
+          "test_end": "2025-04-17",
+          "rows": 258,
+          "auc": 0.6339,
+          "accuracy": 0.5891
+        },
+        {
+          "symbol": "NZDUSD",
+          "train_start": "2020-04-13",
+          "train_end": "2025-04-11",
+          "test_start": "2025-04-22",
+          "test_end": "2026-04-21",
+          "rows": 259,
+          "auc": 0.6588,
+          "accuracy": 0.6216
+        },
+        {
+          "symbol": "NZDUSD",
+          "train_start": "2021-04-12",
+          "train_end": "2026-04-10",
+          "test_start": "2026-04-22",
+          "test_end": "2026-11-30",
+          "rows": 159,
+          "auc": 0.7062,
+          "accuracy": 0.6855
+        }
+      ]
+    },
+    "USDCAD": {
+      "backend": "logistic",
+      "oos_auc": 0.6189,
+      "oos_accuracy": 0.5781,
+      "oos_rows": 2498,
+      "folds": [
+        {
+          "symbol": "USDCAD",
+          "train_start": "2012-04-12",
+          "train_end": "2017-04-11",
+          "test_start": "2017-04-24",
+          "test_end": "2018-04-20",
+          "rows": 258,
+          "auc": 0.6732,
+          "accuracy": 0.5155
+        },
+        {
+          "symbol": "USDCAD",
+          "train_start": "2013-04-12",
+          "train_end": "2018-04-11",
+          "test_start": "2018-04-23",
+          "test_end": "2019-04-19",
+          "rows": 260,
+          "auc": 0.6144,
+          "accuracy": 0.5846
+        },
+        {
+          "symbol": "USDCAD",
+          "train_start": "2014-04-14",
+          "train_end": "2019-04-11",
+          "test_start": "2019-04-22",
+          "test_end": "2020-04-21",
+          "rows": 261,
+          "auc": 0.6406,
+          "accuracy": 0.6245
+        },
+        {
+          "symbol": "USDCAD",
+          "train_start": "2015-04-13",
+          "train_end": "2020-04-10",
+          "test_start": "2020-04-22",
+          "test_end": "2021-04-21",
+          "rows": 261,
+          "auc": 0.5805,
+          "accuracy": 0.4291
+        },
+        {
+          "symbol": "USDCAD",
+          "train_start": "2016-04-12",
+          "train_end": "2021-04-09",
+          "test_start": "2021-04-22",
+          "test_end": "2022-04-21",
+          "rows": 261,
+          "auc": 0.6312,
+          "accuracy": 0.613
+        },
+        {
+          "symbol": "USDCAD",
+          "train_start": "2017-04-12",
+          "train_end": "2022-04-11",
+          "test_start": "2022-04-22",
+          "test_end": "2023-04-21",
+          "rows": 261,
+          "auc": 0.6669,
+          "accuracy": 0.5364
+        },
+        {
+          "symbol": "USDCAD",
+          "train_start": "2018-04-12",
+          "train_end": "2023-04-11",
+          "test_start": "2023-04-24",
+          "test_end": "2024-04-19",
+          "rows": 260,
+          "auc": 0.6419,
+          "accuracy": 0.6115
+        },
+        {
+          "symbol": "USDCAD",
+          "train_start": "2019-04-12",
+          "train_end": "2024-04-11",
+          "test_start": "2024-04-22",
+          "test_end": "2025-04-17",
+          "rows": 258,
+          "auc": 0.6683,
+          "accuracy": 0.6202
+        },
+        {
+          "symbol": "USDCAD",
+          "train_start": "2020-04-13",
+          "train_end": "2025-04-11",
+          "test_start": "2025-04-22",
+          "test_end": "2026-04-21",
+          "rows": 259,
+          "auc": 0.6445,
+          "accuracy": 0.6023
+        },
+        {
+          "symbol": "USDCAD",
+          "train_start": "2021-04-12",
+          "train_end": "2026-04-10",
+          "test_start": "2026-04-22",
+          "test_end": "2026-11-30",
+          "rows": 159,
+          "auc": 0.7529,
+          "accuracy": 0.6855
+        }
+      ]
+    },
+    "NAS100": {
+      "backend": "logistic",
+      "oos_auc": 0.525,
+      "oos_accuracy": 0.4689,
+      "oos_rows": 2408,
+      "folds": [
+        {
+          "symbol": "NAS100",
+          "train_start": "2012-04-18",
+          "train_end": "2017-04-17",
+          "test_start": "2017-04-28",
+          "test_end": "2018-04-27",
+          "rows": 251,
+          "auc": 0.6057,
+          "accuracy": 0.4382
+        },
+        {
+          "symbol": "NAS100",
+          "train_start": "2013-04-18",
+          "train_end": "2018-04-17",
+          "test_start": "2018-04-30",
+          "test_end": "2019-04-26",
+          "rows": 250,
+          "auc": 0.4499,
+          "accuracy": 0.496
+        },
+        {
+          "symbol": "NAS100",
+          "train_start": "2014-04-21",
+          "train_end": "2019-04-17",
+          "test_start": "2019-04-29",
+          "test_end": "2020-04-27",
+          "rows": 252,
+          "auc": 0.5145,
+          "accuracy": 0.3968
+        },
+        {
+          "symbol": "NAS100",
+          "train_start": "2015-04-20",
+          "train_end": "2020-04-17",
+          "test_start": "2020-04-28",
+          "test_end": "2021-04-27",
+          "rows": 252,
+          "auc": 0.6296,
+          "accuracy": 0.6111
+        },
+        {
+          "symbol": "NAS100",
+          "train_start": "2016-04-18",
+          "train_end": "2021-04-16",
+          "test_start": "2021-04-28",
+          "test_end": "2022-04-27",
+          "rows": 253,
+          "auc": 0.4035,
+          "accuracy": 0.4743
+        },
+        {
+          "symbol": "NAS100",
+          "train_start": "2017-04-18",
+          "train_end": "2022-04-14",
+          "test_start": "2022-04-28",
+          "test_end": "2023-04-27",
+          "rows": 251,
+          "auc": 0.5851,
+          "accuracy": 0.498
+        },
+        {
+          "symbol": "NAS100",
+          "train_start": "2018-04-18",
+          "train_end": "2023-04-17",
+          "test_start": "2023-04-28",
+          "test_end": "2024-04-26",
+          "rows": 252,
+          "auc": 0.4431,
+          "accuracy": 0.3413
+        },
+        {
+          "symbol": "NAS100",
+          "train_start": "2019-04-18",
+          "train_end": "2024-04-17",
+          "test_start": "2024-04-29",
+          "test_end": "2025-04-25",
+          "rows": 250,
+          "auc": 0.464,
+          "accuracy": 0.416
+        },
+        {
+          "symbol": "NAS100",
+          "train_start": "2020-04-20",
+          "train_end": "2025-04-17",
+          "test_start": "2025-04-28",
+          "test_end": "2026-04-27",
+          "rows": 252,
+          "auc": 0.5541,
+          "accuracy": 0.4881
+        },
+        {
+          "symbol": "NAS100",
+          "train_start": "2021-04-19",
+          "train_end": "2026-04-17",
+          "test_start": "2026-04-28",
+          "test_end": "2026-11-20",
+          "rows": 145,
+          "auc": 0.5808,
+          "accuracy": 0.5724
+        }
+      ]
+    },
+    "EURGBP": {
+      "backend": "lightgbm",
+      "oos_auc": 0.588,
+      "oos_accuracy": 0.5682,
+      "oos_rows": 2434,
+      "folds": [
+        {
+          "symbol": "EURGBP",
+          "train_start": "2012-07-05",
+          "train_end": "2017-07-04",
+          "test_start": "2017-07-17",
+          "test_end": "2018-07-13",
+          "rows": 259,
+          "auc": 0.5424,
+          "accuracy": 0.529
+        },
+        {
+          "symbol": "EURGBP",
+          "train_start": "2013-07-05",
+          "train_end": "2018-07-04",
+          "test_start": "2018-07-16",
+          "test_end": "2019-07-12",
+          "rows": 260,
+          "auc": 0.5347,
+          "accuracy": 0.5692
+        },
+        {
+          "symbol": "EURGBP",
+          "train_start": "2014-07-07",
+          "train_end": "2019-07-04",
+          "test_start": "2019-07-15",
+          "test_end": "2020-07-14",
+          "rows": 262,
+          "auc": 0.5392,
+          "accuracy": 0.5153
+        },
+        {
+          "symbol": "EURGBP",
+          "train_start": "2015-07-06",
+          "train_end": "2020-07-03",
+          "test_start": "2020-07-15",
+          "test_end": "2021-07-14",
+          "rows": 261,
+          "auc": 0.654,
+          "accuracy": 0.6552
+        },
+        {
+          "symbol": "EURGBP",
+          "train_start": "2016-07-05",
+          "train_end": "2021-07-02",
+          "test_start": "2021-07-15",
+          "test_end": "2022-07-14",
+          "rows": 261,
+          "auc": 0.6173,
+          "accuracy": 0.567
+        },
+        {
+          "symbol": "EURGBP",
+          "train_start": "2017-07-05",
+          "train_end": "2022-07-04",
+          "test_start": "2022-07-15",
+          "test_end": "2023-07-14",
+          "rows": 261,
+          "auc": 0.616,
+          "accuracy": 0.59
+        },
+        {
+          "symbol": "EURGBP",
+          "train_start": "2018-07-05",
+          "train_end": "2023-07-04",
+          "test_start": "2023-07-17",
+          "test_end": "2024-07-12",
+          "rows": 259,
+          "auc": 0.5918,
+          "accuracy": 0.5714
+        },
+        {
+          "symbol": "EURGBP",
+          "train_start": "2019-07-05",
+          "train_end": "2024-07-04",
+          "test_start": "2024-07-15",
+          "test_end": "2025-07-14",
+          "rows": 258,
+          "auc": 0.5887,
+          "accuracy": 0.5426
+        },
+        {
+          "symbol": "EURGBP",
+          "train_start": "2020-07-06",
+          "train_end": "2025-07-04",
+          "test_start": "2025-07-15",
+          "test_end": "2026-07-14",
+          "rows": 259,
+          "auc": 0.649,
+          "accuracy": 0.6023
+        },
+        {
+          "symbol": "EURGBP",
+          "train_start": "2021-07-05",
+          "train_end": "2026-07-03",
+          "test_start": "2026-07-15",
+          "test_end": "2026-11-23",
+          "rows": 94,
+          "auc": 0.5302,
+          "accuracy": 0.4894
+        }
+      ]
+    }
+  }
+}

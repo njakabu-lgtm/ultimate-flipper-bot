@@ -1,0 +1,6 @@
+MetaTrader5
+requests>=2.31
+python-dotenv>=1.0
+numpy>=1.26
+pandas>=2.1
+lightgbm>=4.3

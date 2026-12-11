@@ -1,0 +1,55 @@
+# Credentials
+.env
+.env.*
+!.env.example
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# Runtime
+logs/
+state/
+backups/
+state.sim.json
+
+# Control agent runtime
+agent/runtime.json
+agent/pairing.txt
+agent/bot.pid
+agent/bot.out
+agent/agent.log
+agent/agent.out
+
+# Android build output
+android/.build/
+android/.gradle/
+android/local.properties
+
+# OS
+.DS_Store
+Thumbs.db
+
+android/UltimateFlipper.apk
+android/UltimateFlipper.apk.idsig
+android/UltimateFlipper-v*.apk
+android/UltimateFlipper-v*.apk.idsig
+
+# apksigner v4 sidecar
+android/*.idsig
+
+state.remote.json
+checklogs/
+
+# Runtime journals and model artefacts built locally
+data/*.sqlite
+data/*.sqlite-*
+data/ezee/*.csv
