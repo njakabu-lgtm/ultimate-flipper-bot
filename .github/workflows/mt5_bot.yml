@@ -96,6 +96,8 @@ jobs:
       MAX_SECONDS: ${{ inputs.max_seconds || vars.MAX_SECONDS || '20400' }}
       FLIP_HANDOFF_SECONDS: ${{ vars.FLIP_HANDOFF_SECONDS || '600' }}
       STATE_SYNC_INTERVAL: ${{ vars.STATE_SYNC_INTERVAL || '300' }}
+      STATE_SYNC_MODE: ${{ vars.STATE_SYNC_MODE || 'git' }}
+      NTFY_TOPIC: ${{ vars.NTFY_TOPIC || '' }}
       ACTION: ${{ inputs.action || 'trade' }}
       DRY_RUN: ${{ inputs.dry_run || vars.DRY_RUN || 'false' }}
       SYMBOLS: ${{ inputs.symbols || vars.SYMBOLS || 'GOLD' }}
@@ -635,7 +637,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          python scripts/state_sync.py --once
+          python scripts/state_sync.py --once --git
 
       - name: Upload state and logs
         if: always()
