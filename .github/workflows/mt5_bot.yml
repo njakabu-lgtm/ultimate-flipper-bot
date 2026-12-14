@@ -52,6 +52,7 @@ on:
           - check
           - inspect
           - flatten
+          - sniper
       rsi_oversold:
         description: "Optional RSI oversold override (blank = 30)"
         required: false
@@ -64,6 +65,46 @@ on:
         description: "Continuous run seconds (default 20400 = 5h40m)"
         required: false
         default: "20400"
+        type: string
+      sniper_symbol:
+        description: "Manual order: symbol (e.g. NAS100, GOLD)"
+        required: false
+        default: ""
+        type: string
+      sniper_side:
+        description: "Manual order: BUY or SELL"
+        required: false
+        default: ""
+        type: string
+      sniper_type:
+        description: "Manual order: limit, stop or market"
+        required: false
+        default: "limit"
+        type: string
+      sniper_entry:
+        description: "Manual order: entry price (limit/stop)"
+        required: false
+        default: ""
+        type: string
+      sniper_sl:
+        description: "Manual order: stop loss price"
+        required: false
+        default: ""
+        type: string
+      sniper_tp:
+        description: "Manual order: take profit price"
+        required: false
+        default: ""
+        type: string
+      sniper_volume:
+        description: "Manual order: lots"
+        required: false
+        default: "0.1"
+        type: string
+      sniper_dry:
+        description: "Manual order: true = validate only, false = send"
+        required: false
+        default: "true"
         type: string
 
 concurrency:
@@ -99,6 +140,14 @@ jobs:
       STATE_SYNC_MODE: ${{ vars.STATE_SYNC_MODE || 'git' }}
       NTFY_TOPIC: ${{ vars.NTFY_TOPIC || '' }}
       ACTION: ${{ inputs.action || 'trade' }}
+      SNIPER_SYMBOL: ${{ inputs.sniper_symbol || '' }}
+      SNIPER_SIDE: ${{ inputs.sniper_side || '' }}
+      SNIPER_TYPE: ${{ inputs.sniper_type || 'limit' }}
+      SNIPER_ENTRY: ${{ inputs.sniper_entry || '' }}
+      SNIPER_SL: ${{ inputs.sniper_sl || '' }}
+      SNIPER_TP: ${{ inputs.sniper_tp || '' }}
+      SNIPER_VOLUME: ${{ inputs.sniper_volume || '0.1' }}
+      SNIPER_DRY: ${{ inputs.sniper_dry || 'true' }}
       DRY_RUN: ${{ inputs.dry_run || vars.DRY_RUN || 'false' }}
       SYMBOLS: ${{ inputs.symbols || vars.SYMBOLS || 'GOLD' }}
       ENGINE: ${{ vars.ENGINE || 'flip' }}
@@ -620,6 +669,8 @@ jobs:
             python scripts/inspect_symbols.py
           } elseif ($env:ACTION -eq "flatten") {
             python main.py --flatten --live
+          } elseif ($env:ACTION -eq "sniper") {
+            python scripts/sniper_order.py
           } else {
             $sync = Start-Process -FilePath "python" `
               -ArgumentList "scripts/state_sync.py" `
