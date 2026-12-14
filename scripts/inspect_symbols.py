@@ -89,6 +89,30 @@ def main() -> int:
                 "digits=" + str(getattr(info, "digits", None)),
                 flush=True,
             )
+            if not info:
+                continue
+            tick = mt5.symbol_info_tick(name)
+            print(
+                "TICK",
+                name,
+                "bid=" + str(getattr(tick, "bid", None) if tick else None),
+                "ask=" + str(getattr(tick, "ask", None) if tick else None),
+                "time=" + str(getattr(tick, "time", None) if tick else None),
+                "spread=" + str(getattr(info, "spread", None)),
+                flush=True,
+            )
+            print(
+                "SPEC",
+                name,
+                "contract=" + str(getattr(info, "trade_contract_size", None)),
+                "vol_min=" + str(getattr(info, "volume_min", None)),
+                "vol_step=" + str(getattr(info, "volume_step", None)),
+                "tick_value=" + str(getattr(info, "trade_tick_value", None)),
+                "tick_size=" + str(getattr(info, "trade_tick_size", None)),
+                "stop_level=" + str(getattr(info, "trade_stops_level", None)),
+                "freeze=" + str(getattr(info, "trade_freeze_level", None)),
+                flush=True,
+            )
         return 0
     finally:
         try:
