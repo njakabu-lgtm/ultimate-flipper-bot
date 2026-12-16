@@ -6,10 +6,14 @@ name: MT5 Flipper Bot
 # GitHub's event payload. Use repository secrets for a real account.
 on:
   # Rolling 5-hour stream blocks.  Each block runs continuously, and the next
-  # scheduled block replaces it.  This is the maximum practical continuous
-  # execution on a GitHub-hosted Windows runner.
-  schedule:
-    - cron: "0 */5 * * *"
+  # block replaces it.  This is the maximum practical continuous execution on a
+  # GitHub-hosted Windows runner.
+  #
+  # NOTE: this workflow deliberately has NO cron of its own.  GitHub's schedule
+  # is routinely late (observed +31 minutes), which used to collide with the
+  # keep-alive dispatch and cancel a freshly started block two minutes in.
+  # "Bot keep alive" (every 5 hours) is the single stream starter; "Bot
+  # watchdog" (every 15 minutes) rescues a dead stream between blocks.
   workflow_dispatch:
     inputs:
       mt5_login:
