@@ -1,0 +1,112 @@
+name: Bot watchdog
+
+# Safety net between 5-hour blocks.  The cron in mt5_bot.yml only fires every
+# five hours, so a run that dies early (runner eviction, crash mid-step) leaves
+# the account unmanaged until the next tick.  This watchdog polls every 15
+# minutes and dispatches a fresh block whenever the stream is dead.
+#
+# Rules:
+#   - mt5_bot.yml disabled or BOT_ENABLED=false  -> do nothing
+#   - a run is queued or in progress             -> do nothing
+#   - last run succeeded and is < 5h15m old      -> do nothing (cron will take it)
+#   - last run failed/cancelled/timed out        -> dispatch after an 8m grace
+#   - no run at all, or last run > 5h20m old     -> dispatch
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: flipper-watchdog
+  cancel-in-progress: false
+
+jobs:
+  rescue:
+    if: vars.BOT_ENABLED != 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Dispatch bot when the stream is dead
+        env:
+          GH_TOKEN: ${{ secrets.BOT_PAT || secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if [ -z "${GH_TOKEN}" ]; then
+            echo "::error::Set the BOT_PAT repository secret (actions:write)."
+            exit 1
+          fi
+
+          api="https://api.github.com/repos/${REPO}/actions/workflows/mt5_bot.yml"
+          headers=(
+            -H "Authorization: Bearer ${GH_TOKEN}"
+            -H "Accept: application/vnd.github+json"
+            -H "X-GitHub-Api-Version: 2022-11-28"
+            -H "User-Agent: ultimate-flipper-watchdog"
+          )
+
+          state=$(curl -fsS "${headers[@]}" "${api}" | jq -r '.state // "unknown"')
+          if [ "${state}" != "active" ]; then
+            echo "mt5_bot.yml state=${state}; watchdog idle"
+            exit 0
+          fi
+
+          runs=$(curl -fsS "${headers[@]}" "${api}/runs?per_page=10")
+
+          live=$(echo "${runs}" | jq '[.workflow_runs[] | select(.status=="in_progress" or .status=="queued")] | length')
+          if [ "${live}" -gt 0 ]; then
+            echo "stream is live (${live} active/queued); watchdog idle"
+            exit 0
+          fi
+
+          last_status=$(echo "${runs}" | jq -r '.workflow_runs[0].status // "none"')
+          last_conclusion=$(echo "${runs}" | jq -r '.workflow_runs[0].conclusion // "none"')
+          last_updated=$(echo "${runs}" | jq -r '.workflow_runs[0].updated_at // ""')
+
+          if [ "${last_status}" = "none" ]; then
+            echo "no runs found; dispatching a fresh block"
+            dispatch=1
+          else
+            ended=$(date -u -d "${last_updated}" +%s)
+            now=$(date -u +%s)
+            age_min=$(( (now - ended) / 60 ))
+            echo "last run: status=${last_status} conclusion=${last_conclusion} ended ${age_min}m ago"
+
+            dispatch=0
+            case "${last_conclusion}" in
+              success)
+                # Healthy block.  Only rescue if the 5h cron clearly missed.
+                if [ "${age_min}" -gt 320 ]; then
+                  echo "last run is stale (${age_min}m old); dispatching"
+                  dispatch=1
+                fi
+                ;;
+              failure|cancelled|timed_out|startup_failure|stale)
+                if [ "${age_min}" -ge 8 ]; then
+                  echo "last run died (${last_conclusion}); dispatching"
+                  dispatch=1
+                else
+                  echo "recent death (${age_min}m); letting the scheduler try first"
+                fi
+                ;;
+              *)
+                echo "unrecognised conclusion '${last_conclusion}'; leaving it alone"
+                ;;
+            esac
+          fi
+
+          if [ "${dispatch}" -ne 1 ]; then
+            echo "watchdog idle"
+            exit 0
+          fi
+
+          curl -fsS -X POST "${headers[@]}" \
+            -H "Content-Type: application/json" \
+            -d '{"ref":"main","inputs":{"action":"trade","dry_run":"false"}}' \
+            "${api}/dispatches"
+          echo "dispatched"
