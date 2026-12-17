@@ -74,6 +74,11 @@ from core.timeframe_council import TimeframeCouncil
 from core.trade_db import TradeDB
 from strategy.engine import FlipperStrategy
 
+# Ceiling for the cash risk carried by every open swing basket combined,
+# expressed as a share of balance.  Scale-ins are refused once the book
+# would cross it.  Set to 0.0 to disable the ceiling.
+MAX_AGGREGATE_RISK_PCT = 0.06
+
 TIMEFRAME_MINUTES = {
     "M1": 1,
     "M5": 5,
@@ -652,6 +657,66 @@ class FlipperBot:
                 known_magics=self.bot_magics,
             )
             self._record_adopted(managed_positions, actions)
+
+            # Book take-profit: once the summed floating P/L of every
+            # bot-owned position reaches FLIP_BOOK_PROFIT_TARGET, bank it —
+            # cancel resting orders and close the whole bot book at market.
+            # The bot stays alive and keeps scanning on the next loop.
+            book_target = float(
+                self.settings.flip_book_profit_target or 0.0
+            )
+            if book_target > 0 and bot_positions:
+                book_profit = round(
+                    sum(float(p.profit or 0.0) for p in bot_positions), 2
+                )
+                if book_profit >= book_target:
+                    record(
+                        actions,
+                        "book_target",
+                        target=round(book_target, 2),
+                        profit=book_profit,
+                        positions=len(bot_positions),
+                        balance=round(float(account.balance), 2),
+                    )
+                    self._flatten_if_needed(actions, scope="bot")
+                    account = self.client.get_account()
+                    return self._finish(
+                        state,
+                        account,
+                        daily,
+                        actions,
+                        started,
+                        started_at,
+                        status="book_target",
+                    )
+
+            # Manual/out-of-universe baskets get price-only management before
+            # the entry scanner runs, so a NAS or gold fill is trailed even
+            # though its symbol is not part of the swing universe.
+            if self.swing and self.engine_name == "flip":
+                universe = {name.upper() for name in self.settings.symbols}
+                for basket in baskets:
+                    if basket.symbol.upper() in universe:
+                        continue
+                    try:
+                        outside_tick = self.client.get_tick(basket.symbol)
+                        outside_state = (
+                            self._swing_state.get(basket.symbol) or {}
+                        )
+                        self.manage_out_of_universe(
+                            basket.symbol,
+                            outside_state,
+                            outside_tick,
+                            actions=actions,
+                            account=account,
+                            basket=basket,
+                        )
+                    except Exception as exc:  # noqa: BLE001
+                        self.logger.warning(
+                            "out-of-universe manage %s failed: %s",
+                            basket.symbol,
+                            exc,
+                        )
 
             symbols_state: dict[str, dict] = {}
             symbol_errors: list[str] = []
@@ -2182,6 +2247,28 @@ class FlipperBot:
             total += self._volume_risk_usd(
                 position.volume, info, distance
             )
+        return total
+
+    def _position_risk_usd(self, position: Position, info: SymbolInfo) -> float:
+        """Cash at risk on one leg, measured from its fill to its live stop."""
+
+        stop = float(position.sl or 0.0)
+        if stop <= 0:
+            return 0.0
+        distance = abs(float(position.price_open or 0.0) - stop)
+        return self._volume_risk_usd(float(position.volume), info, distance)
+
+    def _aggregate_swing_risk_usd(self, baskets: list[Basket]) -> float:
+        """Total cash risk across every open basket's live stops."""
+
+        total = 0.0
+        for basket in baskets:
+            try:
+                info = self.client.get_symbol_info(basket.symbol)
+            except Exception:  # noqa: BLE001
+                continue
+            for position in basket.positions:
+                total += self._position_risk_usd(position, info)
         return total
 
     def _flip_lot(
@@ -3784,6 +3871,16 @@ class FlipperBot:
         )
         open_risk = self._basket_risk_usd(basket, info, distance)
         next_risk = self._volume_risk_usd(next_volume, info, distance)
+        aggregate_cap = float(account.balance) * MAX_AGGREGATE_RISK_PCT
+        if aggregate_cap > 0:
+            book_risk = self._aggregate_swing_risk_usd(baskets)
+            headroom = max(0.0, aggregate_cap - book_risk)
+            # ``add_allowed`` compares open_risk + next_risk against the cap.
+            # Hand it this basket's open risk plus the book headroom so the
+            # test collapses to "does the new leg fit inside the headroom".
+            risk_cap_value = open_risk + headroom
+        else:
+            risk_cap_value = 0.0
         allowed, why = add_allowed(
             side=side,
             probability=float(probability),
@@ -3794,7 +3891,7 @@ class FlipperBot:
             max_levels=int(self.settings.flip_swing_max_levels),
             open_risk=open_risk,
             next_risk=next_risk,
-            risk_cap=0.0,
+            risk_cap=risk_cap_value,
         )
         if allowed and next_volume > 0 and h4_bias == side:
             prior_partial = bool(state.get("partial_done"))
@@ -3895,6 +3992,162 @@ class FlipperBot:
                 tp=round(target, info.digits),
             )
         return changed
+
+    def manage_out_of_universe(
+        self,
+        symbol: str,
+        state: dict,
+        tick: Tick,
+        info: SymbolInfo | None = None,
+        actions: list[dict] | None = None,
+        account: Account | None = None,
+        basket: Basket | None = None,
+    ) -> float:
+        """Price-only management for a basket the entry scanner ignores.
+
+        Manual entries (NAS, gold) get the same partial and trail the swing
+        engine applies to its own baskets, with two hard limits: no adds and
+        no re-entries.  The symbol is never added to the trading universe, so
+        nothing here can create a new position.
+        """
+
+        universe = {name.upper() for name in self.settings.symbols}
+        if symbol.upper() in universe:
+            return 0.0
+        bucket = actions if actions is not None else []
+        if info is None:
+            info = self.client.get_symbol_info(symbol)
+        if basket is None:
+            positions = self._flip_managed_positions(
+                self.client.get_positions(symbol=symbol), symbol=symbol
+            )
+            found = self.baskets.build_baskets(
+                positions, known_magics=self.bot_magics
+            )
+            basket = found[0] if found else None
+        if basket is None or not basket.positions:
+            self._swing_state.pop(symbol, None)
+            return 0.0
+
+        side = basket.direction
+        price = tick.bid if side == "BUY" else tick.ask
+        entry = float(basket.avg_entry)
+        atr_value = float((state or {}).get("atr") or 0.0)
+        if atr_value <= 0:
+            try:
+                rates = self.client.get_rates(
+                    symbol, 120, timeframe="D1"
+                )
+                atr_value = atr(rates, self.settings.atr_period)
+            except Exception as exc:  # noqa: BLE001
+                self.logger.warning(
+                    "out-of-universe ATR %s failed: %s", symbol, exc
+                )
+                atr_value = 0.0
+        if atr_value <= 0:
+            return 0.0
+
+        if not state:
+            built = {
+                "side": side,
+                "entry": entry,
+                "atr": atr_value,
+                "stop": float(basket.positions[0].sl or 0.0),
+                "target": float(basket.tp or 0.0),
+                "partial_trigger": 0.0,
+                "partial_done": False,
+                "be_done": False,
+                "extended": False,
+                "levels": basket.levels,
+                "probability": 0.0,
+                "opened_at": float(basket.opened_at or time.time()),
+                "out_of_universe": True,
+            }
+            if isinstance(state, dict):
+                state.update(built)
+            else:
+                state = built
+        state["atr"] = atr_value
+        state["levels"] = basket.levels
+
+        progress = (price - entry) if side == "BUY" else (entry - price)
+
+        # 40% off at 0.35 ATR of progress.
+        if not state.get("partial_done") and progress >= 0.35 * atr_value:
+            for position in sorted(
+                basket.positions, key=lambda p: p.volume, reverse=True
+            ):
+                amount = partial_volume(
+                    position.volume,
+                    self.settings.flip_swing_partial_frac,
+                    min_lot=info.volume_min,
+                    max_lot=info.volume_max,
+                    step=info.volume_step,
+                )
+                if amount > 0:
+                    if not self.settings.dry_run:
+                        self.client.close_position(
+                            position.ticket,
+                            comment="oou partial",
+                            volume=amount,
+                        )
+                    record(
+                        bucket,
+                        "partial_close",
+                        symbol=symbol,
+                        ticket=position.ticket,
+                        volume=round(amount, 4),
+                        reason="oou_partial",
+                    )
+                    break
+            state["partial_done"] = True
+
+        # 1 ATR trail, armed once the trade is 1 ATR in profit, ratcheting only.
+        if progress >= atr_value:
+            candidate = (
+                price - atr_value if side == "BUY" else price + atr_value
+            )
+            candidate = round(candidate, info.digits)
+            current = float(state.get("stop") or 0.0)
+            better = (
+                candidate > current
+                if side == "BUY"
+                else (current <= 0 or candidate < current)
+            )
+            if better and abs(candidate - price) > info.point * 2.0:
+                if self._swing_set_stop(
+                    basket,
+                    info,
+                    candidate,
+                    float(basket.tp or 0.0),
+                    bucket,
+                    "oou_trail",
+                ):
+                    state["stop"] = candidate
+
+        # Close what is left if price walks back through the trail level.
+        stop = float(state.get("stop") or 0.0)
+        if stop > 0 and progress > 0:
+            breached = price <= stop if side == "BUY" else price >= stop
+            if breached:
+                if not self.settings.dry_run:
+                    for position in basket.positions:
+                        self.client.close_position(
+                            position.ticket, comment="oou trail"
+                        )
+                record(
+                    bucket,
+                    "close",
+                    symbol=symbol,
+                    reason="oou_trail_hit",
+                    price=round(price, info.digits),
+                    profit=round(basket.profit, 2),
+                )
+                self._swing_state.pop(symbol, None)
+                return basket.profit
+
+        self._swing_state[symbol] = state
+        return basket.profit
 
     def _process_symbol_swing(
         self,
@@ -4926,10 +5179,13 @@ class FlipperBot:
         for order in orders:
             self._cancel_order(order, actions, "flatten")
 
-    def _flatten_if_needed(self, actions: list[dict]) -> None:
+    def _flatten_if_needed(
+        self, actions: list[dict], scope: str | None = None
+    ) -> None:
         self._cancel_bot_orders(actions)
         positions = self.client.get_positions()
-        if self.settings.breaker_close_scope == "bot":
+        scope = scope or self.settings.breaker_close_scope
+        if scope == "bot":
             positions = [
                 p for p in positions if p.magic in self.bot_magics
             ]
@@ -4939,13 +5195,13 @@ class FlipperBot:
             record(
                 actions,
                 "close_all",
-                scope=self.settings.breaker_close_scope,
+                scope=scope,
                 count=len(positions),
                 dry_run=True,
             )
             return
         results = self.client.close_all(
-            scope=self.settings.breaker_close_scope,
+            scope=scope,
             magic=self.settings.magic,
             magics=self.bot_magics,
         )
@@ -4953,7 +5209,7 @@ class FlipperBot:
             record(
                 actions,
                 "close_all",
-                scope=self.settings.breaker_close_scope,
+                scope=scope,
                 ticket=position.ticket,
                 symbol=position.symbol,
                 volume=round(position.volume, 4),

@@ -230,6 +230,7 @@ jobs:
       FLIP_ADOPT_EXTERNAL: ${{ vars.FLIP_ADOPT_EXTERNAL || 'true' }}
       FLIP_PROFILE: ${{ inputs.profile || vars.FLIP_PROFILE || 'swing' }}
       FLIP_PROFIT_TARGET: ${{ vars.FLIP_PROFIT_TARGET || '0' }}
+      FLIP_BOOK_PROFIT_TARGET: ${{ vars.FLIP_BOOK_PROFIT_TARGET || '0' }}
       FLIP_SWING_MODEL_DIR: ${{ vars.FLIP_SWING_MODEL_DIR || 'models/ezee' }}
       FLIP_SWING_TARGET: ${{ vars.FLIP_SWING_TARGET || 'THL_3H' }}
       FLIP_SWING_CANDLE_TF: ${{ vars.FLIP_SWING_CANDLE_TF || 'M10' }}

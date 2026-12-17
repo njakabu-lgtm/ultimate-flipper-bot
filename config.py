@@ -394,6 +394,10 @@ class Settings:
     # excluded).  When crossed the bot flattens every position it owns and
     # halts for the rest of the day.  0 disables the guard.
     flip_profit_target: float = 0.0
+    # Floating-profit take-profit for the open book.  When the summed
+    # floating P/L of every bot-owned position reaches this many USD the
+    # bot closes them all at market and carries on scanning.  0 disables.
+    flip_book_profit_target: float = 0.0
 
     # Swing profile: the Ezee 3H/10M model owns the side, the position is
     # held to an ATR barrier, 40% is banked early, the rest trails and
@@ -746,6 +750,9 @@ class Settings:
             ),
             flip_profile=(os.environ.get("FLIP_PROFILE") or "scalp").strip().lower(),
             flip_profit_target=_env_float("FLIP_PROFIT_TARGET", 0.0),
+            flip_book_profit_target=_env_float(
+                "FLIP_BOOK_PROFIT_TARGET", 0.0
+            ),
             flip_inst_windows=(
                 os.environ.get("FLIP_INST_WINDOWS")
                 or "13:00-16:00,18:00-21:00"
@@ -1153,6 +1160,8 @@ class Settings:
             errors.append("SL_UPDATE_TOLERANCE_POINTS cannot be negative")
         if not 0.5 <= self.flip_swing_min_prob < 1.0:
             errors.append("FLIP_SWING_MIN_PROB must be in [0.5, 1)")
+        if self.flip_book_profit_target < 0:
+            errors.append("FLIP_BOOK_PROFIT_TARGET cannot be negative")
         if self.flip_swing_sl_atr <= 0:
             errors.append("FLIP_SWING_SL_ATR must be positive")
         if self.flip_swing_tp_atr <= 0:
@@ -1372,6 +1381,7 @@ class Settings:
             "flip_cycle_cooldown_seconds": self.flip_cycle_cooldown_seconds,
             "flip_profile": self.flip_profile,
             "flip_profit_target": self.flip_profit_target,
+            "flip_book_profit_target": self.flip_book_profit_target,
             "flip_entry_model": self.flip_entry_model,
             "flip_ml_model_path": self.flip_ml_model_path,
             "flip_ml_min_prob": self.flip_ml_min_prob,
