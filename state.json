@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T04:37:19+00:00",
+  "updated_at": "2026-12-17T04:57:04+00:00",
   "mode": "live",
   "account": {
     "login": "****3027",
     "server": "XMGlobalKE-MT5 16",
     "balance": 55.77,
-    "equity": 159.46,
+    "equity": 159.14,
     "margin": 9.12,
-    "margin_free": 150.34,
-    "margin_level": 1748.46,
-    "profit": 21.15,
+    "margin_free": 150.02,
+    "margin_level": 1744.96,
+    "profit": 20.83,
     "currency": "USD",
     "leverage": 400,
     "margin_mode": 2,
@@ -42,7 +42,7 @@
       "avg_entry": 0.64975,
       "last_entry": 0.64975,
       "tp": 0.63068,
-      "profit": 9.04,
+      "profit": 9.16,
       "opened_at": 1796947436,
       "positions": [
         {
@@ -51,10 +51,10 @@
           "side": "SELL",
           "volume": 0.01,
           "price_open": 0.64975,
-          "price_current": 0.64048,
+          "price_current": 0.64036,
           "sl": 0.65516,
           "tp": 0.63068,
-          "profit": 9.27,
+          "profit": 9.39,
           "swap": -0.23,
           "magic": 20264205,
           "comment": "QSWING",
@@ -75,7 +75,7 @@
       "avg_entry": 1.44087,
       "last_entry": 1.44086,
       "tp": null,
-      "profit": 12.11,
+      "profit": 11.67,
       "opened_at": 1796937015,
       "positions": [
         {
@@ -84,10 +84,10 @@
           "side": "BUY",
           "volume": 0.01,
           "price_open": 1.44087,
-          "price_current": 1.44652,
+          "price_current": 1.44631,
           "sl": 1.42824,
           "tp": 1.4535,
-          "profit": 3.91,
+          "profit": 3.76,
           "swap": 0.13,
           "magic": 20263205,
           "comment": "QSWING",
@@ -99,10 +99,10 @@
           "side": "BUY",
           "volume": 0.01,
           "price_open": 1.44088,
-          "price_current": 1.44652,
+          "price_current": 1.44631,
           "sl": 1.43507,
           "tp": 1.45351,
-          "profit": 3.9,
+          "profit": 3.75,
           "swap": 0.13,
           "magic": 20263205,
           "comment": "QSWING",
@@ -114,10 +114,10 @@
           "side": "BUY",
           "volume": 0.01,
           "price_open": 1.44086,
-          "price_current": 1.44652,
+          "price_current": 1.44631,
           "sl": 1.42823,
           "tp": 1.45349,
-          "profit": 3.91,
+          "profit": 3.77,
           "swap": 0.13,
           "magic": 20263205,
           "comment": "QSWING",
@@ -128,11 +128,11 @@
   ],
   "symbols": {
     "GBPJPY": {
-      "price": 207.02,
-      "bid": 207.0,
-      "ask": 207.041,
-      "spread": 0.041,
-      "spread_points": 41.0,
+      "price": 207.017,
+      "bid": 206.998,
+      "ask": 207.036,
+      "spread": 0.038,
+      "spread_points": 38.0,
       "signal": {},
       "basket": null,
       "baskets": [],
@@ -977,13 +977,13 @@
           "open": 206.796,
           "high": 207.09,
           "low": 206.612,
-          "close": 207.0
+          "close": 206.998
         }
       ],
       "swing": {
         "direction": "SELL",
         "state": "ENTER",
-        "probability": 0.3303,
+        "probability": 0.3333,
         "threshold": 0.55,
         "model_side": "SELL",
         "model_reason": "model_sell",
@@ -1002,8 +1002,8 @@
           "reason": "confluence",
           "size_scale": 1.0,
           "required_prob": 0.55,
-          "probability": 0.3303,
-          "confidence": 0.6697,
+          "probability": 0.3333,
+          "confidence": 0.6667,
           "w1_bias": "SELL",
           "h4_bias": "SELL",
           "cot_z": -0.009,
@@ -1016,24 +1016,24 @@
         },
         "plan": {
           "side": "SELL",
-          "entry": 207.0,
+          "entry": 206.998,
           "atr": 1.20193,
           "distance": 2.10337,
           "tp_distance": 2.10337,
-          "stop": 209.10337,
-          "target": 204.89663,
-          "partial_trigger": 206.26382
+          "stop": 209.10137,
+          "target": 204.89462,
+          "partial_trigger": 206.26182
         },
         "basket_profit": 0.0,
         "risk_percent": 6.0
       }
     },
     "USDJPY": {
-      "price": 162.16,
-      "bid": 162.146,
-      "ask": 162.174,
-      "spread": 0.028,
-      "spread_points": 28.0,
+      "price": 162.114,
+      "bid": 162.102,
+      "ask": 162.126,
+      "spread": 0.024,
+      "spread_points": 24.0,
       "signal": {},
       "basket": null,
       "baskets": [],
@@ -1878,16 +1878,16 @@
           "open": 162.103,
           "high": 162.23,
           "low": 161.994,
-          "close": 162.146
+          "close": 162.102
         }
       ],
       "swing": {
-        "direction": null,
-        "state": "IDLE",
-        "probability": 0.5071,
+        "direction": "BUY",
+        "state": "ENTER",
+        "probability": 0.5503,
         "threshold": 0.55,
-        "model_side": null,
-        "model_reason": "below_threshold",
+        "model_side": "BUY",
+        "model_reason": "model_buy",
         "model_source": "quant",
         "w1_bias": "BUY",
         "h4_bias": "BUY",
@@ -1899,33 +1899,42 @@
           "balance": 55.77
         },
         "confluence": {
-          "allowed": false,
-          "reason": "no_side",
+          "allowed": true,
+          "reason": "confluence",
           "size_scale": 1.0,
           "required_prob": 0.55,
-          "probability": 0.5071,
-          "confidence": 0.4929,
+          "probability": 0.5503,
+          "confidence": 0.5503,
           "w1_bias": "BUY",
           "h4_bias": "BUY",
           "cot_z": -0.009,
           "votes": {
-            "w1": false,
-            "d1": false,
-            "h4": false,
-            "cot": false
+            "w1": true,
+            "d1": true,
+            "h4": true,
+            "cot": true
           }
         },
-        "plan": null,
+        "plan": {
+          "side": "BUY",
+          "entry": 162.126,
+          "atr": 0.77043,
+          "distance": 1.34825,
+          "tp_distance": 1.34825,
+          "stop": 160.77775,
+          "target": 163.47425,
+          "partial_trigger": 162.59789
+        },
         "basket_profit": 0.0,
         "risk_percent": 6.0
       }
     },
     "USDCAD": {
-      "price": 1.44667,
-      "bid": 1.44652,
-      "ask": 1.44683,
-      "spread": 0.00031,
-      "spread_points": 31.0,
+      "price": 1.44646,
+      "bid": 1.44631,
+      "ask": 1.4466,
+      "spread": 0.00029,
+      "spread_points": 29.0,
       "signal": {},
       "basket": {
         "symbol": "USDCAD",
@@ -1940,7 +1949,7 @@
         "avg_entry": 1.44087,
         "last_entry": 1.44086,
         "tp": null,
-        "profit": 12.11,
+        "profit": 11.67,
         "opened_at": 1796937015,
         "positions": [
           {
@@ -1949,10 +1958,10 @@
             "side": "BUY",
             "volume": 0.01,
             "price_open": 1.44087,
-            "price_current": 1.44652,
+            "price_current": 1.44631,
             "sl": 1.42824,
             "tp": 1.4535,
-            "profit": 3.91,
+            "profit": 3.76,
             "swap": 0.13,
             "magic": 20263205,
             "comment": "QSWING",
@@ -1964,10 +1973,10 @@
             "side": "BUY",
             "volume": 0.01,
             "price_open": 1.44088,
-            "price_current": 1.44652,
+            "price_current": 1.44631,
             "sl": 1.43507,
             "tp": 1.45351,
-            "profit": 3.9,
+            "profit": 3.75,
             "swap": 0.13,
             "magic": 20263205,
             "comment": "QSWING",
@@ -1979,10 +1988,10 @@
             "side": "BUY",
             "volume": 0.01,
             "price_open": 1.44086,
-            "price_current": 1.44652,
+            "price_current": 1.44631,
             "sl": 1.42823,
             "tp": 1.45349,
-            "profit": 3.91,
+            "profit": 3.77,
             "swap": 0.13,
             "magic": 20263205,
             "comment": "QSWING",
@@ -2004,7 +2013,7 @@
           "avg_entry": 1.44087,
           "last_entry": 1.44086,
           "tp": null,
-          "profit": 12.11,
+          "profit": 11.67,
           "opened_at": 1796937015,
           "positions": [
             {
@@ -2013,10 +2022,10 @@
               "side": "BUY",
               "volume": 0.01,
               "price_open": 1.44087,
-              "price_current": 1.44652,
+              "price_current": 1.44631,
               "sl": 1.42824,
               "tp": 1.4535,
-              "profit": 3.91,
+              "profit": 3.76,
               "swap": 0.13,
               "magic": 20263205,
               "comment": "QSWING",
@@ -2028,10 +2037,10 @@
               "side": "BUY",
               "volume": 0.01,
               "price_open": 1.44088,
-              "price_current": 1.44652,
+              "price_current": 1.44631,
               "sl": 1.43507,
               "tp": 1.45351,
-              "profit": 3.9,
+              "profit": 3.75,
               "swap": 0.13,
               "magic": 20263205,
               "comment": "QSWING",
@@ -2043,10 +2052,10 @@
               "side": "BUY",
               "volume": 0.01,
               "price_open": 1.44086,
-              "price_current": 1.44652,
+              "price_current": 1.44631,
               "sl": 1.42823,
               "tp": 1.45349,
-              "profit": 3.91,
+              "profit": 3.77,
               "swap": 0.13,
               "magic": 20263205,
               "comment": "QSWING",
@@ -2896,13 +2905,13 @@
           "open": 1.448,
           "high": 1.44805,
           "low": 1.44607,
-          "close": 1.44652
+          "close": 1.44631
         }
       ],
       "swing": {
         "direction": null,
         "state": "OPEN",
-        "probability": 0.0988,
+        "probability": 0.0799,
         "threshold": 0.55,
         "model_side": "SELL",
         "model_reason": "model_sell",
@@ -2921,8 +2930,8 @@
           "reason": "h4_conflict",
           "size_scale": 0.5,
           "required_prob": 0.55,
-          "probability": 0.0988,
-          "confidence": 0.9012,
+          "probability": 0.0799,
+          "confidence": 0.9201,
           "w1_bias": "BUY",
           "h4_bias": "BUY",
           "cot_z": -0.009,
@@ -2934,14 +2943,14 @@
           }
         },
         "plan": null,
-        "basket_profit": 11.72,
+        "basket_profit": 11.28,
         "risk_percent": 6.0
       }
     },
     "AUDUSD": {
-      "price": 0.64036,
-      "bid": 0.64024,
-      "ask": 0.64048,
+      "price": 0.64024,
+      "bid": 0.64012,
+      "ask": 0.64036,
       "spread": 0.00024,
       "spread_points": 24.0,
       "signal": {},
@@ -2958,7 +2967,7 @@
         "avg_entry": 0.64975,
         "last_entry": 0.64975,
         "tp": 0.63068,
-        "profit": 9.04,
+        "profit": 9.16,
         "opened_at": 1796947436,
         "positions": [
           {
@@ -2967,10 +2976,10 @@
             "side": "SELL",
             "volume": 0.01,
             "price_open": 0.64975,
-            "price_current": 0.64048,
+            "price_current": 0.64036,
             "sl": 0.65516,
             "tp": 0.63068,
-            "profit": 9.27,
+            "profit": 9.39,
             "swap": -0.23,
             "magic": 20264205,
             "comment": "QSWING",
@@ -2992,7 +3001,7 @@
           "avg_entry": 0.64975,
           "last_entry": 0.64975,
           "tp": 0.63068,
-          "profit": 9.04,
+          "profit": 9.16,
           "opened_at": 1796947436,
           "positions": [
             {
@@ -3001,10 +3010,10 @@
               "side": "SELL",
               "volume": 0.01,
               "price_open": 0.64975,
-              "price_current": 0.64048,
+              "price_current": 0.64036,
               "sl": 0.65516,
               "tp": 0.63068,
-              "profit": 9.27,
+              "profit": 9.39,
               "swap": -0.23,
               "magic": 20264205,
               "comment": "QSWING",
@@ -3854,13 +3863,13 @@
           "open": 0.6383,
           "high": 0.64145,
           "low": 0.63761,
-          "close": 0.64024
+          "close": 0.64012
         }
       ],
       "swing": {
         "direction": "SELL",
         "state": "OPEN",
-        "probability": 0.3585,
+        "probability": 0.3623,
         "threshold": 0.55,
         "model_side": "SELL",
         "model_reason": "model_sell",
@@ -3879,8 +3888,8 @@
           "reason": "confluence",
           "size_scale": 1.0,
           "required_prob": 0.55,
-          "probability": 0.3585,
-          "confidence": 0.6415,
+          "probability": 0.3623,
+          "confidence": 0.6377,
           "w1_bias": "SELL",
           "h4_bias": "SELL",
           "cot_z": 0.009,
@@ -3892,16 +3901,16 @@
           }
         },
         "plan": null,
-        "basket_profit": 9.27,
+        "basket_profit": 9.39,
         "risk_percent": 6.0
       }
     },
     "EURGBP": {
-      "price": 0.83628,
-      "bid": 0.83616,
-      "ask": 0.83641,
-      "spread": 0.00025,
-      "spread_points": 25.0,
+      "price": 0.83627,
+      "bid": 0.83615,
+      "ask": 0.83639,
+      "spread": 0.00024,
+      "spread_points": 24.0,
       "signal": {},
       "basket": null,
       "baskets": [],
@@ -4746,7 +4755,7 @@
           "open": 0.83567,
           "high": 0.83669,
           "low": 0.83528,
-          "close": 0.83616
+          "close": 0.83615
         }
       ],
       "swing": {
@@ -4789,11 +4798,11 @@
       }
     },
     "NZDUSD": {
-      "price": 0.53171,
-      "bid": 0.53157,
-      "ask": 0.53185,
-      "spread": 0.00028,
-      "spread_points": 28.0,
+      "price": 0.5318,
+      "bid": 0.53166,
+      "ask": 0.53193,
+      "spread": 0.00027,
+      "spread_points": 27.0,
       "signal": {},
       "basket": null,
       "baskets": [],
@@ -5638,13 +5647,13 @@
           "open": 0.53119,
           "high": 0.53234,
           "low": 0.53093,
-          "close": 0.53157
+          "close": 0.53166
         }
       ],
       "swing": {
         "direction": null,
         "state": "IDLE",
-        "probability": 0.6702,
+        "probability": 0.6662,
         "threshold": 0.55,
         "model_side": "BUY",
         "model_reason": "model_buy",
@@ -5663,8 +5672,8 @@
           "reason": "h4_conflict",
           "size_scale": 0.5,
           "required_prob": 0.55,
-          "probability": 0.6702,
-          "confidence": 0.6702,
+          "probability": 0.6662,
+          "confidence": 0.6662,
           "w1_bias": "SELL",
           "h4_bias": "SELL",
           "cot_z": 0.009,
@@ -5683,7 +5692,7 @@
   },
   "actions": [
     {
-      "time": "2026-12-17T04:36:18+00:00",
+      "time": "2026-12-17T04:56:01+00:00",
       "action": "swing_skip",
       "symbol": "GBPJPY",
       "side": "SELL",
@@ -5696,20 +5705,20 @@
       "min_lot": 0.01
     },
     {
-      "time": "2026-12-17T04:36:18+00:00",
-      "action": "swing_wait",
+      "time": "2026-12-17T04:56:02+00:00",
+      "action": "swing_skip",
       "symbol": "USDJPY",
-      "reason": "no_side",
-      "direction": null,
-      "probability": 0.5043,
-      "threshold": 0.55,
+      "side": "BUY",
+      "reason": "min_lot_risk",
+      "volume": 0.01,
+      "risk_usd": 8.32,
+      "risk_cap_usd": 5.58,
+      "risk_percent": 6.0,
       "size_scale": 1.0,
-      "w1_bias": "BUY",
-      "h4_bias": "BUY",
-      "cot_z": -0.009
+      "min_lot": 0.01
     },
     {
-      "time": "2026-12-17T04:36:18+00:00",
+      "time": "2026-12-17T04:56:02+00:00",
       "action": "swing_wait",
       "symbol": "EURGBP",
       "reason": "h4_neutral",
@@ -5722,12 +5731,12 @@
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-17T04:36:18+00:00",
+      "time": "2026-12-17T04:56:02+00:00",
       "action": "swing_wait",
       "symbol": "NZDUSD",
       "reason": "h4_conflict",
       "direction": "BUY",
-      "probability": 0.6702,
+      "probability": 0.6636,
       "threshold": 0.55,
       "size_scale": 0.5,
       "w1_bias": "SELL",
@@ -5735,7 +5744,7 @@
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-17T04:36:20+00:00",
+      "time": "2026-12-17T04:56:04+00:00",
       "action": "swing_skip",
       "symbol": "GBPJPY",
       "side": "SELL",
@@ -5748,20 +5757,20 @@
       "min_lot": 0.01
     },
     {
-      "time": "2026-12-17T04:36:20+00:00",
-      "action": "swing_wait",
+      "time": "2026-12-17T04:56:04+00:00",
+      "action": "swing_skip",
       "symbol": "USDJPY",
-      "reason": "no_side",
-      "direction": null,
-      "probability": 0.5033,
-      "threshold": 0.55,
+      "side": "BUY",
+      "reason": "min_lot_risk",
+      "volume": 0.01,
+      "risk_usd": 8.32,
+      "risk_cap_usd": 5.58,
+      "risk_percent": 6.0,
       "size_scale": 1.0,
-      "w1_bias": "BUY",
-      "h4_bias": "BUY",
-      "cot_z": -0.009
+      "min_lot": 0.01
     },
     {
-      "time": "2026-12-17T04:36:21+00:00",
+      "time": "2026-12-17T04:56:04+00:00",
       "action": "swing_wait",
       "symbol": "EURGBP",
       "reason": "h4_neutral",
@@ -5774,12 +5783,12 @@
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-17T04:36:21+00:00",
+      "time": "2026-12-17T04:56:04+00:00",
       "action": "swing_wait",
       "symbol": "NZDUSD",
       "reason": "h4_conflict",
       "direction": "BUY",
-      "probability": 0.6702,
+      "probability": 0.664,
       "threshold": 0.55,
       "size_scale": 0.5,
       "w1_bias": "SELL",
@@ -5787,7 +5796,7 @@
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-17T04:36:23+00:00",
+      "time": "2026-12-17T04:56:07+00:00",
       "action": "swing_skip",
       "symbol": "GBPJPY",
       "side": "SELL",
@@ -5800,800 +5809,20 @@
       "min_lot": 0.01
     },
     {
-      "time": "2026-12-17T04:36:23+00:00",
-      "action": "swing_wait",
-      "symbol": "USDJPY",
-      "reason": "no_side",
-      "direction": null,
-      "probability": 0.5033,
-      "threshold": 0.55,
-      "size_scale": 1.0,
-      "w1_bias": "BUY",
-      "h4_bias": "BUY",
-      "cot_z": -0.009
-    },
-    {
-      "time": "2026-12-17T04:36:23+00:00",
-      "action": "swing_wait",
-      "symbol": "EURGBP",
-      "reason": "h4_neutral",
-      "direction": "BUY",
-      "probability": 0.579,
-      "threshold": 0.55,
-      "size_scale": 0.5,
-      "w1_bias": "SELL",
-      "h4_bias": null,
-      "cot_z": 0.009
-    },
-    {
-      "time": "2026-12-17T04:36:23+00:00",
-      "action": "swing_wait",
-      "symbol": "NZDUSD",
-      "reason": "h4_conflict",
-      "direction": "BUY",
-      "probability": 0.6702,
-      "threshold": 0.55,
-      "size_scale": 0.5,
-      "w1_bias": "SELL",
-      "h4_bias": "SELL",
-      "cot_z": 0.009
-    },
-    {
-      "time": "2026-12-17T04:36:25+00:00",
+      "time": "2026-12-17T04:56:07+00:00",
       "action": "swing_skip",
-      "symbol": "GBPJPY",
-      "side": "SELL",
+      "symbol": "USDJPY",
+      "side": "BUY",
       "reason": "min_lot_risk",
       "volume": 0.01,
-      "risk_usd": 12.97,
+      "risk_usd": 8.32,
       "risk_cap_usd": 5.58,
       "risk_percent": 6.0,
       "size_scale": 1.0,
       "min_lot": 0.01
     },
     {
-      "time": "2026-12-17T04:36:25+00:00",
-      "action": "swing_wait",
-      "symbol": "USDJPY",
-      "reason": "no_side",
-      "direction": null,
-      "probability": 0.5033,
-      "threshold": 0.55,
-      "size_scale": 1.0,
-      "w1_bias": "BUY",
-      "h4_bias": "BUY",
-      "cot_z": -0.009
-    },
-    {
-      "time": "2026-12-17T04:36:26+00:00",
-      "action": "swing_wait",
-      "symbol": "EURGBP",
-      "reason": "h4_neutral",
-      "direction": "BUY",
-      "probability": 0.579,
-      "threshold": 0.55,
-      "size_scale": 0.5,
-      "w1_bias": "SELL",
-      "h4_bias": null,
-      "cot_z": 0.009
-    },
-    {
-      "time": "2026-12-17T04:36:26+00:00",
-      "action": "swing_wait",
-      "symbol": "NZDUSD",
-      "reason": "h4_conflict",
-      "direction": "BUY",
-      "probability": 0.6702,
-      "threshold": 0.55,
-      "size_scale": 0.5,
-      "w1_bias": "SELL",
-      "h4_bias": "SELL",
-      "cot_z": 0.009
-    },
-    {
-      "time": "2026-12-17T04:36:28+00:00",
-      "action": "swing_skip",
-      "symbol": "GBPJPY",
-      "side": "SELL",
-      "reason": "min_lot_risk",
-      "volume": 0.01,
-      "risk_usd": 12.97,
-      "risk_cap_usd": 5.58,
-      "risk_percent": 6.0,
-      "size_scale": 1.0,
-      "min_lot": 0.01
-    },
-    {
-      "time": "2026-12-17T04:36:28+00:00",
-      "action": "swing_wait",
-      "symbol": "USDJPY",
-      "reason": "no_side",
-      "direction": null,
-      "probability": 0.5033,
-      "threshold": 0.55,
-      "size_scale": 1.0,
-      "w1_bias": "BUY",
-      "h4_bias": "BUY",
-      "cot_z": -0.009
-    },
-    {
-      "time": "2026-12-17T04:36:28+00:00",
-      "action": "swing_wait",
-      "symbol": "EURGBP",
-      "reason": "h4_neutral",
-      "direction": "BUY",
-      "probability": 0.579,
-      "threshold": 0.55,
-      "size_scale": 0.5,
-      "w1_bias": "SELL",
-      "h4_bias": null,
-      "cot_z": 0.009
-    },
-    {
-      "time": "2026-12-17T04:36:28+00:00",
-      "action": "swing_wait",
-      "symbol": "NZDUSD",
-      "reason": "h4_conflict",
-      "direction": "BUY",
-      "probability": 0.6702,
-      "threshold": 0.55,
-      "size_scale": 0.5,
-      "w1_bias": "SELL",
-      "h4_bias": "SELL",
-      "cot_z": 0.009
-    },
-    {
-      "time": "2026-12-17T04:36:30+00:00",
-      "action": "swing_skip",
-      "symbol": "GBPJPY",
-      "side": "SELL",
-      "reason": "min_lot_risk",
-      "volume": 0.01,
-      "risk_usd": 12.97,
-      "risk_cap_usd": 5.58,
-      "risk_percent": 6.0,
-      "size_scale": 1.0,
-      "min_lot": 0.01
-    },
-    {
-      "time": "2026-12-17T04:36:30+00:00",
-      "action": "swing_wait",
-      "symbol": "USDJPY",
-      "reason": "no_side",
-      "direction": null,
-      "probability": 0.5033,
-      "threshold": 0.55,
-      "size_scale": 1.0,
-      "w1_bias": "BUY",
-      "h4_bias": "BUY",
-      "cot_z": -0.009
-    },
-    {
-      "time": "2026-12-17T04:36:31+00:00",
-      "action": "swing_wait",
-      "symbol": "EURGBP",
-      "reason": "h4_neutral",
-      "direction": "BUY",
-      "probability": 0.579,
-      "threshold": 0.55,
-      "size_scale": 0.5,
-      "w1_bias": "SELL",
-      "h4_bias": null,
-      "cot_z": 0.009
-    },
-    {
-      "time": "2026-12-17T04:36:31+00:00",
-      "action": "swing_wait",
-      "symbol": "NZDUSD",
-      "reason": "h4_conflict",
-      "direction": "BUY",
-      "probability": 0.6702,
-      "threshold": 0.55,
-      "size_scale": 0.5,
-      "w1_bias": "SELL",
-      "h4_bias": "SELL",
-      "cot_z": 0.009
-    },
-    {
-      "time": "2026-12-17T04:36:33+00:00",
-      "action": "swing_skip",
-      "symbol": "GBPJPY",
-      "side": "SELL",
-      "reason": "min_lot_risk",
-      "volume": 0.01,
-      "risk_usd": 12.97,
-      "risk_cap_usd": 5.58,
-      "risk_percent": 6.0,
-      "size_scale": 1.0,
-      "min_lot": 0.01
-    },
-    {
-      "time": "2026-12-17T04:36:33+00:00",
-      "action": "swing_wait",
-      "symbol": "USDJPY",
-      "reason": "no_side",
-      "direction": null,
-      "probability": 0.5033,
-      "threshold": 0.55,
-      "size_scale": 1.0,
-      "w1_bias": "BUY",
-      "h4_bias": "BUY",
-      "cot_z": -0.009
-    },
-    {
-      "time": "2026-12-17T04:36:33+00:00",
-      "action": "swing_wait",
-      "symbol": "EURGBP",
-      "reason": "h4_neutral",
-      "direction": "BUY",
-      "probability": 0.579,
-      "threshold": 0.55,
-      "size_scale": 0.5,
-      "w1_bias": "SELL",
-      "h4_bias": null,
-      "cot_z": 0.009
-    },
-    {
-      "time": "2026-12-17T04:36:33+00:00",
-      "action": "swing_wait",
-      "symbol": "NZDUSD",
-      "reason": "h4_conflict",
-      "direction": "BUY",
-      "probability": 0.6702,
-      "threshold": 0.55,
-      "size_scale": 0.5,
-      "w1_bias": "SELL",
-      "h4_bias": "SELL",
-      "cot_z": 0.009
-    },
-    {
-      "time": "2026-12-17T04:36:35+00:00",
-      "action": "swing_skip",
-      "symbol": "GBPJPY",
-      "side": "SELL",
-      "reason": "min_lot_risk",
-      "volume": 0.01,
-      "risk_usd": 12.97,
-      "risk_cap_usd": 5.58,
-      "risk_percent": 6.0,
-      "size_scale": 1.0,
-      "min_lot": 0.01
-    },
-    {
-      "time": "2026-12-17T04:36:35+00:00",
-      "action": "swing_wait",
-      "symbol": "USDJPY",
-      "reason": "no_side",
-      "direction": null,
-      "probability": 0.5033,
-      "threshold": 0.55,
-      "size_scale": 1.0,
-      "w1_bias": "BUY",
-      "h4_bias": "BUY",
-      "cot_z": -0.009
-    },
-    {
-      "time": "2026-12-17T04:36:36+00:00",
-      "action": "swing_wait",
-      "symbol": "EURGBP",
-      "reason": "h4_neutral",
-      "direction": "BUY",
-      "probability": 0.579,
-      "threshold": 0.55,
-      "size_scale": 0.5,
-      "w1_bias": "SELL",
-      "h4_bias": null,
-      "cot_z": 0.009
-    },
-    {
-      "time": "2026-12-17T04:36:36+00:00",
-      "action": "swing_wait",
-      "symbol": "NZDUSD",
-      "reason": "h4_conflict",
-      "direction": "BUY",
-      "probability": 0.6702,
-      "threshold": 0.55,
-      "size_scale": 0.5,
-      "w1_bias": "SELL",
-      "h4_bias": "SELL",
-      "cot_z": 0.009
-    },
-    {
-      "time": "2026-12-17T04:36:38+00:00",
-      "action": "swing_skip",
-      "symbol": "GBPJPY",
-      "side": "SELL",
-      "reason": "min_lot_risk",
-      "volume": 0.01,
-      "risk_usd": 12.97,
-      "risk_cap_usd": 5.58,
-      "risk_percent": 6.0,
-      "size_scale": 1.0,
-      "min_lot": 0.01
-    },
-    {
-      "time": "2026-12-17T04:36:38+00:00",
-      "action": "swing_wait",
-      "symbol": "USDJPY",
-      "reason": "no_side",
-      "direction": null,
-      "probability": 0.5033,
-      "threshold": 0.55,
-      "size_scale": 1.0,
-      "w1_bias": "BUY",
-      "h4_bias": "BUY",
-      "cot_z": -0.009
-    },
-    {
-      "time": "2026-12-17T04:36:38+00:00",
-      "action": "swing_wait",
-      "symbol": "EURGBP",
-      "reason": "h4_neutral",
-      "direction": "BUY",
-      "probability": 0.5707,
-      "threshold": 0.55,
-      "size_scale": 0.5,
-      "w1_bias": "SELL",
-      "h4_bias": null,
-      "cot_z": 0.009
-    },
-    {
-      "time": "2026-12-17T04:36:38+00:00",
-      "action": "swing_wait",
-      "symbol": "NZDUSD",
-      "reason": "h4_conflict",
-      "direction": "BUY",
-      "probability": 0.6702,
-      "threshold": 0.55,
-      "size_scale": 0.5,
-      "w1_bias": "SELL",
-      "h4_bias": "SELL",
-      "cot_z": 0.009
-    },
-    {
-      "time": "2026-12-17T04:36:40+00:00",
-      "action": "swing_skip",
-      "symbol": "GBPJPY",
-      "side": "SELL",
-      "reason": "min_lot_risk",
-      "volume": 0.01,
-      "risk_usd": 12.97,
-      "risk_cap_usd": 5.58,
-      "risk_percent": 6.0,
-      "size_scale": 1.0,
-      "min_lot": 0.01
-    },
-    {
-      "time": "2026-12-17T04:36:40+00:00",
-      "action": "swing_wait",
-      "symbol": "USDJPY",
-      "reason": "no_side",
-      "direction": null,
-      "probability": 0.5033,
-      "threshold": 0.55,
-      "size_scale": 1.0,
-      "w1_bias": "BUY",
-      "h4_bias": "BUY",
-      "cot_z": -0.009
-    },
-    {
-      "time": "2026-12-17T04:36:41+00:00",
-      "action": "swing_wait",
-      "symbol": "EURGBP",
-      "reason": "h4_neutral",
-      "direction": "BUY",
-      "probability": 0.5707,
-      "threshold": 0.55,
-      "size_scale": 0.5,
-      "w1_bias": "SELL",
-      "h4_bias": null,
-      "cot_z": 0.009
-    },
-    {
-      "time": "2026-12-17T04:36:41+00:00",
-      "action": "swing_wait",
-      "symbol": "NZDUSD",
-      "reason": "h4_conflict",
-      "direction": "BUY",
-      "probability": 0.6702,
-      "threshold": 0.55,
-      "size_scale": 0.5,
-      "w1_bias": "SELL",
-      "h4_bias": "SELL",
-      "cot_z": 0.009
-    },
-    {
-      "time": "2026-12-17T04:36:43+00:00",
-      "action": "swing_skip",
-      "symbol": "GBPJPY",
-      "side": "SELL",
-      "reason": "min_lot_risk",
-      "volume": 0.01,
-      "risk_usd": 12.97,
-      "risk_cap_usd": 5.58,
-      "risk_percent": 6.0,
-      "size_scale": 1.0,
-      "min_lot": 0.01
-    },
-    {
-      "time": "2026-12-17T04:36:43+00:00",
-      "action": "swing_wait",
-      "symbol": "USDJPY",
-      "reason": "no_side",
-      "direction": null,
-      "probability": 0.5033,
-      "threshold": 0.55,
-      "size_scale": 1.0,
-      "w1_bias": "BUY",
-      "h4_bias": "BUY",
-      "cot_z": -0.009
-    },
-    {
-      "time": "2026-12-17T04:36:43+00:00",
-      "action": "swing_wait",
-      "symbol": "EURGBP",
-      "reason": "h4_neutral",
-      "direction": "BUY",
-      "probability": 0.5707,
-      "threshold": 0.55,
-      "size_scale": 0.5,
-      "w1_bias": "SELL",
-      "h4_bias": null,
-      "cot_z": 0.009
-    },
-    {
-      "time": "2026-12-17T04:36:43+00:00",
-      "action": "swing_wait",
-      "symbol": "NZDUSD",
-      "reason": "h4_conflict",
-      "direction": "BUY",
-      "probability": 0.6702,
-      "threshold": 0.55,
-      "size_scale": 0.5,
-      "w1_bias": "SELL",
-      "h4_bias": "SELL",
-      "cot_z": 0.009
-    },
-    {
-      "time": "2026-12-17T04:36:45+00:00",
-      "action": "swing_skip",
-      "symbol": "GBPJPY",
-      "side": "SELL",
-      "reason": "min_lot_risk",
-      "volume": 0.01,
-      "risk_usd": 12.97,
-      "risk_cap_usd": 5.58,
-      "risk_percent": 6.0,
-      "size_scale": 1.0,
-      "min_lot": 0.01
-    },
-    {
-      "time": "2026-12-17T04:36:46+00:00",
-      "action": "swing_wait",
-      "symbol": "USDJPY",
-      "reason": "no_side",
-      "direction": null,
-      "probability": 0.5043,
-      "threshold": 0.55,
-      "size_scale": 1.0,
-      "w1_bias": "BUY",
-      "h4_bias": "BUY",
-      "cot_z": -0.009
-    },
-    {
-      "time": "2026-12-17T04:36:46+00:00",
-      "action": "swing_wait",
-      "symbol": "EURGBP",
-      "reason": "h4_neutral",
-      "direction": "BUY",
-      "probability": 0.579,
-      "threshold": 0.55,
-      "size_scale": 0.5,
-      "w1_bias": "SELL",
-      "h4_bias": null,
-      "cot_z": 0.009
-    },
-    {
-      "time": "2026-12-17T04:36:46+00:00",
-      "action": "swing_wait",
-      "symbol": "NZDUSD",
-      "reason": "h4_conflict",
-      "direction": "BUY",
-      "probability": 0.6702,
-      "threshold": 0.55,
-      "size_scale": 0.5,
-      "w1_bias": "SELL",
-      "h4_bias": "SELL",
-      "cot_z": 0.009
-    },
-    {
-      "time": "2026-12-17T04:36:48+00:00",
-      "action": "swing_skip",
-      "symbol": "GBPJPY",
-      "side": "SELL",
-      "reason": "min_lot_risk",
-      "volume": 0.01,
-      "risk_usd": 12.97,
-      "risk_cap_usd": 5.58,
-      "risk_percent": 6.0,
-      "size_scale": 1.0,
-      "min_lot": 0.01
-    },
-    {
-      "time": "2026-12-17T04:36:48+00:00",
-      "action": "swing_wait",
-      "symbol": "USDJPY",
-      "reason": "no_side",
-      "direction": null,
-      "probability": 0.5043,
-      "threshold": 0.55,
-      "size_scale": 1.0,
-      "w1_bias": "BUY",
-      "h4_bias": "BUY",
-      "cot_z": -0.009
-    },
-    {
-      "time": "2026-12-17T04:36:48+00:00",
-      "action": "swing_wait",
-      "symbol": "EURGBP",
-      "reason": "h4_neutral",
-      "direction": "BUY",
-      "probability": 0.579,
-      "threshold": 0.55,
-      "size_scale": 0.5,
-      "w1_bias": "SELL",
-      "h4_bias": null,
-      "cot_z": 0.009
-    },
-    {
-      "time": "2026-12-17T04:36:48+00:00",
-      "action": "swing_wait",
-      "symbol": "NZDUSD",
-      "reason": "h4_conflict",
-      "direction": "BUY",
-      "probability": 0.6702,
-      "threshold": 0.55,
-      "size_scale": 0.5,
-      "w1_bias": "SELL",
-      "h4_bias": "SELL",
-      "cot_z": 0.009
-    },
-    {
-      "time": "2026-12-17T04:36:50+00:00",
-      "action": "swing_skip",
-      "symbol": "GBPJPY",
-      "side": "SELL",
-      "reason": "min_lot_risk",
-      "volume": 0.01,
-      "risk_usd": 12.97,
-      "risk_cap_usd": 5.58,
-      "risk_percent": 6.0,
-      "size_scale": 1.0,
-      "min_lot": 0.01
-    },
-    {
-      "time": "2026-12-17T04:36:51+00:00",
-      "action": "swing_wait",
-      "symbol": "USDJPY",
-      "reason": "no_side",
-      "direction": null,
-      "probability": 0.508,
-      "threshold": 0.55,
-      "size_scale": 1.0,
-      "w1_bias": "BUY",
-      "h4_bias": "BUY",
-      "cot_z": -0.009
-    },
-    {
-      "time": "2026-12-17T04:36:51+00:00",
-      "action": "swing_wait",
-      "symbol": "EURGBP",
-      "reason": "h4_neutral",
-      "direction": "BUY",
-      "probability": 0.579,
-      "threshold": 0.55,
-      "size_scale": 0.5,
-      "w1_bias": "SELL",
-      "h4_bias": null,
-      "cot_z": 0.009
-    },
-    {
-      "time": "2026-12-17T04:36:51+00:00",
-      "action": "swing_wait",
-      "symbol": "NZDUSD",
-      "reason": "h4_conflict",
-      "direction": "BUY",
-      "probability": 0.6706,
-      "threshold": 0.55,
-      "size_scale": 0.5,
-      "w1_bias": "SELL",
-      "h4_bias": "SELL",
-      "cot_z": 0.009
-    },
-    {
-      "time": "2026-12-17T04:36:53+00:00",
-      "action": "swing_skip",
-      "symbol": "GBPJPY",
-      "side": "SELL",
-      "reason": "min_lot_risk",
-      "volume": 0.01,
-      "risk_usd": 12.97,
-      "risk_cap_usd": 5.58,
-      "risk_percent": 6.0,
-      "size_scale": 1.0,
-      "min_lot": 0.01
-    },
-    {
-      "time": "2026-12-17T04:36:53+00:00",
-      "action": "swing_wait",
-      "symbol": "USDJPY",
-      "reason": "no_side",
-      "direction": null,
-      "probability": 0.5071,
-      "threshold": 0.55,
-      "size_scale": 1.0,
-      "w1_bias": "BUY",
-      "h4_bias": "BUY",
-      "cot_z": -0.009
-    },
-    {
-      "time": "2026-12-17T04:36:53+00:00",
-      "action": "swing_wait",
-      "symbol": "EURGBP",
-      "reason": "h4_neutral",
-      "direction": "BUY",
-      "probability": 0.579,
-      "threshold": 0.55,
-      "size_scale": 0.5,
-      "w1_bias": "SELL",
-      "h4_bias": null,
-      "cot_z": 0.009
-    },
-    {
-      "time": "2026-12-17T04:36:53+00:00",
-      "action": "swing_wait",
-      "symbol": "NZDUSD",
-      "reason": "h4_conflict",
-      "direction": "BUY",
-      "probability": 0.6706,
-      "threshold": 0.55,
-      "size_scale": 0.5,
-      "w1_bias": "SELL",
-      "h4_bias": "SELL",
-      "cot_z": 0.009
-    },
-    {
-      "time": "2026-12-17T04:36:56+00:00",
-      "action": "swing_skip",
-      "symbol": "GBPJPY",
-      "side": "SELL",
-      "reason": "min_lot_risk",
-      "volume": 0.01,
-      "risk_usd": 12.97,
-      "risk_cap_usd": 5.58,
-      "risk_percent": 6.0,
-      "size_scale": 1.0,
-      "min_lot": 0.01
-    },
-    {
-      "time": "2026-12-17T04:36:56+00:00",
-      "action": "swing_wait",
-      "symbol": "USDJPY",
-      "reason": "no_side",
-      "direction": null,
-      "probability": 0.5071,
-      "threshold": 0.55,
-      "size_scale": 1.0,
-      "w1_bias": "BUY",
-      "h4_bias": "BUY",
-      "cot_z": -0.009
-    },
-    {
-      "time": "2026-12-17T04:36:56+00:00",
-      "action": "swing_wait",
-      "symbol": "EURGBP",
-      "reason": "h4_neutral",
-      "direction": "BUY",
-      "probability": 0.579,
-      "threshold": 0.55,
-      "size_scale": 0.5,
-      "w1_bias": "SELL",
-      "h4_bias": null,
-      "cot_z": 0.009
-    },
-    {
-      "time": "2026-12-17T04:36:56+00:00",
-      "action": "swing_wait",
-      "symbol": "NZDUSD",
-      "reason": "h4_conflict",
-      "direction": "BUY",
-      "probability": 0.6702,
-      "threshold": 0.55,
-      "size_scale": 0.5,
-      "w1_bias": "SELL",
-      "h4_bias": "SELL",
-      "cot_z": 0.009
-    },
-    {
-      "time": "2026-12-17T04:36:58+00:00",
-      "action": "swing_skip",
-      "symbol": "GBPJPY",
-      "side": "SELL",
-      "reason": "min_lot_risk",
-      "volume": 0.01,
-      "risk_usd": 12.97,
-      "risk_cap_usd": 5.58,
-      "risk_percent": 6.0,
-      "size_scale": 1.0,
-      "min_lot": 0.01
-    },
-    {
-      "time": "2026-12-17T04:36:58+00:00",
-      "action": "swing_wait",
-      "symbol": "USDJPY",
-      "reason": "no_side",
-      "direction": null,
-      "probability": 0.5061,
-      "threshold": 0.55,
-      "size_scale": 1.0,
-      "w1_bias": "BUY",
-      "h4_bias": "BUY",
-      "cot_z": -0.009
-    },
-    {
-      "time": "2026-12-17T04:36:58+00:00",
-      "action": "swing_wait",
-      "symbol": "EURGBP",
-      "reason": "h4_neutral",
-      "direction": "BUY",
-      "probability": 0.579,
-      "threshold": 0.55,
-      "size_scale": 0.5,
-      "w1_bias": "SELL",
-      "h4_bias": null,
-      "cot_z": 0.009
-    },
-    {
-      "time": "2026-12-17T04:36:58+00:00",
-      "action": "swing_wait",
-      "symbol": "NZDUSD",
-      "reason": "h4_conflict",
-      "direction": "BUY",
-      "probability": 0.6702,
-      "threshold": 0.55,
-      "size_scale": 0.5,
-      "w1_bias": "SELL",
-      "h4_bias": "SELL",
-      "cot_z": 0.009
-    },
-    {
-      "time": "2026-12-17T04:37:01+00:00",
-      "action": "swing_skip",
-      "symbol": "GBPJPY",
-      "side": "SELL",
-      "reason": "min_lot_risk",
-      "volume": 0.01,
-      "risk_usd": 12.97,
-      "risk_cap_usd": 5.58,
-      "risk_percent": 6.0,
-      "size_scale": 1.0,
-      "min_lot": 0.01
-    },
-    {
-      "time": "2026-12-17T04:37:01+00:00",
-      "action": "swing_wait",
-      "symbol": "USDJPY",
-      "reason": "no_side",
-      "direction": null,
-      "probability": 0.5071,
-      "threshold": 0.55,
-      "size_scale": 1.0,
-      "w1_bias": "BUY",
-      "h4_bias": "BUY",
-      "cot_z": -0.009
-    },
-    {
-      "time": "2026-12-17T04:37:01+00:00",
+      "time": "2026-12-17T04:56:07+00:00",
       "action": "swing_wait",
       "symbol": "EURGBP",
       "reason": "h4_neutral",
@@ -6606,12 +5835,12 @@
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-17T04:37:01+00:00",
+      "time": "2026-12-17T04:56:07+00:00",
       "action": "swing_wait",
       "symbol": "NZDUSD",
       "reason": "h4_conflict",
       "direction": "BUY",
-      "probability": 0.6702,
+      "probability": 0.664,
       "threshold": 0.55,
       "size_scale": 0.5,
       "w1_bias": "SELL",
@@ -6619,7 +5848,7 @@
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-17T04:37:03+00:00",
+      "time": "2026-12-17T04:56:09+00:00",
       "action": "swing_skip",
       "symbol": "GBPJPY",
       "side": "SELL",
@@ -6632,20 +5861,20 @@
       "min_lot": 0.01
     },
     {
-      "time": "2026-12-17T04:37:03+00:00",
-      "action": "swing_wait",
+      "time": "2026-12-17T04:56:09+00:00",
+      "action": "swing_skip",
       "symbol": "USDJPY",
-      "reason": "no_side",
-      "direction": null,
-      "probability": 0.5071,
-      "threshold": 0.55,
+      "side": "BUY",
+      "reason": "min_lot_risk",
+      "volume": 0.01,
+      "risk_usd": 8.32,
+      "risk_cap_usd": 5.58,
+      "risk_percent": 6.0,
       "size_scale": 1.0,
-      "w1_bias": "BUY",
-      "h4_bias": "BUY",
-      "cot_z": -0.009
+      "min_lot": 0.01
     },
     {
-      "time": "2026-12-17T04:37:03+00:00",
+      "time": "2026-12-17T04:56:09+00:00",
       "action": "swing_wait",
       "symbol": "EURGBP",
       "reason": "h4_neutral",
@@ -6658,12 +5887,12 @@
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-17T04:37:04+00:00",
+      "time": "2026-12-17T04:56:10+00:00",
       "action": "swing_wait",
       "symbol": "NZDUSD",
       "reason": "h4_conflict",
       "direction": "BUY",
-      "probability": 0.6702,
+      "probability": 0.664,
       "threshold": 0.55,
       "size_scale": 0.5,
       "w1_bias": "SELL",
@@ -6671,7 +5900,7 @@
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-17T04:37:06+00:00",
+      "time": "2026-12-17T04:56:12+00:00",
       "action": "swing_skip",
       "symbol": "GBPJPY",
       "side": "SELL",
@@ -6684,20 +5913,20 @@
       "min_lot": 0.01
     },
     {
-      "time": "2026-12-17T04:37:06+00:00",
-      "action": "swing_wait",
+      "time": "2026-12-17T04:56:12+00:00",
+      "action": "swing_skip",
       "symbol": "USDJPY",
-      "reason": "no_side",
-      "direction": null,
-      "probability": 0.508,
-      "threshold": 0.55,
+      "side": "BUY",
+      "reason": "min_lot_risk",
+      "volume": 0.01,
+      "risk_usd": 8.32,
+      "risk_cap_usd": 5.58,
+      "risk_percent": 6.0,
       "size_scale": 1.0,
-      "w1_bias": "BUY",
-      "h4_bias": "BUY",
-      "cot_z": -0.009
+      "min_lot": 0.01
     },
     {
-      "time": "2026-12-17T04:37:06+00:00",
+      "time": "2026-12-17T04:56:12+00:00",
       "action": "swing_wait",
       "symbol": "EURGBP",
       "reason": "h4_neutral",
@@ -6710,12 +5939,12 @@
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-17T04:37:06+00:00",
+      "time": "2026-12-17T04:56:12+00:00",
       "action": "swing_wait",
       "symbol": "NZDUSD",
       "reason": "h4_conflict",
       "direction": "BUY",
-      "probability": 0.6702,
+      "probability": 0.6636,
       "threshold": 0.55,
       "size_scale": 0.5,
       "w1_bias": "SELL",
@@ -6723,7 +5952,7 @@
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-17T04:37:08+00:00",
+      "time": "2026-12-17T04:56:14+00:00",
       "action": "swing_skip",
       "symbol": "GBPJPY",
       "side": "SELL",
@@ -6736,20 +5965,20 @@
       "min_lot": 0.01
     },
     {
-      "time": "2026-12-17T04:37:08+00:00",
-      "action": "swing_wait",
+      "time": "2026-12-17T04:56:14+00:00",
+      "action": "swing_skip",
       "symbol": "USDJPY",
-      "reason": "no_side",
-      "direction": null,
-      "probability": 0.508,
-      "threshold": 0.55,
+      "side": "BUY",
+      "reason": "min_lot_risk",
+      "volume": 0.01,
+      "risk_usd": 8.32,
+      "risk_cap_usd": 5.58,
+      "risk_percent": 6.0,
       "size_scale": 1.0,
-      "w1_bias": "BUY",
-      "h4_bias": "BUY",
-      "cot_z": -0.009
+      "min_lot": 0.01
     },
     {
-      "time": "2026-12-17T04:37:08+00:00",
+      "time": "2026-12-17T04:56:15+00:00",
       "action": "swing_wait",
       "symbol": "EURGBP",
       "reason": "h4_neutral",
@@ -6762,12 +5991,12 @@
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-17T04:37:09+00:00",
+      "time": "2026-12-17T04:56:15+00:00",
       "action": "swing_wait",
       "symbol": "NZDUSD",
       "reason": "h4_conflict",
       "direction": "BUY",
-      "probability": 0.6702,
+      "probability": 0.6636,
       "threshold": 0.55,
       "size_scale": 0.5,
       "w1_bias": "SELL",
@@ -6775,7 +6004,7 @@
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-17T04:37:11+00:00",
+      "time": "2026-12-17T04:56:17+00:00",
       "action": "swing_skip",
       "symbol": "GBPJPY",
       "side": "SELL",
@@ -6788,20 +6017,20 @@
       "min_lot": 0.01
     },
     {
-      "time": "2026-12-17T04:37:11+00:00",
-      "action": "swing_wait",
+      "time": "2026-12-17T04:56:17+00:00",
+      "action": "swing_skip",
       "symbol": "USDJPY",
-      "reason": "no_side",
-      "direction": null,
-      "probability": 0.508,
-      "threshold": 0.55,
+      "side": "BUY",
+      "reason": "min_lot_risk",
+      "volume": 0.01,
+      "risk_usd": 8.32,
+      "risk_cap_usd": 5.58,
+      "risk_percent": 6.0,
       "size_scale": 1.0,
-      "w1_bias": "BUY",
-      "h4_bias": "BUY",
-      "cot_z": -0.009
+      "min_lot": 0.01
     },
     {
-      "time": "2026-12-17T04:37:11+00:00",
+      "time": "2026-12-17T04:56:17+00:00",
       "action": "swing_wait",
       "symbol": "EURGBP",
       "reason": "h4_neutral",
@@ -6814,12 +6043,12 @@
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-17T04:37:11+00:00",
+      "time": "2026-12-17T04:56:17+00:00",
       "action": "swing_wait",
       "symbol": "NZDUSD",
       "reason": "h4_conflict",
       "direction": "BUY",
-      "probability": 0.6702,
+      "probability": 0.6636,
       "threshold": 0.55,
       "size_scale": 0.5,
       "w1_bias": "SELL",
@@ -6827,7 +6056,7 @@
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-17T04:37:13+00:00",
+      "time": "2026-12-17T04:56:19+00:00",
       "action": "swing_skip",
       "symbol": "GBPJPY",
       "side": "SELL",
@@ -6840,20 +6069,20 @@
       "min_lot": 0.01
     },
     {
-      "time": "2026-12-17T04:37:13+00:00",
-      "action": "swing_wait",
+      "time": "2026-12-17T04:56:19+00:00",
+      "action": "swing_skip",
       "symbol": "USDJPY",
-      "reason": "no_side",
-      "direction": null,
-      "probability": 0.508,
-      "threshold": 0.55,
+      "side": "BUY",
+      "reason": "min_lot_risk",
+      "volume": 0.01,
+      "risk_usd": 8.32,
+      "risk_cap_usd": 5.58,
+      "risk_percent": 6.0,
       "size_scale": 1.0,
-      "w1_bias": "BUY",
-      "h4_bias": "BUY",
-      "cot_z": -0.009
+      "min_lot": 0.01
     },
     {
-      "time": "2026-12-17T04:37:14+00:00",
+      "time": "2026-12-17T04:56:20+00:00",
       "action": "swing_wait",
       "symbol": "EURGBP",
       "reason": "h4_neutral",
@@ -6866,12 +6095,12 @@
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-17T04:37:14+00:00",
+      "time": "2026-12-17T04:56:20+00:00",
       "action": "swing_wait",
       "symbol": "NZDUSD",
       "reason": "h4_conflict",
       "direction": "BUY",
-      "probability": 0.6702,
+      "probability": 0.6636,
       "threshold": 0.55,
       "size_scale": 0.5,
       "w1_bias": "SELL",
@@ -6879,7 +6108,7 @@
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-17T04:37:16+00:00",
+      "time": "2026-12-17T04:56:22+00:00",
       "action": "swing_skip",
       "symbol": "GBPJPY",
       "side": "SELL",
@@ -6892,20 +6121,20 @@
       "min_lot": 0.01
     },
     {
-      "time": "2026-12-17T04:37:16+00:00",
-      "action": "swing_wait",
+      "time": "2026-12-17T04:56:22+00:00",
+      "action": "swing_skip",
       "symbol": "USDJPY",
-      "reason": "no_side",
-      "direction": null,
-      "probability": 0.5043,
-      "threshold": 0.55,
+      "side": "BUY",
+      "reason": "min_lot_risk",
+      "volume": 0.01,
+      "risk_usd": 8.32,
+      "risk_cap_usd": 5.58,
+      "risk_percent": 6.0,
       "size_scale": 1.0,
-      "w1_bias": "BUY",
-      "h4_bias": "BUY",
-      "cot_z": -0.009
+      "min_lot": 0.01
     },
     {
-      "time": "2026-12-17T04:37:16+00:00",
+      "time": "2026-12-17T04:56:22+00:00",
       "action": "swing_wait",
       "symbol": "EURGBP",
       "reason": "h4_neutral",
@@ -6918,12 +6147,12 @@
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-17T04:37:16+00:00",
+      "time": "2026-12-17T04:56:22+00:00",
       "action": "swing_wait",
       "symbol": "NZDUSD",
       "reason": "h4_conflict",
       "direction": "BUY",
-      "probability": 0.6702,
+      "probability": 0.6636,
       "threshold": 0.55,
       "size_scale": 0.5,
       "w1_bias": "SELL",
@@ -6931,7 +6160,7 @@
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-17T04:37:18+00:00",
+      "time": "2026-12-17T04:56:25+00:00",
       "action": "swing_skip",
       "symbol": "GBPJPY",
       "side": "SELL",
@@ -6944,20 +6173,20 @@
       "min_lot": 0.01
     },
     {
-      "time": "2026-12-17T04:37:18+00:00",
-      "action": "swing_wait",
+      "time": "2026-12-17T04:56:25+00:00",
+      "action": "swing_skip",
       "symbol": "USDJPY",
-      "reason": "no_side",
-      "direction": null,
-      "probability": 0.5071,
-      "threshold": 0.55,
+      "side": "BUY",
+      "reason": "min_lot_risk",
+      "volume": 0.01,
+      "risk_usd": 8.32,
+      "risk_cap_usd": 5.58,
+      "risk_percent": 6.0,
       "size_scale": 1.0,
-      "w1_bias": "BUY",
-      "h4_bias": "BUY",
-      "cot_z": -0.009
+      "min_lot": 0.01
     },
     {
-      "time": "2026-12-17T04:37:19+00:00",
+      "time": "2026-12-17T04:56:25+00:00",
       "action": "swing_wait",
       "symbol": "EURGBP",
       "reason": "h4_neutral",
@@ -6970,12 +6199,792 @@
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-17T04:37:19+00:00",
+      "time": "2026-12-17T04:56:25+00:00",
       "action": "swing_wait",
       "symbol": "NZDUSD",
       "reason": "h4_conflict",
       "direction": "BUY",
-      "probability": 0.6702,
+      "probability": 0.6636,
+      "threshold": 0.55,
+      "size_scale": 0.5,
+      "w1_bias": "SELL",
+      "h4_bias": "SELL",
+      "cot_z": 0.009
+    },
+    {
+      "time": "2026-12-17T04:56:27+00:00",
+      "action": "swing_skip",
+      "symbol": "GBPJPY",
+      "side": "SELL",
+      "reason": "min_lot_risk",
+      "volume": 0.01,
+      "risk_usd": 12.97,
+      "risk_cap_usd": 5.58,
+      "risk_percent": 6.0,
+      "size_scale": 1.0,
+      "min_lot": 0.01
+    },
+    {
+      "time": "2026-12-17T04:56:27+00:00",
+      "action": "swing_skip",
+      "symbol": "USDJPY",
+      "side": "BUY",
+      "reason": "min_lot_risk",
+      "volume": 0.01,
+      "risk_usd": 8.32,
+      "risk_cap_usd": 5.58,
+      "risk_percent": 6.0,
+      "size_scale": 1.0,
+      "min_lot": 0.01
+    },
+    {
+      "time": "2026-12-17T04:56:27+00:00",
+      "action": "swing_wait",
+      "symbol": "EURGBP",
+      "reason": "h4_neutral",
+      "direction": "BUY",
+      "probability": 0.5744,
+      "threshold": 0.55,
+      "size_scale": 0.5,
+      "w1_bias": "SELL",
+      "h4_bias": null,
+      "cot_z": 0.009
+    },
+    {
+      "time": "2026-12-17T04:56:28+00:00",
+      "action": "swing_wait",
+      "symbol": "NZDUSD",
+      "reason": "h4_conflict",
+      "direction": "BUY",
+      "probability": 0.6667,
+      "threshold": 0.55,
+      "size_scale": 0.5,
+      "w1_bias": "SELL",
+      "h4_bias": "SELL",
+      "cot_z": 0.009
+    },
+    {
+      "time": "2026-12-17T04:56:30+00:00",
+      "action": "swing_skip",
+      "symbol": "GBPJPY",
+      "side": "SELL",
+      "reason": "min_lot_risk",
+      "volume": 0.01,
+      "risk_usd": 12.97,
+      "risk_cap_usd": 5.58,
+      "risk_percent": 6.0,
+      "size_scale": 1.0,
+      "min_lot": 0.01
+    },
+    {
+      "time": "2026-12-17T04:56:30+00:00",
+      "action": "swing_skip",
+      "symbol": "USDJPY",
+      "side": "BUY",
+      "reason": "min_lot_risk",
+      "volume": 0.01,
+      "risk_usd": 8.32,
+      "risk_cap_usd": 5.58,
+      "risk_percent": 6.0,
+      "size_scale": 1.0,
+      "min_lot": 0.01
+    },
+    {
+      "time": "2026-12-17T04:56:30+00:00",
+      "action": "swing_wait",
+      "symbol": "EURGBP",
+      "reason": "h4_neutral",
+      "direction": "BUY",
+      "probability": 0.5744,
+      "threshold": 0.55,
+      "size_scale": 0.5,
+      "w1_bias": "SELL",
+      "h4_bias": null,
+      "cot_z": 0.009
+    },
+    {
+      "time": "2026-12-17T04:56:30+00:00",
+      "action": "swing_wait",
+      "symbol": "NZDUSD",
+      "reason": "h4_conflict",
+      "direction": "BUY",
+      "probability": 0.6662,
+      "threshold": 0.55,
+      "size_scale": 0.5,
+      "w1_bias": "SELL",
+      "h4_bias": "SELL",
+      "cot_z": 0.009
+    },
+    {
+      "time": "2026-12-17T04:56:32+00:00",
+      "action": "swing_skip",
+      "symbol": "GBPJPY",
+      "side": "SELL",
+      "reason": "min_lot_risk",
+      "volume": 0.01,
+      "risk_usd": 12.97,
+      "risk_cap_usd": 5.58,
+      "risk_percent": 6.0,
+      "size_scale": 1.0,
+      "min_lot": 0.01
+    },
+    {
+      "time": "2026-12-17T04:56:32+00:00",
+      "action": "swing_skip",
+      "symbol": "USDJPY",
+      "side": "BUY",
+      "reason": "min_lot_risk",
+      "volume": 0.01,
+      "risk_usd": 8.32,
+      "risk_cap_usd": 5.58,
+      "risk_percent": 6.0,
+      "size_scale": 1.0,
+      "min_lot": 0.01
+    },
+    {
+      "time": "2026-12-17T04:56:33+00:00",
+      "action": "swing_wait",
+      "symbol": "EURGBP",
+      "reason": "h4_neutral",
+      "direction": "BUY",
+      "probability": 0.5744,
+      "threshold": 0.55,
+      "size_scale": 0.5,
+      "w1_bias": "SELL",
+      "h4_bias": null,
+      "cot_z": 0.009
+    },
+    {
+      "time": "2026-12-17T04:56:33+00:00",
+      "action": "swing_wait",
+      "symbol": "NZDUSD",
+      "reason": "h4_conflict",
+      "direction": "BUY",
+      "probability": 0.6662,
+      "threshold": 0.55,
+      "size_scale": 0.5,
+      "w1_bias": "SELL",
+      "h4_bias": "SELL",
+      "cot_z": 0.009
+    },
+    {
+      "time": "2026-12-17T04:56:35+00:00",
+      "action": "swing_skip",
+      "symbol": "GBPJPY",
+      "side": "SELL",
+      "reason": "min_lot_risk",
+      "volume": 0.01,
+      "risk_usd": 12.97,
+      "risk_cap_usd": 5.58,
+      "risk_percent": 6.0,
+      "size_scale": 1.0,
+      "min_lot": 0.01
+    },
+    {
+      "time": "2026-12-17T04:56:35+00:00",
+      "action": "swing_skip",
+      "symbol": "USDJPY",
+      "side": "BUY",
+      "reason": "min_lot_risk",
+      "volume": 0.01,
+      "risk_usd": 8.32,
+      "risk_cap_usd": 5.58,
+      "risk_percent": 6.0,
+      "size_scale": 1.0,
+      "min_lot": 0.01
+    },
+    {
+      "time": "2026-12-17T04:56:35+00:00",
+      "action": "swing_wait",
+      "symbol": "EURGBP",
+      "reason": "h4_neutral",
+      "direction": "BUY",
+      "probability": 0.5744,
+      "threshold": 0.55,
+      "size_scale": 0.5,
+      "w1_bias": "SELL",
+      "h4_bias": null,
+      "cot_z": 0.009
+    },
+    {
+      "time": "2026-12-17T04:56:35+00:00",
+      "action": "swing_wait",
+      "symbol": "NZDUSD",
+      "reason": "h4_conflict",
+      "direction": "BUY",
+      "probability": 0.6662,
+      "threshold": 0.55,
+      "size_scale": 0.5,
+      "w1_bias": "SELL",
+      "h4_bias": "SELL",
+      "cot_z": 0.009
+    },
+    {
+      "time": "2026-12-17T04:56:37+00:00",
+      "action": "swing_skip",
+      "symbol": "GBPJPY",
+      "side": "SELL",
+      "reason": "min_lot_risk",
+      "volume": 0.01,
+      "risk_usd": 12.97,
+      "risk_cap_usd": 5.58,
+      "risk_percent": 6.0,
+      "size_scale": 1.0,
+      "min_lot": 0.01
+    },
+    {
+      "time": "2026-12-17T04:56:37+00:00",
+      "action": "swing_skip",
+      "symbol": "USDJPY",
+      "side": "BUY",
+      "reason": "min_lot_risk",
+      "volume": 0.01,
+      "risk_usd": 8.32,
+      "risk_cap_usd": 5.58,
+      "risk_percent": 6.0,
+      "size_scale": 1.0,
+      "min_lot": 0.01
+    },
+    {
+      "time": "2026-12-17T04:56:38+00:00",
+      "action": "swing_wait",
+      "symbol": "EURGBP",
+      "reason": "h4_neutral",
+      "direction": "BUY",
+      "probability": 0.5744,
+      "threshold": 0.55,
+      "size_scale": 0.5,
+      "w1_bias": "SELL",
+      "h4_bias": null,
+      "cot_z": 0.009
+    },
+    {
+      "time": "2026-12-17T04:56:38+00:00",
+      "action": "swing_wait",
+      "symbol": "NZDUSD",
+      "reason": "h4_conflict",
+      "direction": "BUY",
+      "probability": 0.6662,
+      "threshold": 0.55,
+      "size_scale": 0.5,
+      "w1_bias": "SELL",
+      "h4_bias": "SELL",
+      "cot_z": 0.009
+    },
+    {
+      "time": "2026-12-17T04:56:40+00:00",
+      "action": "swing_skip",
+      "symbol": "GBPJPY",
+      "side": "SELL",
+      "reason": "min_lot_risk",
+      "volume": 0.01,
+      "risk_usd": 12.97,
+      "risk_cap_usd": 5.58,
+      "risk_percent": 6.0,
+      "size_scale": 1.0,
+      "min_lot": 0.01
+    },
+    {
+      "time": "2026-12-17T04:56:40+00:00",
+      "action": "swing_skip",
+      "symbol": "USDJPY",
+      "side": "BUY",
+      "reason": "min_lot_risk",
+      "volume": 0.01,
+      "risk_usd": 8.32,
+      "risk_cap_usd": 5.58,
+      "risk_percent": 6.0,
+      "size_scale": 1.0,
+      "min_lot": 0.01
+    },
+    {
+      "time": "2026-12-17T04:56:40+00:00",
+      "action": "swing_wait",
+      "symbol": "EURGBP",
+      "reason": "h4_neutral",
+      "direction": "BUY",
+      "probability": 0.5744,
+      "threshold": 0.55,
+      "size_scale": 0.5,
+      "w1_bias": "SELL",
+      "h4_bias": null,
+      "cot_z": 0.009
+    },
+    {
+      "time": "2026-12-17T04:56:40+00:00",
+      "action": "swing_wait",
+      "symbol": "NZDUSD",
+      "reason": "h4_conflict",
+      "direction": "BUY",
+      "probability": 0.6662,
+      "threshold": 0.55,
+      "size_scale": 0.5,
+      "w1_bias": "SELL",
+      "h4_bias": "SELL",
+      "cot_z": 0.009
+    },
+    {
+      "time": "2026-12-17T04:56:43+00:00",
+      "action": "swing_skip",
+      "symbol": "GBPJPY",
+      "side": "SELL",
+      "reason": "min_lot_risk",
+      "volume": 0.01,
+      "risk_usd": 12.97,
+      "risk_cap_usd": 5.58,
+      "risk_percent": 6.0,
+      "size_scale": 1.0,
+      "min_lot": 0.01
+    },
+    {
+      "time": "2026-12-17T04:56:43+00:00",
+      "action": "swing_skip",
+      "symbol": "USDJPY",
+      "side": "BUY",
+      "reason": "min_lot_risk",
+      "volume": 0.01,
+      "risk_usd": 8.32,
+      "risk_cap_usd": 5.58,
+      "risk_percent": 6.0,
+      "size_scale": 1.0,
+      "min_lot": 0.01
+    },
+    {
+      "time": "2026-12-17T04:56:43+00:00",
+      "action": "swing_wait",
+      "symbol": "EURGBP",
+      "reason": "h4_neutral",
+      "direction": "BUY",
+      "probability": 0.579,
+      "threshold": 0.55,
+      "size_scale": 0.5,
+      "w1_bias": "SELL",
+      "h4_bias": null,
+      "cot_z": 0.009
+    },
+    {
+      "time": "2026-12-17T04:56:43+00:00",
+      "action": "swing_wait",
+      "symbol": "NZDUSD",
+      "reason": "h4_conflict",
+      "direction": "BUY",
+      "probability": 0.6662,
+      "threshold": 0.55,
+      "size_scale": 0.5,
+      "w1_bias": "SELL",
+      "h4_bias": "SELL",
+      "cot_z": 0.009
+    },
+    {
+      "time": "2026-12-17T04:56:45+00:00",
+      "action": "swing_skip",
+      "symbol": "GBPJPY",
+      "side": "SELL",
+      "reason": "min_lot_risk",
+      "volume": 0.01,
+      "risk_usd": 12.97,
+      "risk_cap_usd": 5.58,
+      "risk_percent": 6.0,
+      "size_scale": 1.0,
+      "min_lot": 0.01
+    },
+    {
+      "time": "2026-12-17T04:56:45+00:00",
+      "action": "swing_skip",
+      "symbol": "USDJPY",
+      "side": "BUY",
+      "reason": "min_lot_risk",
+      "volume": 0.01,
+      "risk_usd": 8.32,
+      "risk_cap_usd": 5.58,
+      "risk_percent": 6.0,
+      "size_scale": 1.0,
+      "min_lot": 0.01
+    },
+    {
+      "time": "2026-12-17T04:56:45+00:00",
+      "action": "swing_wait",
+      "symbol": "EURGBP",
+      "reason": "h4_neutral",
+      "direction": "BUY",
+      "probability": 0.5744,
+      "threshold": 0.55,
+      "size_scale": 0.5,
+      "w1_bias": "SELL",
+      "h4_bias": null,
+      "cot_z": 0.009
+    },
+    {
+      "time": "2026-12-17T04:56:46+00:00",
+      "action": "swing_wait",
+      "symbol": "NZDUSD",
+      "reason": "h4_conflict",
+      "direction": "BUY",
+      "probability": 0.6662,
+      "threshold": 0.55,
+      "size_scale": 0.5,
+      "w1_bias": "SELL",
+      "h4_bias": "SELL",
+      "cot_z": 0.009
+    },
+    {
+      "time": "2026-12-17T04:56:48+00:00",
+      "action": "swing_skip",
+      "symbol": "GBPJPY",
+      "side": "SELL",
+      "reason": "min_lot_risk",
+      "volume": 0.01,
+      "risk_usd": 12.97,
+      "risk_cap_usd": 5.58,
+      "risk_percent": 6.0,
+      "size_scale": 1.0,
+      "min_lot": 0.01
+    },
+    {
+      "time": "2026-12-17T04:56:48+00:00",
+      "action": "swing_skip",
+      "symbol": "USDJPY",
+      "side": "BUY",
+      "reason": "min_lot_risk",
+      "volume": 0.01,
+      "risk_usd": 8.32,
+      "risk_cap_usd": 5.58,
+      "risk_percent": 6.0,
+      "size_scale": 1.0,
+      "min_lot": 0.01
+    },
+    {
+      "time": "2026-12-17T04:56:48+00:00",
+      "action": "swing_wait",
+      "symbol": "EURGBP",
+      "reason": "h4_neutral",
+      "direction": "BUY",
+      "probability": 0.579,
+      "threshold": 0.55,
+      "size_scale": 0.5,
+      "w1_bias": "SELL",
+      "h4_bias": null,
+      "cot_z": 0.009
+    },
+    {
+      "time": "2026-12-17T04:56:48+00:00",
+      "action": "swing_wait",
+      "symbol": "NZDUSD",
+      "reason": "h4_conflict",
+      "direction": "BUY",
+      "probability": 0.6662,
+      "threshold": 0.55,
+      "size_scale": 0.5,
+      "w1_bias": "SELL",
+      "h4_bias": "SELL",
+      "cot_z": 0.009
+    },
+    {
+      "time": "2026-12-17T04:56:50+00:00",
+      "action": "swing_skip",
+      "symbol": "GBPJPY",
+      "side": "SELL",
+      "reason": "min_lot_risk",
+      "volume": 0.01,
+      "risk_usd": 12.97,
+      "risk_cap_usd": 5.58,
+      "risk_percent": 6.0,
+      "size_scale": 1.0,
+      "min_lot": 0.01
+    },
+    {
+      "time": "2026-12-17T04:56:50+00:00",
+      "action": "swing_skip",
+      "symbol": "USDJPY",
+      "side": "BUY",
+      "reason": "min_lot_risk",
+      "volume": 0.01,
+      "risk_usd": 8.32,
+      "risk_cap_usd": 5.58,
+      "risk_percent": 6.0,
+      "size_scale": 1.0,
+      "min_lot": 0.01
+    },
+    {
+      "time": "2026-12-17T04:56:51+00:00",
+      "action": "swing_wait",
+      "symbol": "EURGBP",
+      "reason": "h4_neutral",
+      "direction": "BUY",
+      "probability": 0.5744,
+      "threshold": 0.55,
+      "size_scale": 0.5,
+      "w1_bias": "SELL",
+      "h4_bias": null,
+      "cot_z": 0.009
+    },
+    {
+      "time": "2026-12-17T04:56:51+00:00",
+      "action": "swing_wait",
+      "symbol": "NZDUSD",
+      "reason": "h4_conflict",
+      "direction": "BUY",
+      "probability": 0.6662,
+      "threshold": 0.55,
+      "size_scale": 0.5,
+      "w1_bias": "SELL",
+      "h4_bias": "SELL",
+      "cot_z": 0.009
+    },
+    {
+      "time": "2026-12-17T04:56:53+00:00",
+      "action": "swing_skip",
+      "symbol": "GBPJPY",
+      "side": "SELL",
+      "reason": "min_lot_risk",
+      "volume": 0.01,
+      "risk_usd": 12.97,
+      "risk_cap_usd": 5.58,
+      "risk_percent": 6.0,
+      "size_scale": 1.0,
+      "min_lot": 0.01
+    },
+    {
+      "time": "2026-12-17T04:56:53+00:00",
+      "action": "swing_skip",
+      "symbol": "USDJPY",
+      "side": "BUY",
+      "reason": "min_lot_risk",
+      "volume": 0.01,
+      "risk_usd": 8.32,
+      "risk_cap_usd": 5.58,
+      "risk_percent": 6.0,
+      "size_scale": 1.0,
+      "min_lot": 0.01
+    },
+    {
+      "time": "2026-12-17T04:56:53+00:00",
+      "action": "swing_wait",
+      "symbol": "EURGBP",
+      "reason": "h4_neutral",
+      "direction": "BUY",
+      "probability": 0.5744,
+      "threshold": 0.55,
+      "size_scale": 0.5,
+      "w1_bias": "SELL",
+      "h4_bias": null,
+      "cot_z": 0.009
+    },
+    {
+      "time": "2026-12-17T04:56:53+00:00",
+      "action": "swing_wait",
+      "symbol": "NZDUSD",
+      "reason": "h4_conflict",
+      "direction": "BUY",
+      "probability": 0.6662,
+      "threshold": 0.55,
+      "size_scale": 0.5,
+      "w1_bias": "SELL",
+      "h4_bias": "SELL",
+      "cot_z": 0.009
+    },
+    {
+      "time": "2026-12-17T04:56:55+00:00",
+      "action": "swing_skip",
+      "symbol": "GBPJPY",
+      "side": "SELL",
+      "reason": "min_lot_risk",
+      "volume": 0.01,
+      "risk_usd": 12.97,
+      "risk_cap_usd": 5.58,
+      "risk_percent": 6.0,
+      "size_scale": 1.0,
+      "min_lot": 0.01
+    },
+    {
+      "time": "2026-12-17T04:56:55+00:00",
+      "action": "swing_wait",
+      "symbol": "USDJPY",
+      "reason": "no_side",
+      "direction": null,
+      "probability": 0.5476,
+      "threshold": 0.55,
+      "size_scale": 1.0,
+      "w1_bias": "BUY",
+      "h4_bias": "BUY",
+      "cot_z": -0.009
+    },
+    {
+      "time": "2026-12-17T04:56:56+00:00",
+      "action": "swing_wait",
+      "symbol": "EURGBP",
+      "reason": "h4_neutral",
+      "direction": "BUY",
+      "probability": 0.5744,
+      "threshold": 0.55,
+      "size_scale": 0.5,
+      "w1_bias": "SELL",
+      "h4_bias": null,
+      "cot_z": 0.009
+    },
+    {
+      "time": "2026-12-17T04:56:56+00:00",
+      "action": "swing_wait",
+      "symbol": "NZDUSD",
+      "reason": "h4_conflict",
+      "direction": "BUY",
+      "probability": 0.6654,
+      "threshold": 0.55,
+      "size_scale": 0.5,
+      "w1_bias": "SELL",
+      "h4_bias": "SELL",
+      "cot_z": 0.009
+    },
+    {
+      "time": "2026-12-17T04:56:58+00:00",
+      "action": "swing_skip",
+      "symbol": "GBPJPY",
+      "side": "SELL",
+      "reason": "min_lot_risk",
+      "volume": 0.01,
+      "risk_usd": 12.97,
+      "risk_cap_usd": 5.58,
+      "risk_percent": 6.0,
+      "size_scale": 1.0,
+      "min_lot": 0.01
+    },
+    {
+      "time": "2026-12-17T04:56:58+00:00",
+      "action": "swing_skip",
+      "symbol": "USDJPY",
+      "side": "BUY",
+      "reason": "min_lot_risk",
+      "volume": 0.01,
+      "risk_usd": 8.32,
+      "risk_cap_usd": 5.58,
+      "risk_percent": 6.0,
+      "size_scale": 1.0,
+      "min_lot": 0.01
+    },
+    {
+      "time": "2026-12-17T04:56:58+00:00",
+      "action": "swing_wait",
+      "symbol": "EURGBP",
+      "reason": "h4_neutral",
+      "direction": "BUY",
+      "probability": 0.5744,
+      "threshold": 0.55,
+      "size_scale": 0.5,
+      "w1_bias": "SELL",
+      "h4_bias": null,
+      "cot_z": 0.009
+    },
+    {
+      "time": "2026-12-17T04:56:58+00:00",
+      "action": "swing_wait",
+      "symbol": "NZDUSD",
+      "reason": "h4_conflict",
+      "direction": "BUY",
+      "probability": 0.6662,
+      "threshold": 0.55,
+      "size_scale": 0.5,
+      "w1_bias": "SELL",
+      "h4_bias": "SELL",
+      "cot_z": 0.009
+    },
+    {
+      "time": "2026-12-17T04:57:01+00:00",
+      "action": "swing_skip",
+      "symbol": "GBPJPY",
+      "side": "SELL",
+      "reason": "min_lot_risk",
+      "volume": 0.01,
+      "risk_usd": 12.97,
+      "risk_cap_usd": 5.58,
+      "risk_percent": 6.0,
+      "size_scale": 1.0,
+      "min_lot": 0.01
+    },
+    {
+      "time": "2026-12-17T04:57:01+00:00",
+      "action": "swing_skip",
+      "symbol": "USDJPY",
+      "side": "BUY",
+      "reason": "min_lot_risk",
+      "volume": 0.01,
+      "risk_usd": 8.32,
+      "risk_cap_usd": 5.58,
+      "risk_percent": 6.0,
+      "size_scale": 1.0,
+      "min_lot": 0.01
+    },
+    {
+      "time": "2026-12-17T04:57:01+00:00",
+      "action": "swing_wait",
+      "symbol": "EURGBP",
+      "reason": "h4_neutral",
+      "direction": "BUY",
+      "probability": 0.5744,
+      "threshold": 0.55,
+      "size_scale": 0.5,
+      "w1_bias": "SELL",
+      "h4_bias": null,
+      "cot_z": 0.009
+    },
+    {
+      "time": "2026-12-17T04:57:01+00:00",
+      "action": "swing_wait",
+      "symbol": "NZDUSD",
+      "reason": "h4_conflict",
+      "direction": "BUY",
+      "probability": 0.6658,
+      "threshold": 0.55,
+      "size_scale": 0.5,
+      "w1_bias": "SELL",
+      "h4_bias": "SELL",
+      "cot_z": 0.009
+    },
+    {
+      "time": "2026-12-17T04:57:03+00:00",
+      "action": "swing_skip",
+      "symbol": "GBPJPY",
+      "side": "SELL",
+      "reason": "min_lot_risk",
+      "volume": 0.01,
+      "risk_usd": 12.97,
+      "risk_cap_usd": 5.58,
+      "risk_percent": 6.0,
+      "size_scale": 1.0,
+      "min_lot": 0.01
+    },
+    {
+      "time": "2026-12-17T04:57:03+00:00",
+      "action": "swing_skip",
+      "symbol": "USDJPY",
+      "side": "BUY",
+      "reason": "min_lot_risk",
+      "volume": 0.01,
+      "risk_usd": 8.32,
+      "risk_cap_usd": 5.58,
+      "risk_percent": 6.0,
+      "size_scale": 1.0,
+      "min_lot": 0.01
+    },
+    {
+      "time": "2026-12-17T04:57:03+00:00",
+      "action": "swing_wait",
+      "symbol": "EURGBP",
+      "reason": "h4_neutral",
+      "direction": "BUY",
+      "probability": 0.5744,
+      "threshold": 0.55,
+      "size_scale": 0.5,
+      "w1_bias": "SELL",
+      "h4_bias": null,
+      "cot_z": 0.009
+    },
+    {
+      "time": "2026-12-17T04:57:04+00:00",
+      "action": "swing_wait",
+      "symbol": "NZDUSD",
+      "reason": "h4_conflict",
+      "direction": "BUY",
+      "probability": 0.6662,
       "threshold": 0.55,
       "size_scale": 0.5,
       "w1_bias": "SELL",
@@ -6985,3002 +6994,3002 @@
   ],
   "history": [
     {
-      "time": "2026-12-17T04:16:19+00:00",
-      "equity": 158.42,
+      "time": "2026-12-17T01:52:41+00:00",
+      "equity": 161.21,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:16:21+00:00",
-      "equity": 158.43,
+      "time": "2026-12-17T01:52:44+00:00",
+      "equity": 161.21,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:16:24+00:00",
-      "equity": 158.43,
+      "time": "2026-12-17T01:52:46+00:00",
+      "equity": 161.18,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:16:26+00:00",
-      "equity": 158.43,
+      "time": "2026-12-17T01:52:49+00:00",
+      "equity": 161.19,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:16:29+00:00",
-      "equity": 158.43,
+      "time": "2026-12-17T01:52:52+00:00",
+      "equity": 161.19,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:16:31+00:00",
-      "equity": 158.43,
+      "time": "2026-12-17T01:52:54+00:00",
+      "equity": 161.43,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:16:34+00:00",
-      "equity": 158.47,
+      "time": "2026-12-17T01:52:57+00:00",
+      "equity": 161.45,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:16:36+00:00",
-      "equity": 158.53,
+      "time": "2026-12-17T01:52:59+00:00",
+      "equity": 161.46,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:16:39+00:00",
-      "equity": 158.51,
+      "time": "2026-12-17T01:53:02+00:00",
+      "equity": 161.5,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:16:41+00:00",
-      "equity": 158.51,
+      "time": "2026-12-17T01:53:04+00:00",
+      "equity": 161.52,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:16:44+00:00",
-      "equity": 158.51,
+      "time": "2026-12-17T01:53:07+00:00",
+      "equity": 161.51,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:16:47+00:00",
-      "equity": 158.55,
+      "time": "2026-12-17T01:53:09+00:00",
+      "equity": 161.61,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:16:49+00:00",
-      "equity": 158.53,
+      "time": "2026-12-17T01:53:12+00:00",
+      "equity": 161.37,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:16:52+00:00",
-      "equity": 158.55,
+      "time": "2026-12-17T01:53:14+00:00",
+      "equity": 161.31,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:16:54+00:00",
-      "equity": 158.57,
+      "time": "2026-12-17T01:53:17+00:00",
+      "equity": 161.35,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:16:57+00:00",
-      "equity": 158.57,
+      "time": "2026-12-17T01:53:19+00:00",
+      "equity": 161.38,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:16:59+00:00",
-      "equity": 158.57,
+      "time": "2026-12-17T01:53:22+00:00",
+      "equity": 161.39,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:17:02+00:00",
-      "equity": 158.57,
+      "time": "2026-12-17T01:53:24+00:00",
+      "equity": 161.38,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:17:04+00:00",
-      "equity": 158.55,
+      "time": "2026-12-17T01:53:27+00:00",
+      "equity": 161.42,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:17:07+00:00",
-      "equity": 158.57,
+      "time": "2026-12-17T01:53:29+00:00",
+      "equity": 161.37,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:17:09+00:00",
-      "equity": 158.59,
+      "time": "2026-12-17T01:53:32+00:00",
+      "equity": 161.4,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:17:12+00:00",
-      "equity": 158.59,
+      "time": "2026-12-17T01:53:35+00:00",
+      "equity": 161.47,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:17:14+00:00",
-      "equity": 158.55,
+      "time": "2026-12-17T01:53:37+00:00",
+      "equity": 161.42,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:17:17+00:00",
-      "equity": 158.51,
+      "time": "2026-12-17T01:53:40+00:00",
+      "equity": 161.42,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:17:19+00:00",
-      "equity": 158.55,
+      "time": "2026-12-17T01:53:42+00:00",
+      "equity": 161.41,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:17:22+00:00",
-      "equity": 158.55,
+      "time": "2026-12-17T01:53:45+00:00",
+      "equity": 160.94,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:17:24+00:00",
-      "equity": 158.53,
+      "time": "2026-12-17T01:53:47+00:00",
+      "equity": 160.94,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:17:27+00:00",
-      "equity": 158.51,
+      "time": "2026-12-17T01:53:50+00:00",
+      "equity": 160.87,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:17:29+00:00",
-      "equity": 158.51,
+      "time": "2026-12-17T01:53:52+00:00",
+      "equity": 160.84,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:17:32+00:00",
-      "equity": 158.51,
+      "time": "2026-12-17T01:53:55+00:00",
+      "equity": 160.85,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:17:35+00:00",
-      "equity": 158.41,
+      "time": "2026-12-17T01:53:57+00:00",
+      "equity": 160.77,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:17:37+00:00",
-      "equity": 158.4,
+      "time": "2026-12-17T01:54:00+00:00",
+      "equity": 160.73,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:17:40+00:00",
-      "equity": 158.42,
+      "time": "2026-12-17T01:54:02+00:00",
+      "equity": 160.7,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:17:42+00:00",
-      "equity": 158.41,
+      "time": "2026-12-17T01:54:05+00:00",
+      "equity": 160.73,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:17:45+00:00",
-      "equity": 158.45,
+      "time": "2026-12-17T01:54:07+00:00",
+      "equity": 160.73,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:17:47+00:00",
-      "equity": 158.41,
+      "time": "2026-12-17T01:54:10+00:00",
+      "equity": 160.72,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:17:50+00:00",
-      "equity": 158.41,
+      "time": "2026-12-17T01:54:12+00:00",
+      "equity": 160.68,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:17:52+00:00",
-      "equity": 158.41,
+      "time": "2026-12-17T01:54:15+00:00",
+      "equity": 160.71,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:17:55+00:00",
-      "equity": 158.41,
+      "time": "2026-12-17T01:54:17+00:00",
+      "equity": 160.64,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:17:57+00:00",
-      "equity": 158.41,
+      "time": "2026-12-17T01:54:20+00:00",
+      "equity": 160.66,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:18:00+00:00",
-      "equity": 158.41,
+      "time": "2026-12-17T01:54:23+00:00",
+      "equity": 160.66,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:18:02+00:00",
-      "equity": 158.41,
+      "time": "2026-12-17T01:54:25+00:00",
+      "equity": 160.65,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:18:05+00:00",
-      "equity": 158.4,
+      "time": "2026-12-17T01:54:28+00:00",
+      "equity": 160.76,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:18:07+00:00",
-      "equity": 158.42,
+      "time": "2026-12-17T01:54:30+00:00",
+      "equity": 160.75,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:18:10+00:00",
-      "equity": 158.42,
+      "time": "2026-12-17T01:54:33+00:00",
+      "equity": 160.76,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:18:12+00:00",
-      "equity": 158.42,
+      "time": "2026-12-17T01:54:35+00:00",
+      "equity": 160.63,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:18:15+00:00",
-      "equity": 158.42,
+      "time": "2026-12-17T01:54:38+00:00",
+      "equity": 160.62,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:18:17+00:00",
-      "equity": 158.34,
+      "time": "2026-12-17T01:54:40+00:00",
+      "equity": 160.64,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:18:20+00:00",
-      "equity": 158.37,
+      "time": "2026-12-17T01:54:43+00:00",
+      "equity": 160.64,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:18:22+00:00",
-      "equity": 158.37,
+      "time": "2026-12-17T01:54:45+00:00",
+      "equity": 160.61,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:18:25+00:00",
-      "equity": 158.37,
+      "time": "2026-12-17T01:54:48+00:00",
+      "equity": 160.62,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:18:27+00:00",
-      "equity": 158.4,
+      "time": "2026-12-17T01:54:50+00:00",
+      "equity": 160.59,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:18:30+00:00",
-      "equity": 158.36,
+      "time": "2026-12-17T01:54:53+00:00",
+      "equity": 160.57,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:18:32+00:00",
-      "equity": 158.36,
+      "time": "2026-12-17T01:54:55+00:00",
+      "equity": 160.61,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:18:35+00:00",
-      "equity": 158.36,
+      "time": "2026-12-17T01:54:58+00:00",
+      "equity": 160.61,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:18:37+00:00",
-      "equity": 158.36,
+      "time": "2026-12-17T01:55:00+00:00",
+      "equity": 160.59,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:18:40+00:00",
-      "equity": 158.39,
+      "time": "2026-12-17T01:55:03+00:00",
+      "equity": 160.6,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:18:43+00:00",
-      "equity": 158.38,
+      "time": "2026-12-17T01:55:05+00:00",
+      "equity": 160.69,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:18:45+00:00",
-      "equity": 158.38,
+      "time": "2026-12-17T01:55:08+00:00",
+      "equity": 160.69,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:18:48+00:00",
-      "equity": 158.35,
+      "time": "2026-12-17T01:55:10+00:00",
+      "equity": 160.72,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:18:50+00:00",
-      "equity": 158.36,
+      "time": "2026-12-17T01:55:13+00:00",
+      "equity": 160.72,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:18:53+00:00",
-      "equity": 158.36,
+      "time": "2026-12-17T01:55:15+00:00",
+      "equity": 160.74,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:18:55+00:00",
-      "equity": 158.36,
+      "time": "2026-12-17T01:55:18+00:00",
+      "equity": 160.74,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:18:58+00:00",
-      "equity": 158.36,
+      "time": "2026-12-17T01:55:21+00:00",
+      "equity": 160.68,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:19:00+00:00",
-      "equity": 158.4,
+      "time": "2026-12-17T01:55:23+00:00",
+      "equity": 160.65,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:19:03+00:00",
-      "equity": 158.4,
+      "time": "2026-12-17T01:55:26+00:00",
+      "equity": 160.64,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:19:05+00:00",
-      "equity": 158.41,
+      "time": "2026-12-17T01:55:28+00:00",
+      "equity": 160.59,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:19:08+00:00",
-      "equity": 158.4,
+      "time": "2026-12-17T01:55:31+00:00",
+      "equity": 160.57,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:19:10+00:00",
-      "equity": 158.4,
+      "time": "2026-12-17T01:55:33+00:00",
+      "equity": 160.63,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:19:13+00:00",
-      "equity": 158.42,
+      "time": "2026-12-17T01:55:36+00:00",
+      "equity": 160.58,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:19:15+00:00",
-      "equity": 158.42,
+      "time": "2026-12-17T01:55:38+00:00",
+      "equity": 160.6,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:19:18+00:00",
-      "equity": 158.39,
+      "time": "2026-12-17T01:55:41+00:00",
+      "equity": 160.65,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:19:20+00:00",
-      "equity": 158.43,
+      "time": "2026-12-17T01:55:43+00:00",
+      "equity": 160.62,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:19:23+00:00",
-      "equity": 158.42,
+      "time": "2026-12-17T01:55:46+00:00",
+      "equity": 160.62,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:19:25+00:00",
-      "equity": 158.42,
+      "time": "2026-12-17T01:55:48+00:00",
+      "equity": 160.59,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:19:28+00:00",
-      "equity": 158.42,
+      "time": "2026-12-17T01:55:51+00:00",
+      "equity": 160.52,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:19:30+00:00",
-      "equity": 158.4,
+      "time": "2026-12-17T01:55:54+00:00",
+      "equity": 160.52,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:19:33+00:00",
-      "equity": 158.42,
+      "time": "2026-12-17T01:55:56+00:00",
+      "equity": 160.55,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:19:35+00:00",
-      "equity": 158.42,
+      "time": "2026-12-17T01:55:59+00:00",
+      "equity": 160.69,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:19:38+00:00",
-      "equity": 158.4,
+      "time": "2026-12-17T01:56:01+00:00",
+      "equity": 160.67,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:19:40+00:00",
-      "equity": 158.4,
+      "time": "2026-12-17T01:56:04+00:00",
+      "equity": 160.6,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:19:43+00:00",
-      "equity": 158.4,
+      "time": "2026-12-17T01:56:06+00:00",
+      "equity": 160.58,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:19:46+00:00",
-      "equity": 158.4,
+      "time": "2026-12-17T01:56:09+00:00",
+      "equity": 160.46,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:19:48+00:00",
-      "equity": 158.4,
+      "time": "2026-12-17T01:56:11+00:00",
+      "equity": 160.47,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:19:51+00:00",
-      "equity": 158.4,
+      "time": "2026-12-17T01:56:14+00:00",
+      "equity": 160.51,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:19:53+00:00",
-      "equity": 158.35,
+      "time": "2026-12-17T01:56:16+00:00",
+      "equity": 160.46,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:19:56+00:00",
-      "equity": 158.37,
+      "time": "2026-12-17T01:56:19+00:00",
+      "equity": 160.45,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:19:58+00:00",
-      "equity": 158.37,
+      "time": "2026-12-17T01:56:22+00:00",
+      "equity": 160.47,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:20:01+00:00",
-      "equity": 158.37,
+      "time": "2026-12-17T01:56:24+00:00",
+      "equity": 160.44,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:20:03+00:00",
-      "equity": 158.35,
+      "time": "2026-12-17T01:56:27+00:00",
+      "equity": 160.45,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:20:06+00:00",
-      "equity": 158.35,
+      "time": "2026-12-17T01:56:29+00:00",
+      "equity": 160.46,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:20:08+00:00",
-      "equity": 158.35,
+      "time": "2026-12-17T01:56:32+00:00",
+      "equity": 160.62,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:20:11+00:00",
-      "equity": 158.31,
+      "time": "2026-12-17T01:56:34+00:00",
+      "equity": 160.57,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:20:13+00:00",
-      "equity": 158.34,
+      "time": "2026-12-17T01:56:37+00:00",
+      "equity": 160.41,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:20:16+00:00",
-      "equity": 158.34,
+      "time": "2026-12-17T01:56:39+00:00",
+      "equity": 160.42,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:20:18+00:00",
-      "equity": 158.33,
+      "time": "2026-12-17T01:56:42+00:00",
+      "equity": 160.42,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:20:21+00:00",
-      "equity": 158.33,
+      "time": "2026-12-17T01:56:45+00:00",
+      "equity": 160.42,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:20:23+00:00",
-      "equity": 158.33,
+      "time": "2026-12-17T01:56:47+00:00",
+      "equity": 160.36,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:20:26+00:00",
-      "equity": 158.35,
+      "time": "2026-12-17T01:56:50+00:00",
+      "equity": 160.36,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:20:28+00:00",
-      "equity": 158.38,
+      "time": "2026-12-17T01:56:52+00:00",
+      "equity": 160.37,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:20:31+00:00",
-      "equity": 158.47,
+      "time": "2026-12-17T01:56:55+00:00",
+      "equity": 160.36,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:20:33+00:00",
-      "equity": 158.47,
+      "time": "2026-12-17T01:56:57+00:00",
+      "equity": 160.34,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:20:36+00:00",
-      "equity": 158.47,
+      "time": "2026-12-17T01:57:00+00:00",
+      "equity": 160.35,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:20:39+00:00",
-      "equity": 158.47,
+      "time": "2026-12-17T01:57:02+00:00",
+      "equity": 160.4,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:20:41+00:00",
-      "equity": 158.42,
+      "time": "2026-12-17T01:57:05+00:00",
+      "equity": 160.31,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:20:44+00:00",
-      "equity": 158.43,
+      "time": "2026-12-17T04:40:19+00:00",
+      "equity": 159.16,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:20:46+00:00",
-      "equity": 158.43,
+      "time": "2026-12-17T04:40:21+00:00",
+      "equity": 159.1,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:20:49+00:00",
-      "equity": 158.46,
+      "time": "2026-12-17T04:40:24+00:00",
+      "equity": 159.14,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:20:51+00:00",
-      "equity": 158.43,
+      "time": "2026-12-17T04:40:26+00:00",
+      "equity": 159.04,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:20:54+00:00",
-      "equity": 158.42,
+      "time": "2026-12-17T04:40:29+00:00",
+      "equity": 159.05,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:20:56+00:00",
-      "equity": 158.42,
+      "time": "2026-12-17T04:40:31+00:00",
+      "equity": 159.04,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:20:59+00:00",
-      "equity": 158.46,
+      "time": "2026-12-17T04:40:34+00:00",
+      "equity": 159.07,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:21:01+00:00",
-      "equity": 158.46,
+      "time": "2026-12-17T04:40:36+00:00",
+      "equity": 159.06,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:21:04+00:00",
-      "equity": 158.46,
+      "time": "2026-12-17T04:40:39+00:00",
+      "equity": 159.04,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:21:06+00:00",
-      "equity": 158.46,
+      "time": "2026-12-17T04:40:41+00:00",
+      "equity": 159.04,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:21:09+00:00",
-      "equity": 158.46,
+      "time": "2026-12-17T04:40:44+00:00",
+      "equity": 159.11,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:21:11+00:00",
-      "equity": 158.46,
+      "time": "2026-12-17T04:40:47+00:00",
+      "equity": 159.11,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:21:14+00:00",
-      "equity": 158.46,
+      "time": "2026-12-17T04:40:49+00:00",
+      "equity": 159.11,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:21:16+00:00",
-      "equity": 158.46,
+      "time": "2026-12-17T04:40:52+00:00",
+      "equity": 159.12,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:21:19+00:00",
-      "equity": 158.46,
+      "time": "2026-12-17T04:40:54+00:00",
+      "equity": 159.11,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:21:21+00:00",
-      "equity": 158.46,
+      "time": "2026-12-17T04:40:57+00:00",
+      "equity": 159.19,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:21:24+00:00",
-      "equity": 158.46,
+      "time": "2026-12-17T04:40:59+00:00",
+      "equity": 159.15,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:21:26+00:00",
-      "equity": 158.46,
+      "time": "2026-12-17T04:41:02+00:00",
+      "equity": 159.17,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:21:29+00:00",
-      "equity": 158.46,
+      "time": "2026-12-17T04:41:04+00:00",
+      "equity": 159.17,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:21:32+00:00",
-      "equity": 158.45,
+      "time": "2026-12-17T04:41:07+00:00",
+      "equity": 159.14,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:21:34+00:00",
-      "equity": 158.45,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:21:37+00:00",
-      "equity": 158.45,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:21:39+00:00",
-      "equity": 158.47,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:21:42+00:00",
-      "equity": 158.48,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:21:44+00:00",
-      "equity": 158.48,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:21:47+00:00",
-      "equity": 158.48,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:21:49+00:00",
-      "equity": 158.47,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:21:52+00:00",
-      "equity": 158.54,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:21:54+00:00",
-      "equity": 158.55,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:21:57+00:00",
-      "equity": 158.55,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:21:59+00:00",
-      "equity": 158.55,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:22:02+00:00",
-      "equity": 158.55,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:22:04+00:00",
-      "equity": 158.54,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:22:07+00:00",
-      "equity": 158.57,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:22:09+00:00",
-      "equity": 158.56,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:22:12+00:00",
-      "equity": 158.62,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:22:14+00:00",
-      "equity": 158.61,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:22:17+00:00",
-      "equity": 158.61,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:22:19+00:00",
-      "equity": 158.62,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:22:22+00:00",
-      "equity": 158.63,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:22:25+00:00",
-      "equity": 158.6,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:22:27+00:00",
-      "equity": 158.6,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:22:30+00:00",
-      "equity": 158.6,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:22:32+00:00",
-      "equity": 158.6,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:22:35+00:00",
-      "equity": 158.6,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:22:37+00:00",
-      "equity": 158.6,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:22:40+00:00",
-      "equity": 158.6,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:22:42+00:00",
-      "equity": 158.55,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:22:45+00:00",
-      "equity": 158.53,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:22:47+00:00",
-      "equity": 158.5,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:22:50+00:00",
-      "equity": 158.51,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:22:52+00:00",
-      "equity": 158.51,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:22:55+00:00",
-      "equity": 158.48,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:22:57+00:00",
-      "equity": 158.47,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:23:00+00:00",
-      "equity": 158.49,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:23:02+00:00",
-      "equity": 158.49,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:23:05+00:00",
-      "equity": 158.45,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:23:07+00:00",
-      "equity": 158.45,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:23:10+00:00",
-      "equity": 158.45,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:23:12+00:00",
-      "equity": 158.45,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:23:15+00:00",
-      "equity": 158.43,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:23:18+00:00",
-      "equity": 158.44,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:23:20+00:00",
-      "equity": 158.44,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:23:23+00:00",
-      "equity": 158.43,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:23:25+00:00",
-      "equity": 158.5,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:23:28+00:00",
-      "equity": 158.53,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:23:30+00:00",
-      "equity": 158.54,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:23:33+00:00",
-      "equity": 158.54,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:23:35+00:00",
-      "equity": 158.54,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:23:38+00:00",
-      "equity": 158.58,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:23:40+00:00",
-      "equity": 158.6,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:23:43+00:00",
-      "equity": 158.6,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:23:45+00:00",
-      "equity": 158.62,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:23:48+00:00",
-      "equity": 158.63,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:23:50+00:00",
-      "equity": 158.53,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:23:53+00:00",
-      "equity": 158.55,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:23:55+00:00",
-      "equity": 158.55,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:23:58+00:00",
-      "equity": 158.53,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:24:00+00:00",
-      "equity": 158.61,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:24:03+00:00",
-      "equity": 158.58,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:24:05+00:00",
-      "equity": 158.55,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:24:08+00:00",
-      "equity": 158.56,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:24:11+00:00",
-      "equity": 158.56,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:24:13+00:00",
-      "equity": 158.55,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:24:16+00:00",
-      "equity": 158.57,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:24:18+00:00",
-      "equity": 158.55,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:24:21+00:00",
-      "equity": 158.68,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:24:23+00:00",
-      "equity": 158.68,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:24:26+00:00",
-      "equity": 158.68,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:24:28+00:00",
-      "equity": 158.76,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:24:31+00:00",
-      "equity": 158.76,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:24:33+00:00",
-      "equity": 158.76,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:24:36+00:00",
-      "equity": 158.75,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:24:38+00:00",
-      "equity": 158.75,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:24:41+00:00",
-      "equity": 158.75,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:24:43+00:00",
-      "equity": 158.75,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:24:46+00:00",
-      "equity": 158.77,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:24:48+00:00",
-      "equity": 158.79,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:24:51+00:00",
-      "equity": 158.79,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:24:53+00:00",
-      "equity": 158.75,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:24:56+00:00",
-      "equity": 158.76,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:24:58+00:00",
-      "equity": 158.74,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:25:01+00:00",
-      "equity": 158.72,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:25:03+00:00",
-      "equity": 158.69,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:25:06+00:00",
-      "equity": 158.66,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:25:09+00:00",
-      "equity": 158.68,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:25:11+00:00",
-      "equity": 158.7,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:25:14+00:00",
-      "equity": 158.7,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:25:16+00:00",
-      "equity": 158.7,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:25:19+00:00",
-      "equity": 158.78,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:25:21+00:00",
-      "equity": 158.78,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:25:24+00:00",
-      "equity": 158.78,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:25:26+00:00",
-      "equity": 158.78,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:25:29+00:00",
-      "equity": 158.8,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:25:31+00:00",
-      "equity": 158.8,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:25:34+00:00",
-      "equity": 158.77,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:25:36+00:00",
-      "equity": 158.83,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:25:39+00:00",
-      "equity": 158.81,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:25:41+00:00",
-      "equity": 158.81,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:25:44+00:00",
-      "equity": 158.81,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:25:46+00:00",
-      "equity": 158.79,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:25:49+00:00",
-      "equity": 158.79,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:25:51+00:00",
-      "equity": 158.74,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:25:54+00:00",
-      "equity": 158.75,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:25:56+00:00",
-      "equity": 158.75,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:25:59+00:00",
-      "equity": 158.75,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:26:02+00:00",
-      "equity": 158.85,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:26:04+00:00",
-      "equity": 158.84,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:26:07+00:00",
-      "equity": 158.84,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:26:09+00:00",
-      "equity": 158.86,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:26:12+00:00",
-      "equity": 158.84,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:26:14+00:00",
-      "equity": 158.86,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:26:17+00:00",
-      "equity": 158.86,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:26:19+00:00",
-      "equity": 158.86,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:26:22+00:00",
-      "equity": 158.79,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:26:24+00:00",
-      "equity": 158.85,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:26:27+00:00",
-      "equity": 158.9,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:26:29+00:00",
-      "equity": 158.91,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:26:32+00:00",
-      "equity": 158.89,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:26:34+00:00",
-      "equity": 158.89,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:26:37+00:00",
-      "equity": 158.89,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:26:39+00:00",
-      "equity": 158.89,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:26:42+00:00",
-      "equity": 158.89,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:26:44+00:00",
-      "equity": 158.89,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:26:47+00:00",
-      "equity": 158.89,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:26:49+00:00",
-      "equity": 158.89,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:26:52+00:00",
-      "equity": 158.89,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:26:55+00:00",
-      "equity": 158.87,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:26:57+00:00",
-      "equity": 158.87,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:27:00+00:00",
-      "equity": 158.87,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:27:02+00:00",
-      "equity": 158.85,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:27:05+00:00",
-      "equity": 158.85,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:27:07+00:00",
-      "equity": 158.85,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:27:10+00:00",
-      "equity": 158.87,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:27:12+00:00",
-      "equity": 158.87,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:27:15+00:00",
-      "equity": 158.87,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:27:17+00:00",
-      "equity": 158.93,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:27:20+00:00",
-      "equity": 158.93,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:27:22+00:00",
-      "equity": 158.94,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:27:25+00:00",
-      "equity": 158.97,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:27:27+00:00",
-      "equity": 158.97,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:27:30+00:00",
-      "equity": 158.95,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:27:32+00:00",
-      "equity": 158.92,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:27:35+00:00",
-      "equity": 158.88,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:27:37+00:00",
-      "equity": 158.87,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:27:40+00:00",
-      "equity": 158.85,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:27:43+00:00",
-      "equity": 158.85,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:27:45+00:00",
-      "equity": 158.85,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:27:48+00:00",
-      "equity": 158.83,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:27:50+00:00",
-      "equity": 158.8,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:27:53+00:00",
-      "equity": 158.77,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:27:55+00:00",
-      "equity": 158.83,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:27:58+00:00",
-      "equity": 158.83,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:28:00+00:00",
-      "equity": 158.82,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:28:03+00:00",
-      "equity": 158.82,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:28:05+00:00",
-      "equity": 158.89,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:28:08+00:00",
-      "equity": 159.01,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:28:10+00:00",
-      "equity": 158.99,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:28:13+00:00",
-      "equity": 158.99,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:28:15+00:00",
-      "equity": 158.99,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:28:18+00:00",
-      "equity": 159.0,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:28:20+00:00",
-      "equity": 159.0,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:28:23+00:00",
-      "equity": 158.99,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:28:25+00:00",
-      "equity": 158.99,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:28:28+00:00",
-      "equity": 158.99,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:28:30+00:00",
-      "equity": 158.99,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:28:33+00:00",
-      "equity": 159.02,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:28:36+00:00",
-      "equity": 158.95,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:28:38+00:00",
-      "equity": 158.95,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:28:41+00:00",
-      "equity": 159.01,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:28:43+00:00",
-      "equity": 158.99,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:28:46+00:00",
-      "equity": 159.01,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:28:48+00:00",
-      "equity": 159.01,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:28:51+00:00",
-      "equity": 159.01,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:28:53+00:00",
-      "equity": 159.01,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:28:56+00:00",
-      "equity": 159.01,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:28:58+00:00",
-      "equity": 159.01,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:29:01+00:00",
-      "equity": 159.01,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:29:03+00:00",
-      "equity": 158.99,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:29:06+00:00",
-      "equity": 158.99,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:29:08+00:00",
-      "equity": 159.0,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:29:11+00:00",
-      "equity": 159.0,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:29:13+00:00",
-      "equity": 159.01,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:29:16+00:00",
-      "equity": 158.99,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:29:18+00:00",
-      "equity": 158.99,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:29:21+00:00",
-      "equity": 158.99,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:29:24+00:00",
-      "equity": 158.99,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:29:26+00:00",
-      "equity": 158.99,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:29:29+00:00",
-      "equity": 158.98,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:29:31+00:00",
-      "equity": 158.98,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:29:34+00:00",
-      "equity": 158.94,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:29:36+00:00",
-      "equity": 158.96,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:29:39+00:00",
-      "equity": 158.94,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:29:41+00:00",
-      "equity": 158.95,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:29:44+00:00",
-      "equity": 158.94,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:29:46+00:00",
-      "equity": 158.99,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:29:49+00:00",
-      "equity": 158.97,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:29:51+00:00",
-      "equity": 158.97,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:29:54+00:00",
-      "equity": 158.96,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:29:56+00:00",
-      "equity": 158.97,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:29:59+00:00",
-      "equity": 158.97,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:30:01+00:00",
-      "equity": 159.0,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:30:04+00:00",
-      "equity": 158.97,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:30:06+00:00",
-      "equity": 159.0,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:30:09+00:00",
-      "equity": 158.98,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:30:12+00:00",
-      "equity": 158.98,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:30:14+00:00",
-      "equity": 159.08,
-      "balance": 55.77,
-      "drawdown_pct": 0.0
-    },
-    {
-      "time": "2026-12-17T04:30:17+00:00",
+      "time": "2026-12-17T04:41:09+00:00",
       "equity": 159.13,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:30:19+00:00",
+      "time": "2026-12-17T04:41:12+00:00",
+      "equity": 159.13,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:41:14+00:00",
+      "equity": 158.98,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:41:17+00:00",
+      "equity": 158.98,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:41:19+00:00",
+      "equity": 158.98,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:41:22+00:00",
+      "equity": 158.94,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:41:25+00:00",
+      "equity": 158.94,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:41:27+00:00",
+      "equity": 158.94,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:41:30+00:00",
+      "equity": 158.93,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:41:32+00:00",
+      "equity": 158.94,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:41:35+00:00",
+      "equity": 158.94,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:41:37+00:00",
+      "equity": 158.93,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:41:40+00:00",
+      "equity": 158.93,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:41:42+00:00",
+      "equity": 158.94,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:41:45+00:00",
+      "equity": 158.94,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:41:47+00:00",
+      "equity": 158.94,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:41:50+00:00",
+      "equity": 158.89,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:41:52+00:00",
+      "equity": 158.9,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:41:55+00:00",
+      "equity": 158.9,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:41:58+00:00",
+      "equity": 158.9,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:42:00+00:00",
+      "equity": 158.9,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:42:03+00:00",
+      "equity": 158.98,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:42:05+00:00",
+      "equity": 158.99,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:42:08+00:00",
+      "equity": 158.98,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:42:10+00:00",
+      "equity": 158.97,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:42:13+00:00",
+      "equity": 158.93,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:42:16+00:00",
+      "equity": 158.93,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:42:18+00:00",
+      "equity": 158.92,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:42:21+00:00",
+      "equity": 158.92,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:42:23+00:00",
+      "equity": 158.93,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:42:26+00:00",
+      "equity": 158.89,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:42:28+00:00",
+      "equity": 158.89,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:42:31+00:00",
+      "equity": 158.86,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:42:33+00:00",
+      "equity": 158.88,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:42:36+00:00",
+      "equity": 158.89,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:42:39+00:00",
+      "equity": 158.86,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:42:41+00:00",
+      "equity": 158.84,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:42:44+00:00",
+      "equity": 158.84,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:42:46+00:00",
+      "equity": 158.83,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:42:49+00:00",
+      "equity": 158.84,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:42:51+00:00",
+      "equity": 158.84,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:42:54+00:00",
+      "equity": 158.85,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:42:56+00:00",
+      "equity": 158.85,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:42:59+00:00",
+      "equity": 158.88,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:43:01+00:00",
+      "equity": 158.88,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:43:04+00:00",
+      "equity": 158.88,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:43:06+00:00",
+      "equity": 158.88,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:43:09+00:00",
+      "equity": 158.89,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:43:12+00:00",
+      "equity": 158.87,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:43:14+00:00",
+      "equity": 158.87,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:43:17+00:00",
+      "equity": 158.87,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:43:19+00:00",
+      "equity": 158.86,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:43:22+00:00",
+      "equity": 158.87,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:43:24+00:00",
+      "equity": 158.88,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:43:27+00:00",
+      "equity": 158.86,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:43:29+00:00",
+      "equity": 158.86,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:43:32+00:00",
+      "equity": 158.74,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:43:34+00:00",
+      "equity": 158.7,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:43:37+00:00",
+      "equity": 158.7,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:43:39+00:00",
+      "equity": 158.66,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:43:42+00:00",
+      "equity": 158.68,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:43:45+00:00",
+      "equity": 158.68,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:43:47+00:00",
+      "equity": 158.7,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:43:50+00:00",
+      "equity": 158.7,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:43:52+00:00",
+      "equity": 158.78,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:43:55+00:00",
+      "equity": 158.78,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:43:57+00:00",
+      "equity": 158.71,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:44:00+00:00",
+      "equity": 158.71,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:44:02+00:00",
+      "equity": 158.8,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:44:05+00:00",
+      "equity": 158.8,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:44:07+00:00",
+      "equity": 158.8,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:44:10+00:00",
+      "equity": 158.85,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:44:12+00:00",
+      "equity": 158.85,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:44:15+00:00",
+      "equity": 158.85,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:44:18+00:00",
+      "equity": 158.85,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:44:20+00:00",
+      "equity": 158.85,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:44:23+00:00",
+      "equity": 158.86,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:44:25+00:00",
+      "equity": 158.87,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:44:28+00:00",
+      "equity": 158.87,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:44:30+00:00",
+      "equity": 158.87,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:44:33+00:00",
+      "equity": 158.87,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:44:35+00:00",
+      "equity": 158.9,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:44:38+00:00",
+      "equity": 158.9,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:44:41+00:00",
+      "equity": 158.9,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:44:43+00:00",
+      "equity": 158.9,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:44:46+00:00",
+      "equity": 158.92,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:44:48+00:00",
+      "equity": 158.91,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:44:51+00:00",
+      "equity": 158.92,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:44:53+00:00",
+      "equity": 158.92,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:44:56+00:00",
+      "equity": 158.92,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:44:59+00:00",
+      "equity": 158.92,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:45:01+00:00",
+      "equity": 158.95,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:45:04+00:00",
+      "equity": 158.95,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:45:06+00:00",
+      "equity": 158.95,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:45:09+00:00",
+      "equity": 158.96,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:45:11+00:00",
+      "equity": 158.96,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:45:14+00:00",
+      "equity": 158.95,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:45:16+00:00",
+      "equity": 158.95,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:45:19+00:00",
+      "equity": 158.95,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:45:21+00:00",
+      "equity": 158.95,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:45:24+00:00",
+      "equity": 158.93,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:45:26+00:00",
+      "equity": 158.93,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:45:29+00:00",
+      "equity": 158.94,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:45:32+00:00",
+      "equity": 158.94,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:45:34+00:00",
+      "equity": 159.0,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:45:37+00:00",
+      "equity": 159.0,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:45:39+00:00",
+      "equity": 158.98,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:45:42+00:00",
+      "equity": 158.98,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:45:44+00:00",
+      "equity": 158.97,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:45:47+00:00",
+      "equity": 158.97,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:45:50+00:00",
+      "equity": 158.96,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:45:52+00:00",
+      "equity": 158.96,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:45:55+00:00",
+      "equity": 158.96,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:45:57+00:00",
+      "equity": 158.96,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:46:00+00:00",
+      "equity": 158.97,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:46:03+00:00",
+      "equity": 158.99,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:46:05+00:00",
+      "equity": 158.99,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:46:08+00:00",
+      "equity": 158.98,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:46:10+00:00",
+      "equity": 158.97,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:46:13+00:00",
+      "equity": 158.97,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:46:15+00:00",
+      "equity": 158.97,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:46:18+00:00",
+      "equity": 158.96,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:46:21+00:00",
+      "equity": 158.98,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:46:23+00:00",
+      "equity": 158.98,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:46:26+00:00",
+      "equity": 158.96,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:46:28+00:00",
+      "equity": 158.95,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:46:31+00:00",
+      "equity": 158.95,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:46:33+00:00",
+      "equity": 158.95,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:46:36+00:00",
+      "equity": 158.97,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:46:38+00:00",
+      "equity": 158.97,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:46:41+00:00",
+      "equity": 158.97,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:46:43+00:00",
+      "equity": 158.97,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:46:46+00:00",
+      "equity": 158.97,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:46:49+00:00",
+      "equity": 158.96,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:46:51+00:00",
+      "equity": 158.99,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:46:54+00:00",
+      "equity": 158.99,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:46:56+00:00",
+      "equity": 158.99,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:46:59+00:00",
+      "equity": 158.99,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:47:01+00:00",
+      "equity": 158.99,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:47:04+00:00",
+      "equity": 158.98,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:47:06+00:00",
+      "equity": 158.98,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:47:09+00:00",
+      "equity": 158.97,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:47:11+00:00",
+      "equity": 158.97,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:47:14+00:00",
+      "equity": 158.99,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:47:16+00:00",
+      "equity": 158.98,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:47:19+00:00",
+      "equity": 159.01,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:47:22+00:00",
+      "equity": 158.99,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:47:24+00:00",
+      "equity": 158.97,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:47:27+00:00",
+      "equity": 158.97,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:47:29+00:00",
+      "equity": 158.95,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:47:32+00:00",
+      "equity": 158.96,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:47:34+00:00",
+      "equity": 158.94,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:47:37+00:00",
+      "equity": 158.9,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:47:39+00:00",
+      "equity": 158.9,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:47:42+00:00",
+      "equity": 158.9,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:47:44+00:00",
+      "equity": 158.9,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:47:47+00:00",
+      "equity": 158.88,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:47:49+00:00",
+      "equity": 158.88,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:47:52+00:00",
+      "equity": 158.88,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:47:55+00:00",
+      "equity": 158.9,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:47:57+00:00",
+      "equity": 158.9,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:48:00+00:00",
+      "equity": 158.93,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:48:02+00:00",
+      "equity": 158.9,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:48:05+00:00",
+      "equity": 158.93,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:48:07+00:00",
+      "equity": 158.95,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:48:10+00:00",
+      "equity": 158.95,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:48:12+00:00",
+      "equity": 158.93,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:48:15+00:00",
+      "equity": 158.78,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:48:17+00:00",
+      "equity": 158.87,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:48:20+00:00",
+      "equity": 158.87,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:48:22+00:00",
+      "equity": 158.89,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:48:25+00:00",
+      "equity": 158.98,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:48:27+00:00",
+      "equity": 159.0,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:48:30+00:00",
+      "equity": 159.0,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:48:33+00:00",
+      "equity": 159.01,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:48:35+00:00",
+      "equity": 159.01,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:48:38+00:00",
+      "equity": 159.01,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:48:40+00:00",
+      "equity": 159.01,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:48:43+00:00",
+      "equity": 159.01,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:48:45+00:00",
+      "equity": 159.01,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:48:48+00:00",
+      "equity": 158.99,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:48:50+00:00",
+      "equity": 158.98,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:48:53+00:00",
+      "equity": 159.0,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:48:55+00:00",
+      "equity": 159.0,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:48:58+00:00",
+      "equity": 159.0,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:49:00+00:00",
+      "equity": 159.0,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:49:03+00:00",
+      "equity": 159.0,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:49:06+00:00",
+      "equity": 159.0,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:49:08+00:00",
+      "equity": 159.0,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:49:11+00:00",
+      "equity": 159.03,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:49:13+00:00",
+      "equity": 159.03,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:49:16+00:00",
+      "equity": 159.06,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:49:18+00:00",
+      "equity": 159.04,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:49:21+00:00",
+      "equity": 159.06,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:49:23+00:00",
+      "equity": 159.07,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:49:26+00:00",
+      "equity": 159.12,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:49:28+00:00",
+      "equity": 159.09,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:49:31+00:00",
+      "equity": 159.09,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:49:33+00:00",
+      "equity": 159.09,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:49:36+00:00",
+      "equity": 159.09,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:49:39+00:00",
+      "equity": 159.09,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:49:41+00:00",
+      "equity": 159.09,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:49:44+00:00",
+      "equity": 159.14,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:49:46+00:00",
       "equity": 159.18,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:30:22+00:00",
-      "equity": 159.24,
+      "time": "2026-12-17T04:49:49+00:00",
+      "equity": 159.18,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:30:24+00:00",
-      "equity": 159.24,
+      "time": "2026-12-17T04:49:51+00:00",
+      "equity": 159.18,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:30:27+00:00",
-      "equity": 159.24,
+      "time": "2026-12-17T04:49:54+00:00",
+      "equity": 159.11,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:30:29+00:00",
-      "equity": 159.24,
+      "time": "2026-12-17T04:49:56+00:00",
+      "equity": 159.11,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:30:32+00:00",
-      "equity": 159.27,
+      "time": "2026-12-17T04:49:59+00:00",
+      "equity": 159.07,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:30:34+00:00",
-      "equity": 159.29,
+      "time": "2026-12-17T04:50:01+00:00",
+      "equity": 159.1,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:30:37+00:00",
-      "equity": 159.32,
+      "time": "2026-12-17T04:50:04+00:00",
+      "equity": 159.09,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:30:39+00:00",
-      "equity": 159.36,
+      "time": "2026-12-17T04:50:06+00:00",
+      "equity": 159.06,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:30:42+00:00",
-      "equity": 159.37,
+      "time": "2026-12-17T04:50:09+00:00",
+      "equity": 159.06,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:30:44+00:00",
-      "equity": 159.36,
+      "time": "2026-12-17T04:50:12+00:00",
+      "equity": 159.06,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:30:47+00:00",
-      "equity": 159.36,
+      "time": "2026-12-17T04:50:14+00:00",
+      "equity": 159.06,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:30:49+00:00",
-      "equity": 159.36,
+      "time": "2026-12-17T04:50:17+00:00",
+      "equity": 158.99,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:30:52+00:00",
-      "equity": 159.4,
+      "time": "2026-12-17T04:50:19+00:00",
+      "equity": 159.01,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:30:54+00:00",
-      "equity": 159.39,
+      "time": "2026-12-17T04:50:22+00:00",
+      "equity": 159.01,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:30:57+00:00",
-      "equity": 159.41,
+      "time": "2026-12-17T04:50:24+00:00",
+      "equity": 159.01,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:31:00+00:00",
-      "equity": 159.46,
+      "time": "2026-12-17T04:50:27+00:00",
+      "equity": 159.01,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:31:02+00:00",
-      "equity": 159.46,
+      "time": "2026-12-17T04:50:30+00:00",
+      "equity": 159.01,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:31:05+00:00",
-      "equity": 159.47,
+      "time": "2026-12-17T04:50:32+00:00",
+      "equity": 159.0,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:31:07+00:00",
-      "equity": 159.58,
+      "time": "2026-12-17T04:50:35+00:00",
+      "equity": 158.98,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:31:10+00:00",
-      "equity": 159.58,
+      "time": "2026-12-17T04:50:37+00:00",
+      "equity": 158.98,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:31:12+00:00",
-      "equity": 159.58,
+      "time": "2026-12-17T04:50:40+00:00",
+      "equity": 158.98,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:31:15+00:00",
-      "equity": 159.57,
+      "time": "2026-12-17T04:50:42+00:00",
+      "equity": 158.94,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:31:17+00:00",
-      "equity": 159.58,
+      "time": "2026-12-17T04:50:45+00:00",
+      "equity": 158.94,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:31:20+00:00",
-      "equity": 159.56,
+      "time": "2026-12-17T04:50:47+00:00",
+      "equity": 158.95,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:31:22+00:00",
-      "equity": 159.6,
+      "time": "2026-12-17T04:50:50+00:00",
+      "equity": 158.95,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:31:25+00:00",
-      "equity": 159.52,
+      "time": "2026-12-17T04:50:52+00:00",
+      "equity": 158.94,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:31:27+00:00",
-      "equity": 159.49,
+      "time": "2026-12-17T04:50:55+00:00",
+      "equity": 158.97,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:31:30+00:00",
-      "equity": 159.47,
+      "time": "2026-12-17T04:50:58+00:00",
+      "equity": 158.99,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:31:32+00:00",
-      "equity": 159.47,
+      "time": "2026-12-17T04:51:00+00:00",
+      "equity": 158.99,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:31:35+00:00",
-      "equity": 159.47,
+      "time": "2026-12-17T04:51:03+00:00",
+      "equity": 159.03,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:31:37+00:00",
-      "equity": 159.69,
+      "time": "2026-12-17T04:51:05+00:00",
+      "equity": 159.03,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:31:40+00:00",
-      "equity": 159.71,
+      "time": "2026-12-17T04:51:08+00:00",
+      "equity": 159.0,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:31:43+00:00",
-      "equity": 159.71,
+      "time": "2026-12-17T04:51:10+00:00",
+      "equity": 159.0,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:31:45+00:00",
-      "equity": 159.71,
+      "time": "2026-12-17T04:51:13+00:00",
+      "equity": 159.01,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:31:48+00:00",
-      "equity": 159.73,
+      "time": "2026-12-17T04:51:15+00:00",
+      "equity": 159.07,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:31:50+00:00",
-      "equity": 159.71,
+      "time": "2026-12-17T04:51:18+00:00",
+      "equity": 159.07,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:31:53+00:00",
-      "equity": 159.72,
+      "time": "2026-12-17T04:51:20+00:00",
+      "equity": 159.06,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:31:55+00:00",
-      "equity": 159.67,
+      "time": "2026-12-17T04:51:23+00:00",
+      "equity": 159.06,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:31:58+00:00",
-      "equity": 159.64,
+      "time": "2026-12-17T04:51:26+00:00",
+      "equity": 159.07,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:32:00+00:00",
-      "equity": 159.67,
+      "time": "2026-12-17T04:51:28+00:00",
+      "equity": 159.04,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:32:03+00:00",
-      "equity": 159.65,
+      "time": "2026-12-17T04:51:31+00:00",
+      "equity": 159.03,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:32:05+00:00",
-      "equity": 159.58,
+      "time": "2026-12-17T04:51:33+00:00",
+      "equity": 159.05,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:32:08+00:00",
-      "equity": 159.46,
+      "time": "2026-12-17T04:51:36+00:00",
+      "equity": 159.04,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:32:10+00:00",
-      "equity": 159.5,
+      "time": "2026-12-17T04:51:38+00:00",
+      "equity": 159.02,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:32:13+00:00",
-      "equity": 159.5,
+      "time": "2026-12-17T04:51:41+00:00",
+      "equity": 159.02,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:32:15+00:00",
-      "equity": 159.44,
+      "time": "2026-12-17T04:51:43+00:00",
+      "equity": 159.02,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:32:18+00:00",
-      "equity": 159.46,
+      "time": "2026-12-17T04:51:46+00:00",
+      "equity": 159.03,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:32:20+00:00",
-      "equity": 159.44,
+      "time": "2026-12-17T04:51:48+00:00",
+      "equity": 159.03,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:32:23+00:00",
-      "equity": 159.41,
+      "time": "2026-12-17T04:51:51+00:00",
+      "equity": 159.03,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:32:26+00:00",
-      "equity": 159.45,
+      "time": "2026-12-17T04:51:54+00:00",
+      "equity": 159.03,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:32:28+00:00",
-      "equity": 159.44,
+      "time": "2026-12-17T04:51:56+00:00",
+      "equity": 158.82,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:32:31+00:00",
-      "equity": 159.42,
+      "time": "2026-12-17T04:51:59+00:00",
+      "equity": 158.82,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:32:33+00:00",
-      "equity": 159.5,
+      "time": "2026-12-17T04:52:01+00:00",
+      "equity": 158.91,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:32:36+00:00",
-      "equity": 159.46,
+      "time": "2026-12-17T04:52:04+00:00",
+      "equity": 158.9,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:32:38+00:00",
-      "equity": 159.46,
+      "time": "2026-12-17T04:52:06+00:00",
+      "equity": 158.92,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:32:41+00:00",
-      "equity": 159.46,
+      "time": "2026-12-17T04:52:09+00:00",
+      "equity": 158.82,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:32:43+00:00",
-      "equity": 159.42,
+      "time": "2026-12-17T04:52:11+00:00",
+      "equity": 158.81,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:32:46+00:00",
-      "equity": 159.4,
+      "time": "2026-12-17T04:52:14+00:00",
+      "equity": 158.83,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:32:48+00:00",
-      "equity": 159.34,
+      "time": "2026-12-17T04:52:16+00:00",
+      "equity": 158.9,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:32:51+00:00",
-      "equity": 159.39,
+      "time": "2026-12-17T04:52:19+00:00",
+      "equity": 158.89,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:32:53+00:00",
-      "equity": 159.37,
+      "time": "2026-12-17T04:52:22+00:00",
+      "equity": 158.92,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:32:56+00:00",
-      "equity": 159.37,
+      "time": "2026-12-17T04:52:24+00:00",
+      "equity": 158.9,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:32:58+00:00",
-      "equity": 159.37,
+      "time": "2026-12-17T04:52:27+00:00",
+      "equity": 158.89,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:33:01+00:00",
-      "equity": 159.34,
+      "time": "2026-12-17T04:52:29+00:00",
+      "equity": 158.89,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:33:03+00:00",
-      "equity": 159.34,
+      "time": "2026-12-17T04:52:32+00:00",
+      "equity": 158.89,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:33:06+00:00",
-      "equity": 159.35,
+      "time": "2026-12-17T04:52:34+00:00",
+      "equity": 158.91,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:33:09+00:00",
-      "equity": 159.35,
+      "time": "2026-12-17T04:52:37+00:00",
+      "equity": 158.91,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:33:11+00:00",
-      "equity": 159.37,
+      "time": "2026-12-17T04:52:39+00:00",
+      "equity": 158.91,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:33:14+00:00",
-      "equity": 159.37,
+      "time": "2026-12-17T04:52:42+00:00",
+      "equity": 158.81,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:33:16+00:00",
-      "equity": 159.34,
+      "time": "2026-12-17T04:52:45+00:00",
+      "equity": 158.81,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:33:19+00:00",
-      "equity": 159.36,
+      "time": "2026-12-17T04:52:47+00:00",
+      "equity": 158.86,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:33:21+00:00",
-      "equity": 159.39,
+      "time": "2026-12-17T04:52:50+00:00",
+      "equity": 158.87,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:33:24+00:00",
-      "equity": 159.42,
+      "time": "2026-12-17T04:52:52+00:00",
+      "equity": 158.87,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:33:26+00:00",
-      "equity": 159.42,
+      "time": "2026-12-17T04:52:55+00:00",
+      "equity": 158.84,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:33:29+00:00",
-      "equity": 159.44,
+      "time": "2026-12-17T04:52:57+00:00",
+      "equity": 158.85,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:33:31+00:00",
-      "equity": 159.46,
+      "time": "2026-12-17T04:53:00+00:00",
+      "equity": 158.83,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:33:34+00:00",
-      "equity": 159.46,
+      "time": "2026-12-17T04:53:02+00:00",
+      "equity": 158.96,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:33:36+00:00",
-      "equity": 159.46,
+      "time": "2026-12-17T04:53:05+00:00",
+      "equity": 158.96,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:33:39+00:00",
-      "equity": 159.45,
+      "time": "2026-12-17T04:53:08+00:00",
+      "equity": 158.97,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:33:42+00:00",
-      "equity": 159.48,
+      "time": "2026-12-17T04:53:10+00:00",
+      "equity": 158.97,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:33:44+00:00",
-      "equity": 159.52,
+      "time": "2026-12-17T04:53:13+00:00",
+      "equity": 158.94,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:33:47+00:00",
-      "equity": 159.54,
+      "time": "2026-12-17T04:53:15+00:00",
+      "equity": 158.94,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:33:49+00:00",
-      "equity": 159.54,
+      "time": "2026-12-17T04:53:18+00:00",
+      "equity": 158.94,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:33:52+00:00",
-      "equity": 159.54,
+      "time": "2026-12-17T04:53:20+00:00",
+      "equity": 158.94,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:33:54+00:00",
-      "equity": 159.53,
+      "time": "2026-12-17T04:53:23+00:00",
+      "equity": 158.94,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:33:57+00:00",
-      "equity": 159.51,
+      "time": "2026-12-17T04:53:25+00:00",
+      "equity": 158.94,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:33:59+00:00",
-      "equity": 159.53,
+      "time": "2026-12-17T04:53:28+00:00",
+      "equity": 158.94,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:34:02+00:00",
-      "equity": 159.52,
+      "time": "2026-12-17T04:53:31+00:00",
+      "equity": 158.93,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:34:04+00:00",
-      "equity": 159.51,
+      "time": "2026-12-17T04:53:33+00:00",
+      "equity": 158.94,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:34:07+00:00",
-      "equity": 159.43,
+      "time": "2026-12-17T04:53:36+00:00",
+      "equity": 158.94,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:34:09+00:00",
-      "equity": 159.41,
+      "time": "2026-12-17T04:53:38+00:00",
+      "equity": 158.96,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:34:12+00:00",
-      "equity": 159.44,
+      "time": "2026-12-17T04:53:41+00:00",
+      "equity": 158.88,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:34:14+00:00",
-      "equity": 159.43,
+      "time": "2026-12-17T04:53:43+00:00",
+      "equity": 158.9,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:34:17+00:00",
-      "equity": 159.43,
+      "time": "2026-12-17T04:53:46+00:00",
+      "equity": 158.91,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:34:20+00:00",
-      "equity": 159.43,
+      "time": "2026-12-17T04:53:49+00:00",
+      "equity": 158.92,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:34:22+00:00",
-      "equity": 159.47,
+      "time": "2026-12-17T04:53:51+00:00",
+      "equity": 158.96,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:34:25+00:00",
-      "equity": 159.39,
+      "time": "2026-12-17T04:53:54+00:00",
+      "equity": 158.91,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:34:27+00:00",
-      "equity": 159.39,
+      "time": "2026-12-17T04:53:56+00:00",
+      "equity": 158.91,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:34:30+00:00",
-      "equity": 159.42,
+      "time": "2026-12-17T04:53:59+00:00",
+      "equity": 159.02,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:34:32+00:00",
-      "equity": 159.42,
+      "time": "2026-12-17T04:54:01+00:00",
+      "equity": 159.03,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:34:35+00:00",
-      "equity": 159.4,
+      "time": "2026-12-17T04:54:04+00:00",
+      "equity": 159.0,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:34:37+00:00",
-      "equity": 159.41,
+      "time": "2026-12-17T04:54:06+00:00",
+      "equity": 158.99,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:34:40+00:00",
-      "equity": 159.38,
+      "time": "2026-12-17T04:54:09+00:00",
+      "equity": 158.97,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:34:42+00:00",
-      "equity": 159.39,
+      "time": "2026-12-17T04:54:12+00:00",
+      "equity": 158.98,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:34:45+00:00",
-      "equity": 159.39,
+      "time": "2026-12-17T04:54:14+00:00",
+      "equity": 158.96,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:34:47+00:00",
-      "equity": 159.41,
+      "time": "2026-12-17T04:54:17+00:00",
+      "equity": 158.96,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:34:50+00:00",
-      "equity": 159.39,
+      "time": "2026-12-17T04:54:19+00:00",
+      "equity": 158.97,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:34:52+00:00",
-      "equity": 159.38,
+      "time": "2026-12-17T04:54:22+00:00",
+      "equity": 158.97,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:34:55+00:00",
-      "equity": 159.38,
+      "time": "2026-12-17T04:54:24+00:00",
+      "equity": 158.97,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:34:57+00:00",
-      "equity": 159.38,
+      "time": "2026-12-17T04:54:27+00:00",
+      "equity": 158.97,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:35:00+00:00",
-      "equity": 159.42,
+      "time": "2026-12-17T04:54:29+00:00",
+      "equity": 158.89,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:35:02+00:00",
-      "equity": 159.35,
+      "time": "2026-12-17T04:54:32+00:00",
+      "equity": 158.89,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:35:05+00:00",
-      "equity": 159.36,
+      "time": "2026-12-17T04:54:35+00:00",
+      "equity": 158.89,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:35:07+00:00",
-      "equity": 159.36,
+      "time": "2026-12-17T04:54:37+00:00",
+      "equity": 158.89,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:35:10+00:00",
-      "equity": 159.35,
+      "time": "2026-12-17T04:54:40+00:00",
+      "equity": 158.89,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:35:13+00:00",
-      "equity": 159.33,
+      "time": "2026-12-17T04:54:42+00:00",
+      "equity": 158.89,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:35:15+00:00",
-      "equity": 159.33,
+      "time": "2026-12-17T04:54:45+00:00",
+      "equity": 158.89,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:35:18+00:00",
-      "equity": 159.33,
+      "time": "2026-12-17T04:54:47+00:00",
+      "equity": 158.89,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:35:20+00:00",
-      "equity": 159.36,
+      "time": "2026-12-17T04:54:50+00:00",
+      "equity": 158.89,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:35:23+00:00",
-      "equity": 159.38,
+      "time": "2026-12-17T04:54:53+00:00",
+      "equity": 158.89,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:35:25+00:00",
-      "equity": 159.37,
+      "time": "2026-12-17T04:54:55+00:00",
+      "equity": 158.89,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:35:28+00:00",
-      "equity": 159.43,
+      "time": "2026-12-17T04:54:58+00:00",
+      "equity": 158.9,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:35:30+00:00",
-      "equity": 159.43,
+      "time": "2026-12-17T04:55:00+00:00",
+      "equity": 159.13,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:35:33+00:00",
-      "equity": 159.4,
+      "time": "2026-12-17T04:55:03+00:00",
+      "equity": 159.17,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:35:35+00:00",
-      "equity": 159.41,
+      "time": "2026-12-17T04:55:05+00:00",
+      "equity": 159.17,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:35:38+00:00",
-      "equity": 159.41,
+      "time": "2026-12-17T04:55:08+00:00",
+      "equity": 159.21,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:35:40+00:00",
-      "equity": 159.41,
+      "time": "2026-12-17T04:55:11+00:00",
+      "equity": 159.21,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:35:43+00:00",
-      "equity": 159.41,
+      "time": "2026-12-17T04:55:13+00:00",
+      "equity": 159.22,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:35:45+00:00",
-      "equity": 159.41,
+      "time": "2026-12-17T04:55:16+00:00",
+      "equity": 159.21,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:35:48+00:00",
-      "equity": 159.44,
+      "time": "2026-12-17T04:55:18+00:00",
+      "equity": 159.2,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:35:50+00:00",
-      "equity": 159.43,
+      "time": "2026-12-17T04:55:21+00:00",
+      "equity": 159.21,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:35:53+00:00",
-      "equity": 159.43,
+      "time": "2026-12-17T04:55:23+00:00",
+      "equity": 159.21,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:35:55+00:00",
-      "equity": 159.4,
+      "time": "2026-12-17T04:55:26+00:00",
+      "equity": 159.26,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:35:58+00:00",
-      "equity": 159.42,
+      "time": "2026-12-17T04:55:29+00:00",
+      "equity": 159.21,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:36:00+00:00",
-      "equity": 159.4,
+      "time": "2026-12-17T04:55:31+00:00",
+      "equity": 159.15,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:36:03+00:00",
-      "equity": 159.41,
+      "time": "2026-12-17T04:55:34+00:00",
+      "equity": 159.15,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:36:05+00:00",
-      "equity": 159.41,
+      "time": "2026-12-17T04:55:36+00:00",
+      "equity": 159.15,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:36:08+00:00",
-      "equity": 159.44,
+      "time": "2026-12-17T04:55:39+00:00",
+      "equity": 159.15,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:36:11+00:00",
-      "equity": 159.44,
+      "time": "2026-12-17T04:55:41+00:00",
+      "equity": 159.13,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:36:13+00:00",
-      "equity": 159.43,
+      "time": "2026-12-17T04:55:44+00:00",
+      "equity": 159.13,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:36:16+00:00",
-      "equity": 159.43,
+      "time": "2026-12-17T04:55:47+00:00",
+      "equity": 159.13,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:36:18+00:00",
-      "equity": 159.43,
+      "time": "2026-12-17T04:55:49+00:00",
+      "equity": 159.13,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:36:21+00:00",
-      "equity": 159.43,
+      "time": "2026-12-17T04:55:52+00:00",
+      "equity": 159.15,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:36:23+00:00",
-      "equity": 159.44,
+      "time": "2026-12-17T04:55:54+00:00",
+      "equity": 159.15,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:36:26+00:00",
-      "equity": 159.41,
+      "time": "2026-12-17T04:55:57+00:00",
+      "equity": 159.16,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:36:28+00:00",
-      "equity": 159.42,
+      "time": "2026-12-17T04:55:59+00:00",
+      "equity": 159.16,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:36:31+00:00",
-      "equity": 159.42,
+      "time": "2026-12-17T04:56:02+00:00",
+      "equity": 159.13,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:36:33+00:00",
-      "equity": 159.42,
+      "time": "2026-12-17T04:56:04+00:00",
+      "equity": 159.12,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:36:36+00:00",
-      "equity": 159.42,
+      "time": "2026-12-17T04:56:07+00:00",
+      "equity": 159.14,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:36:38+00:00",
-      "equity": 159.42,
+      "time": "2026-12-17T04:56:10+00:00",
+      "equity": 159.12,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:36:41+00:00",
-      "equity": 159.43,
+      "time": "2026-12-17T04:56:12+00:00",
+      "equity": 159.14,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:36:43+00:00",
-      "equity": 159.4,
+      "time": "2026-12-17T04:56:15+00:00",
+      "equity": 159.15,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:36:46+00:00",
-      "equity": 159.4,
+      "time": "2026-12-17T04:56:17+00:00",
+      "equity": 159.15,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:36:48+00:00",
-      "equity": 159.4,
+      "time": "2026-12-17T04:56:20+00:00",
+      "equity": 159.15,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:36:51+00:00",
-      "equity": 159.42,
+      "time": "2026-12-17T04:56:22+00:00",
+      "equity": 159.14,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:36:53+00:00",
-      "equity": 159.42,
+      "time": "2026-12-17T04:56:25+00:00",
+      "equity": 159.15,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:36:56+00:00",
-      "equity": 159.43,
+      "time": "2026-12-17T04:56:28+00:00",
+      "equity": 159.2,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:36:58+00:00",
-      "equity": 159.41,
+      "time": "2026-12-17T04:56:30+00:00",
+      "equity": 159.2,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:37:01+00:00",
-      "equity": 159.45,
+      "time": "2026-12-17T04:56:33+00:00",
+      "equity": 159.17,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:37:04+00:00",
-      "equity": 159.45,
+      "time": "2026-12-17T04:56:35+00:00",
+      "equity": 159.13,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:37:06+00:00",
-      "equity": 159.43,
+      "time": "2026-12-17T04:56:38+00:00",
+      "equity": 159.17,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:37:09+00:00",
-      "equity": 159.43,
+      "time": "2026-12-17T04:56:40+00:00",
+      "equity": 159.17,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:37:11+00:00",
-      "equity": 159.48,
+      "time": "2026-12-17T04:56:43+00:00",
+      "equity": 159.17,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:37:14+00:00",
-      "equity": 159.5,
+      "time": "2026-12-17T04:56:46+00:00",
+      "equity": 159.17,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:37:16+00:00",
-      "equity": 159.48,
+      "time": "2026-12-17T04:56:48+00:00",
+      "equity": 159.15,
       "balance": 55.77,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-17T04:37:19+00:00",
-      "equity": 159.46,
+      "time": "2026-12-17T04:56:51+00:00",
+      "equity": 159.14,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:56:53+00:00",
+      "equity": 159.15,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:56:56+00:00",
+      "equity": 159.08,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:56:58+00:00",
+      "equity": 159.1,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:57:01+00:00",
+      "equity": 159.1,
+      "balance": 55.77,
+      "drawdown_pct": 0.0
+    },
+    {
+      "time": "2026-12-17T04:57:04+00:00",
+      "equity": 159.14,
       "balance": 55.77,
       "drawdown_pct": 0.0
     }
@@ -9990,9 +9999,9 @@
     "kind": "trade",
     "error": null,
     "errors": [],
-    "started_at": "2026-12-17T04:37:18+00:00",
-    "finished_at": "2026-12-17T04:37:19+00:00",
-    "duration_ms": 485,
+    "started_at": "2026-12-17T04:57:03+00:00",
+    "finished_at": "2026-12-17T04:57:04+00:00",
+    "duration_ms": 531,
     "actions": 4
   },
   "check": {
@@ -10266,7 +10275,7 @@
     "flip_ai_exit_cooldown_seconds": 300.0,
     "flip_cycle_cooldown_seconds": 20.0,
     "flip_profit_target": 299.1,
-    "flip_book_profit_target": 25.0,
+    "flip_book_profit_target": 0.0,
     "flip_entry_model": "ai",
     "flip_ml_model_path": "models/entry_lgbm.txt",
     "flip_ml_min_prob": 0.6,
