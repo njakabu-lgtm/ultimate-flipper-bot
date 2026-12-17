@@ -437,9 +437,17 @@ class Settings:
     flip_quant_risk_percent: float = 1.5
     flip_quant_max_risk_percent: float = 2.0
     flip_quant_cot_z: float = 2.0
+    # Fixed tiny lot for the swing book: every entry/add is this size.
+    # The risk-percent sizing stays in the config for display, but this lot
+    # is the one actually sent.
+    flip_quant_fixed_lot: float = 0.01
+    # A minimum-lot (fixed 0.01) ticket risks more than a tiny account's
+    # percentage cap allows.  When true the percentage risk caps never block
+    # a 0.01-lot ticket; the measured risk is still logged against the cap.
+    flip_quant_ignore_risk_cap_for_min_lot: bool = True
     flip_quant_safe_capital: float = 300.0
     flip_quant_safe_symbols: str = (
-        "GBPJPY,USDJPY,AUDUSD,NZDUSD,USDCAD,EURGBP"
+        "GBPJPY,USDJPY,AUDUSD,NZDUSD,USDCAD"
     )
     flip_quant_high_vol_symbols: str = "XAUUSD,GOLD,NAS100,US100"
     flip_quant_h4_ema_fast: int = 20
@@ -858,12 +866,18 @@ class Settings:
                 "FLIP_QUANT_MAX_RISK_PERCENT", 2.0
             ),
             flip_quant_cot_z=_env_float("FLIP_QUANT_COT_Z", 2.0),
+            flip_quant_fixed_lot=_env_float(
+                "FLIP_QUANT_FIXED_LOT", 0.01
+            ),
+            flip_quant_ignore_risk_cap_for_min_lot=_env_bool(
+                "FLIP_QUANT_IGNORE_RISK_CAP_FOR_MIN_LOT", True
+            ),
             flip_quant_safe_capital=_env_float(
                 "FLIP_QUANT_SAFE_CAPITAL", 300.0
             ),
             flip_quant_safe_symbols=_env(
                 "FLIP_QUANT_SAFE_SYMBOLS",
-                "GBPJPY,USDJPY,AUDUSD,NZDUSD,USDCAD,EURGBP",
+                "GBPJPY,USDJPY,AUDUSD,NZDUSD,USDCAD",
             ),
             flip_quant_high_vol_symbols=_env(
                 "FLIP_QUANT_HIGH_VOL_SYMBOLS",
@@ -1160,6 +1174,8 @@ class Settings:
             errors.append("SL_UPDATE_TOLERANCE_POINTS cannot be negative")
         if not 0.5 <= self.flip_swing_min_prob < 1.0:
             errors.append("FLIP_SWING_MIN_PROB must be in [0.5, 1)")
+        if self.flip_quant_fixed_lot < 0:
+            errors.append("FLIP_QUANT_FIXED_LOT cannot be negative")
         if self.flip_book_profit_target < 0:
             errors.append("FLIP_BOOK_PROFIT_TARGET cannot be negative")
         if self.flip_swing_sl_atr <= 0:
@@ -1430,6 +1446,10 @@ class Settings:
             "flip_quant_cot_z": self.flip_quant_cot_z,
             "flip_quant_safe_capital": self.flip_quant_safe_capital,
             "flip_quant_safe_symbols": self.flip_quant_safe_symbols,
+            "flip_quant_fixed_lot": self.flip_quant_fixed_lot,
+            "flip_quant_ignore_risk_cap_for_min_lot": (
+                self.flip_quant_ignore_risk_cap_for_min_lot
+            ),
             "flip_quant_high_vol_symbols": self.flip_quant_high_vol_symbols,
             "flip_quant_h4_ema_fast": self.flip_quant_h4_ema_fast,
             "flip_quant_h4_ema_slow": self.flip_quant_h4_ema_slow,

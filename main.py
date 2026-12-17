@@ -378,6 +378,7 @@ class FlipperBot:
         self._choch_time: dict[str, float] = {}
         self._ai_reversal_since: dict[str, tuple[str, float]] = {}
         self._basket_peak: dict[str, dict] = {}
+        self._threshold_logged: dict[tuple[str, str | None], tuple] = {}
         self._trade_journal: deque = deque(
             prior_state.get("trade_journal") or [], maxlen=200
         )
@@ -657,6 +658,25 @@ class FlipperBot:
                 known_magics=self.bot_magics,
             )
             self._record_adopted(managed_positions, actions)
+
+            # Report the aggregate risk picture every loop, independent of
+            # whether the percentage caps are being enforced on a ticket.
+            if self.swing:
+                book_risk = self._aggregate_swing_risk_usd(baskets)
+                risk_cap_usd = round(
+                    float(account.balance) * MAX_AGGREGATE_RISK_PCT, 2
+                )
+                self.logger.info(
+                    "risk budget: aggregate_open_risk_usd=%.2f cap_usd=%.2f balance=%.2f",
+                    book_risk,
+                    risk_cap_usd,
+                    float(account.balance),
+                )
+                state["risk_budget"] = {
+                    "aggregate_open_risk_usd": round(book_risk, 2),
+                    "cap_usd": risk_cap_usd,
+                    "balance": round(float(account.balance), 2),
+                }
 
             # Book take-profit: once the summed floating P/L of every
             # bot-owned position reaches FLIP_BOOK_PROFIT_TARGET, bank it —
@@ -2278,6 +2298,17 @@ class FlipperBot:
         distance: float,
         risk_percent: float | None = None,
     ) -> float:
+        fixed = float(self.settings.flip_quant_fixed_lot or 0.0)
+        if fixed > 0:
+            lot = fixed
+            if info.volume_min > 0 and lot < info.volume_min:
+                lot = info.volume_min
+            step = float(info.volume_step or 0.0)
+            if step > 0:
+                lot = round(round(lot / step) * step, 8)
+            if info.volume_max > 0 and lot > info.volume_max:
+                lot = info.volume_max
+            return lot
         points = distance / info.point if info.point > 0 else 0.0
         return calculate_dynamic_lot(
             account.balance,
@@ -2295,6 +2326,21 @@ class FlipperBot:
             volume_max=info.volume_max,
             volume_step=info.volume_step,
         )
+
+    def _min_lot_cap_exempt(self, volume: float) -> bool:
+        """True when a fixed minimum-lot ticket must bypass the risk caps.
+
+        The percentage caps are meaningless for a ticket that cannot be made
+        any smaller.  When the fixed-lot mode is on and the ticket equals that
+        lot, the caps are reported but never block the trade.
+        """
+
+        if not self.settings.flip_quant_ignore_risk_cap_for_min_lot:
+            return False
+        fixed = float(self.settings.flip_quant_fixed_lot or 0.0)
+        if fixed <= 0:
+            return False
+        return abs(float(volume) - fixed) <= 1e-6
 
     def _open_flip_position(
         self,
@@ -3514,9 +3560,15 @@ class FlipperBot:
                 frame = None
         prediction = None
         if self.quant is not None and frame is not None and not frame.empty:
+            buy_thr, sell_thr = self.quant.thresholds_for(symbol)
             prediction = self.quant.predict(
-                symbol, frame, min_prob=self.settings.flip_quant_min_prob
+                symbol,
+                frame,
+                min_prob=self.settings.flip_quant_min_prob,
+                min_prob_buy=buy_thr,
+                min_prob_sell=sell_thr,
             )
+            self._log_threshold_diff(symbol, prediction, buy_thr, sell_thr)
         if (
             prediction is not None
             and prediction.reason
@@ -3550,6 +3602,42 @@ class FlipperBot:
                 )
                 return ezee, {"source": "ezee", "frame": frame}
         return prediction, {"source": "quant", "frame": frame}
+
+    def _log_threshold_diff(
+        self,
+        symbol: str,
+        prediction: Any,
+        buy_thr: float | None,
+        sell_thr: float | None,
+    ) -> None:
+        """One line per symbol/side whenever the live threshold changes."""
+
+        flat = float(self.settings.flip_quant_min_prob)
+        side = getattr(prediction, "direction", None)
+        if side == "BUY":
+            sym, name = buy_thr, "min_prob_buy"
+        elif side == "SELL":
+            sym, name = sell_thr, "min_prob_sell"
+        else:
+            sym, name = None, "below_threshold"
+        effective = float(sym) if sym is not None else flat
+        prob = float(getattr(prediction, "probability", 0.5))
+        key = (canonical_symbol(symbol), side)
+        stamp = (round(effective, 4), round(flat, 4), round(prob, 4))
+        if self._threshold_logged.get(key) == stamp:
+            return
+        self._threshold_logged[key] = stamp
+        self.logger.info(
+            "threshold %s side=%s %s=%.4f flat=%.4f diff=%+.4f prob=%.4f source=%s",
+            symbol,
+            side or "NONE",
+            name,
+            effective,
+            flat,
+            effective - flat,
+            prob,
+            "index.json" if sym is not None else "fallback:flip_quant_min_prob",
+        )
 
     def _swing_entry(
         self,
@@ -3586,6 +3674,21 @@ class FlipperBot:
             self._price_value_per_lot(info),
             self.settings.flip_quant_max_risk_percent,
         )
+        if breached:
+            if self._min_lot_cap_exempt(volume):
+                record(
+                    actions,
+                    "min_lot_override",
+                    symbol=symbol,
+                    side=direction,
+                    volume=round(volume, 4),
+                    risk_usd=round(risk_usd, 2),
+                    risk_cap_usd=round(risk_cap, 2),
+                    risk_percent=round(risk_percent, 4),
+                    min_lot=info.volume_min,
+                    balance=round(float(account.balance), 2),
+                )
+                breached = False
         if breached:
             record(
                 actions,
@@ -3872,6 +3975,7 @@ class FlipperBot:
         open_risk = self._basket_risk_usd(basket, info, distance)
         next_risk = self._volume_risk_usd(next_volume, info, distance)
         aggregate_cap = float(account.balance) * MAX_AGGREGATE_RISK_PCT
+        book_risk = 0.0
         if aggregate_cap > 0:
             book_risk = self._aggregate_swing_risk_usd(baskets)
             headroom = max(0.0, aggregate_cap - book_risk)
@@ -3881,6 +3985,21 @@ class FlipperBot:
             risk_cap_value = open_risk + headroom
         else:
             risk_cap_value = 0.0
+        cap_exempt = next_volume > 0 and self._min_lot_cap_exempt(next_volume)
+        if cap_exempt:
+            record(
+                actions,
+                "swing_add_cap_ignored",
+                symbol=symbol,
+                side=side,
+                volume=round(next_volume, 4),
+                next_risk_usd=round(next_risk, 2),
+                open_risk_usd=round(open_risk, 2),
+                aggregate_open_risk_usd=round(book_risk, 2),
+                cap_usd=round(aggregate_cap, 2),
+                levels=int(state.get("levels") or basket.levels),
+                max_levels=int(self.settings.flip_swing_max_levels),
+            )
         allowed, why = add_allowed(
             side=side,
             probability=float(probability),
@@ -3891,7 +4010,7 @@ class FlipperBot:
             max_levels=int(self.settings.flip_swing_max_levels),
             open_risk=open_risk,
             next_risk=next_risk,
-            risk_cap=risk_cap_value,
+            risk_cap=0.0 if cap_exempt else risk_cap_value,
         )
         if allowed and next_volume > 0 and h4_bias == side:
             prior_partial = bool(state.get("partial_done"))
@@ -4216,6 +4335,15 @@ class FlipperBot:
             a_plus_prob=self.settings.flip_quant_a_plus_prob,
             standard_prob=self.settings.flip_quant_min_prob,
         )
+        # Per-symbol thresholds from models/quant/index.json replace the
+        # flat FLIP_QUANT_MIN_PROB for the entry comparison.  Missing entries
+        # fall back to the flat setting.
+        effective_threshold = threshold
+        threshold_source = f"capital_gate:{capital_reason}"
+        if allowed and self.quant is not None:
+            effective_threshold, threshold_source = self.quant.threshold_for(
+                symbol, model_side, self.settings.flip_quant_min_prob
+            )
         confluence = quant_confluence(
             side=model_side,
             probability=probability,
@@ -4223,9 +4351,13 @@ class FlipperBot:
             h4_bias=h4_bias,
             cot_z=cot_z,
             min_prob=self.settings.flip_quant_min_prob,
-            required_prob=threshold if allowed else 1.1,
+            required_prob=effective_threshold if allowed else 1.1,
             cot_limit=self.settings.flip_quant_cot_z,
         )
+        confluence["threshold_source"] = (
+            threshold_source if allowed else "capital_blocked"
+        )
+        threshold = effective_threshold if allowed else threshold
         direction = model_side if confluence.get("allowed") else None
 
         symbol_baskets = self.baskets.baskets_for_symbol(
@@ -4243,7 +4375,7 @@ class FlipperBot:
         model_side_for_exit = (
             model_side
             if model_side in {"BUY", "SELL"}
-            and side_confidence >= self.settings.flip_quant_min_prob
+            and side_confidence >= effective_threshold
             else None
         )
         if bot_baskets:

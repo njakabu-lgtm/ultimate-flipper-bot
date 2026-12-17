@@ -1276,7 +1276,13 @@ class SymbolModel:
             return False
         return True
 
-    def predict(self, frame: pd.DataFrame, min_prob: float = 0.60) -> QuantPrediction:
+    def predict(
+        self,
+        frame: pd.DataFrame,
+        min_prob: float = 0.60,
+        min_prob_buy: float | None = None,
+        min_prob_sell: float | None = None,
+    ) -> QuantPrediction:
         if frame is None or frame.empty:
             return QuantPrediction(self.symbol, 0.5, None, "features_unavailable")
         if not self.ready:
@@ -1307,12 +1313,19 @@ class SymbolModel:
                 self.symbol, 0.5, None, "predict_failed",
                 features=len(self._features),
             )
+        if not np.isfinite(prob):
+            return QuantPrediction(
+                self.symbol, 0.5, None, "predict_nonfinite",
+                features=len(self._features),
+            )
         prob = min(1.0, max(0.0, prob))
         direction: str | None = None
         reason = "below_threshold"
-        if prob >= float(min_prob):
+        buy_thr = float(min_prob_buy) if min_prob_buy is not None else float(min_prob)
+        sell_thr = float(min_prob_sell) if min_prob_sell is not None else float(min_prob)
+        if prob >= buy_thr:
             direction, reason = "BUY", "model_buy"
-        elif prob <= 1.0 - float(min_prob):
+        elif prob <= 1.0 - sell_thr:
             direction, reason = "SELL", "model_sell"
         return QuantPrediction(
             self.symbol,
@@ -1337,6 +1350,44 @@ class QuantBook:
         self._models: dict[str, SymbolModel] = {}
         self._context = load_macro_context(self.context_path)
         self._cot_by_symbol: dict[str, pd.DataFrame] = {}
+        self._index: dict = {}
+        index_path = self.model_dir / "index.json"
+        if index_path.exists():
+            try:
+                self._index = json.loads(index_path.read_text())
+            except Exception as exc:  # noqa: BLE001
+                LOGGER.warning("quant index load failed: %s", exc)
+                self._index = {}
+
+    def thresholds_for(self, symbol: str) -> tuple[float | None, float | None]:
+        """Per-symbol (buy, sell) probability thresholds from index.json."""
+
+        entry = (self._index.get("symbols") or {}).get(
+            canonical_symbol(symbol)
+        ) or {}
+        buy = entry.get("min_prob_buy")
+        sell = entry.get("min_prob_sell")
+        try:
+            buy_f = float(buy) if buy is not None else None
+        except (TypeError, ValueError):
+            buy_f = None
+        try:
+            sell_f = float(sell) if sell is not None else None
+        except (TypeError, ValueError):
+            sell_f = None
+        return buy_f, sell_f
+
+    def threshold_for(
+        self, symbol: str, side: str | None, fallback: float
+    ) -> tuple[float, str]:
+        """Required confidence for ``side`` with an explicit fallback source."""
+
+        buy, sell = self.thresholds_for(symbol)
+        if (side or "").upper() == "BUY" and buy is not None:
+            return buy, "index:min_prob_buy"
+        if (side or "").upper() == "SELL" and sell is not None:
+            return sell, "index:min_prob_sell"
+        return float(fallback), "fallback:flip_quant_min_prob"
 
     def model_for(self, symbol: str) -> SymbolModel:
         key = canonical_symbol(symbol)
@@ -1367,8 +1418,15 @@ class QuantBook:
         symbol: str,
         frame: pd.DataFrame,
         min_prob: float = 0.60,
+        min_prob_buy: float | None = None,
+        min_prob_sell: float | None = None,
     ) -> QuantPrediction:
-        return self.model_for(symbol).predict(frame, min_prob=min_prob)
+        return self.model_for(symbol).predict(
+            frame,
+            min_prob=min_prob,
+            min_prob_buy=min_prob_buy,
+            min_prob_sell=min_prob_sell,
+        )
 
     def status(self) -> dict[str, dict]:
         return {
