@@ -40,7 +40,7 @@
     "trend_noise",
     "vol_regime"
   ],
-  "trained_at": "2026-12-10T07:30:33.647003+00:00",
+  "trained_at": "2026-12-17T04:58:15.050880+00:00",
   "metrics": {
     "oos_auc": 0.6189,
     "oos_accuracy": 0.5781,

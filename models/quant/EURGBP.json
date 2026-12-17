@@ -56,7 +56,7 @@
     "us10y_x_vol",
     "dxy_x_vol"
   ],
-  "trained_at": "2026-12-10T07:30:43.030103+00:00",
+  "trained_at": "2026-12-17T04:58:25.437290+00:00",
   "metrics": {
     "oos_auc": 0.588,
     "oos_accuracy": 0.5682,
