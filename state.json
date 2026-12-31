@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T12:30:33+00:00",
+  "updated_at": "2026-12-31T18:02:25+00:00",
   "mode": "live",
   "account": {
     "login": "****3027",
@@ -31,11 +31,11 @@
   "baskets": [],
   "symbols": {
     "GBPJPY": {
-      "price": 206.681,
-      "bid": 206.66,
-      "ask": 206.702,
-      "spread": 0.042,
-      "spread_points": 42.0,
+      "price": 206.469,
+      "bid": 206.45,
+      "ask": 206.488,
+      "spread": 0.038,
+      "spread_points": 38.0,
       "signal": {},
       "basket": null,
       "baskets": [],
@@ -880,16 +880,16 @@
           "open": 206.27,
           "high": 206.808,
           "low": 205.712,
-          "close": 206.66
+          "close": 206.45
         }
       ],
       "swing": {
-        "direction": "SELL",
-        "state": "ENTER",
-        "probability": 0.3361,
+        "direction": null,
+        "state": "IDLE",
+        "probability": 0.4577,
         "threshold": 0.55,
-        "model_side": "SELL",
-        "model_reason": "model_sell",
+        "model_side": null,
+        "model_reason": "below_threshold",
         "model_source": "quant",
         "w1_bias": "SELL",
         "h4_bias": "SELL",
@@ -901,43 +901,34 @@
           "balance": 0.0
         },
         "confluence": {
-          "allowed": true,
-          "reason": "confluence",
+          "allowed": false,
+          "reason": "no_side",
           "size_scale": 1.0,
           "required_prob": 0.55,
-          "probability": 0.3361,
-          "confidence": 0.6639,
+          "probability": 0.4577,
+          "confidence": 0.5423,
           "w1_bias": "SELL",
           "h4_bias": "SELL",
           "cot_z": -0.009,
           "votes": {
-            "w1": true,
-            "d1": true,
-            "h4": true,
-            "cot": true
+            "w1": false,
+            "d1": false,
+            "h4": false,
+            "cot": false
           },
           "threshold_source": "fallback:flip_quant_min_prob"
         },
-        "plan": {
-          "side": "SELL",
-          "entry": 206.66,
-          "atr": 1.16671,
-          "distance": 2.04175,
-          "tp_distance": 2.04175,
-          "stop": 208.70175,
-          "target": 204.61825,
-          "partial_trigger": 205.94539
-        },
+        "plan": null,
         "basket_profit": 0.0,
         "risk_percent": 6.0
       }
     },
     "USDJPY": {
-      "price": 162.563,
-      "bid": 162.55,
-      "ask": 162.576,
-      "spread": 0.026,
-      "spread_points": 26.0,
+      "price": 162.823,
+      "bid": 162.81,
+      "ask": 162.837,
+      "spread": 0.027,
+      "spread_points": 27.0,
       "signal": {},
       "basket": null,
       "baskets": [],
@@ -1780,18 +1771,18 @@
         {
           "time": 1798675200,
           "open": 162.39,
-          "high": 162.563,
+          "high": 162.892,
           "low": 162.205,
-          "close": 162.55
+          "close": 162.81
         }
       ],
       "swing": {
         "direction": null,
         "state": "IDLE",
-        "probability": 0.4171,
+        "probability": 0.4797,
         "threshold": 0.55,
-        "model_side": "SELL",
-        "model_reason": "model_sell",
+        "model_side": null,
+        "model_reason": "below_threshold",
         "model_source": "quant",
         "w1_bias": "BUY",
         "h4_bias": "BUY",
@@ -1804,17 +1795,17 @@
         },
         "confluence": {
           "allowed": false,
-          "reason": "h4_conflict",
-          "size_scale": 0.5,
+          "reason": "no_side",
+          "size_scale": 1.0,
           "required_prob": 0.55,
-          "probability": 0.4171,
-          "confidence": 0.5829,
+          "probability": 0.4797,
+          "confidence": 0.5203,
           "w1_bias": "BUY",
           "h4_bias": "BUY",
           "cot_z": -0.009,
           "votes": {
             "w1": false,
-            "d1": true,
+            "d1": false,
             "h4": false,
             "cot": false
           },
@@ -1826,11 +1817,11 @@
       }
     },
     "USDCAD": {
-      "price": 1.44273,
-      "bid": 1.44258,
-      "ask": 1.44289,
-      "spread": 0.00031,
-      "spread_points": 31.0,
+      "price": 1.44425,
+      "bid": 1.44409,
+      "ask": 1.44441,
+      "spread": 0.00032,
+      "spread_points": 32.0,
       "signal": {},
       "basket": null,
       "baskets": [],
@@ -2673,15 +2664,15 @@
         {
           "time": 1798675200,
           "open": 1.44213,
-          "high": 1.44419,
+          "high": 1.44562,
           "low": 1.44044,
-          "close": 1.44258
+          "close": 1.44409
         }
       ],
       "swing": {
         "direction": null,
         "state": "IDLE",
-        "probability": 0.391,
+        "probability": 0.2608,
         "threshold": 0.55,
         "model_side": "SELL",
         "model_reason": "model_sell",
@@ -2700,8 +2691,8 @@
           "reason": "h4_conflict",
           "size_scale": 0.5,
           "required_prob": 0.55,
-          "probability": 0.391,
-          "confidence": 0.609,
+          "probability": 0.2608,
+          "confidence": 0.7392,
           "w1_bias": "BUY",
           "h4_bias": "BUY",
           "cot_z": -0.009,
@@ -2719,11 +2710,11 @@
       }
     },
     "AUDUSD": {
-      "price": 0.64875,
-      "bid": 0.64863,
-      "ask": 0.64888,
-      "spread": 0.00025,
-      "spread_points": 25.0,
+      "price": 0.64801,
+      "bid": 0.64788,
+      "ask": 0.64814,
+      "spread": 0.00026,
+      "spread_points": 26.0,
       "signal": {},
       "basket": null,
       "baskets": [],
@@ -3566,15 +3557,15 @@
         {
           "time": 1798675200,
           "open": 0.6468,
-          "high": 0.64958,
+          "high": 0.64979,
           "low": 0.64671,
-          "close": 0.64863
+          "close": 0.64788
         }
       ],
       "swing": {
         "direction": null,
         "state": "IDLE",
-        "probability": 0.4974,
+        "probability": 0.5251,
         "threshold": 0.55,
         "model_side": null,
         "model_reason": "below_threshold",
@@ -3593,8 +3584,8 @@
           "reason": "no_side",
           "size_scale": 1.0,
           "required_prob": 0.55,
-          "probability": 0.4974,
-          "confidence": 0.5026,
+          "probability": 0.5251,
+          "confidence": 0.4749,
           "w1_bias": "SELL",
           "h4_bias": "SELL",
           "cot_z": 0.009,
@@ -3612,11 +3603,11 @@
       }
     },
     "NZDUSD": {
-      "price": 0.53402,
-      "bid": 0.53388,
-      "ask": 0.53415,
-      "spread": 0.00027,
-      "spread_points": 27.0,
+      "price": 0.53265,
+      "bid": 0.53248,
+      "ask": 0.53281,
+      "spread": 0.00033,
+      "spread_points": 33.0,
       "signal": {},
       "basket": null,
       "baskets": [],
@@ -4461,16 +4452,16 @@
           "open": 0.53435,
           "high": 0.53518,
           "low": 0.53209,
-          "close": 0.53388
+          "close": 0.53248
         }
       ],
       "swing": {
         "direction": null,
         "state": "IDLE",
-        "probability": 0.5013,
+        "probability": 0.6863,
         "threshold": 0.55,
-        "model_side": null,
-        "model_reason": "below_threshold",
+        "model_side": "BUY",
+        "model_reason": "model_buy",
         "model_source": "quant",
         "w1_bias": "SELL",
         "h4_bias": "SELL",
@@ -4483,17 +4474,17 @@
         },
         "confluence": {
           "allowed": false,
-          "reason": "no_side",
-          "size_scale": 1.0,
+          "reason": "h4_conflict",
+          "size_scale": 0.5,
           "required_prob": 0.55,
-          "probability": 0.5013,
-          "confidence": 0.4987,
+          "probability": 0.6863,
+          "confidence": 0.6863,
           "w1_bias": "SELL",
           "h4_bias": "SELL",
           "cot_z": 0.009,
           "votes": {
             "w1": false,
-            "d1": false,
+            "d1": true,
             "h4": false,
             "cot": false
           },
@@ -4507,32 +4498,38 @@
   },
   "actions": [
     {
-      "time": "2026-12-31T12:29:45+00:00",
-      "action": "swing_skip",
+      "time": "2026-12-31T18:01:36+00:00",
+      "action": "swing_wait",
       "symbol": "GBPJPY",
-      "side": "SELL",
-      "reason": "free margin 0.00 below required 774.88"
+      "reason": "no_side",
+      "direction": null,
+      "probability": 0.4577,
+      "threshold": 0.55,
+      "size_scale": 1.0,
+      "w1_bias": "SELL",
+      "h4_bias": "SELL",
+      "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:29:45+00:00",
+      "time": "2026-12-31T18:01:36+00:00",
       "action": "swing_wait",
       "symbol": "USDJPY",
-      "reason": "h4_conflict",
-      "direction": "SELL",
-      "probability": 0.4227,
+      "reason": "no_side",
+      "direction": null,
+      "probability": 0.4797,
       "threshold": 0.55,
-      "size_scale": 0.5,
+      "size_scale": 1.0,
       "w1_bias": "BUY",
       "h4_bias": "BUY",
       "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:29:45+00:00",
+      "time": "2026-12-31T18:01:36+00:00",
       "action": "swing_wait",
       "symbol": "USDCAD",
       "reason": "h4_conflict",
       "direction": "SELL",
-      "probability": 0.3814,
+      "probability": 0.2608,
       "threshold": 0.55,
       "size_scale": 0.5,
       "w1_bias": "BUY",
@@ -4540,12 +4537,12 @@
       "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:29:45+00:00",
+      "time": "2026-12-31T18:01:36+00:00",
       "action": "swing_wait",
       "symbol": "AUDUSD",
       "reason": "no_side",
       "direction": null,
-      "probability": 0.498,
+      "probability": 0.5251,
       "threshold": 0.55,
       "size_scale": 1.0,
       "w1_bias": "SELL",
@@ -4553,45 +4550,51 @@
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-31T12:29:45+00:00",
+      "time": "2026-12-31T18:01:37+00:00",
       "action": "swing_wait",
       "symbol": "NZDUSD",
-      "reason": "no_side",
-      "direction": null,
-      "probability": 0.5026,
+      "reason": "h4_conflict",
+      "direction": "BUY",
+      "probability": 0.6863,
       "threshold": 0.55,
-      "size_scale": 1.0,
+      "size_scale": 0.5,
       "w1_bias": "SELL",
       "h4_bias": "SELL",
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-31T12:29:47+00:00",
-      "action": "swing_skip",
+      "time": "2026-12-31T18:01:39+00:00",
+      "action": "swing_wait",
       "symbol": "GBPJPY",
-      "side": "SELL",
-      "reason": "free margin 0.00 below required 774.89"
+      "reason": "no_side",
+      "direction": null,
+      "probability": 0.4577,
+      "threshold": 0.55,
+      "size_scale": 1.0,
+      "w1_bias": "SELL",
+      "h4_bias": "SELL",
+      "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:29:47+00:00",
+      "time": "2026-12-31T18:01:39+00:00",
       "action": "swing_wait",
       "symbol": "USDJPY",
-      "reason": "h4_conflict",
-      "direction": "SELL",
-      "probability": 0.4208,
+      "reason": "no_side",
+      "direction": null,
+      "probability": 0.4797,
       "threshold": 0.55,
-      "size_scale": 0.5,
+      "size_scale": 1.0,
       "w1_bias": "BUY",
       "h4_bias": "BUY",
       "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:29:47+00:00",
+      "time": "2026-12-31T18:01:39+00:00",
       "action": "swing_wait",
       "symbol": "USDCAD",
       "reason": "h4_conflict",
       "direction": "SELL",
-      "probability": 0.3766,
+      "probability": 0.2608,
       "threshold": 0.55,
       "size_scale": 0.5,
       "w1_bias": "BUY",
@@ -4599,12 +4602,12 @@
       "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:29:47+00:00",
+      "time": "2026-12-31T18:01:39+00:00",
       "action": "swing_wait",
       "symbol": "AUDUSD",
       "reason": "no_side",
       "direction": null,
-      "probability": 0.498,
+      "probability": 0.5251,
       "threshold": 0.55,
       "size_scale": 1.0,
       "w1_bias": "SELL",
@@ -4612,45 +4615,51 @@
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-31T12:29:48+00:00",
+      "time": "2026-12-31T18:01:39+00:00",
       "action": "swing_wait",
       "symbol": "NZDUSD",
-      "reason": "no_side",
-      "direction": null,
-      "probability": 0.5026,
+      "reason": "h4_conflict",
+      "direction": "BUY",
+      "probability": 0.6863,
       "threshold": 0.55,
-      "size_scale": 1.0,
+      "size_scale": 0.5,
       "w1_bias": "SELL",
       "h4_bias": "SELL",
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-31T12:29:50+00:00",
-      "action": "swing_skip",
+      "time": "2026-12-31T18:01:41+00:00",
+      "action": "swing_wait",
       "symbol": "GBPJPY",
-      "side": "SELL",
-      "reason": "free margin 0.00 below required 774.95"
+      "reason": "no_side",
+      "direction": null,
+      "probability": 0.4577,
+      "threshold": 0.55,
+      "size_scale": 1.0,
+      "w1_bias": "SELL",
+      "h4_bias": "SELL",
+      "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:29:50+00:00",
+      "time": "2026-12-31T18:01:41+00:00",
       "action": "swing_wait",
       "symbol": "USDJPY",
-      "reason": "h4_conflict",
-      "direction": "SELL",
-      "probability": 0.4214,
+      "reason": "no_side",
+      "direction": null,
+      "probability": 0.4797,
       "threshold": 0.55,
-      "size_scale": 0.5,
+      "size_scale": 1.0,
       "w1_bias": "BUY",
       "h4_bias": "BUY",
       "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:29:50+00:00",
+      "time": "2026-12-31T18:01:41+00:00",
       "action": "swing_wait",
       "symbol": "USDCAD",
       "reason": "h4_conflict",
       "direction": "SELL",
-      "probability": 0.391,
+      "probability": 0.2608,
       "threshold": 0.55,
       "size_scale": 0.5,
       "w1_bias": "BUY",
@@ -4658,12 +4667,12 @@
       "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:29:50+00:00",
+      "time": "2026-12-31T18:01:42+00:00",
       "action": "swing_wait",
       "symbol": "AUDUSD",
       "reason": "no_side",
       "direction": null,
-      "probability": 0.498,
+      "probability": 0.5251,
       "threshold": 0.55,
       "size_scale": 1.0,
       "w1_bias": "SELL",
@@ -4671,45 +4680,51 @@
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-31T12:29:50+00:00",
+      "time": "2026-12-31T18:01:42+00:00",
       "action": "swing_wait",
       "symbol": "NZDUSD",
-      "reason": "no_side",
-      "direction": null,
-      "probability": 0.5026,
+      "reason": "h4_conflict",
+      "direction": "BUY",
+      "probability": 0.6863,
       "threshold": 0.55,
-      "size_scale": 1.0,
+      "size_scale": 0.5,
       "w1_bias": "SELL",
       "h4_bias": "SELL",
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-31T12:29:52+00:00",
-      "action": "swing_skip",
+      "time": "2026-12-31T18:01:44+00:00",
+      "action": "swing_wait",
       "symbol": "GBPJPY",
-      "side": "SELL",
-      "reason": "free margin 0.00 below required 774.95"
+      "reason": "no_side",
+      "direction": null,
+      "probability": 0.4577,
+      "threshold": 0.55,
+      "size_scale": 1.0,
+      "w1_bias": "SELL",
+      "h4_bias": "SELL",
+      "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:29:52+00:00",
+      "time": "2026-12-31T18:01:44+00:00",
       "action": "swing_wait",
       "symbol": "USDJPY",
-      "reason": "h4_conflict",
-      "direction": "SELL",
-      "probability": 0.4202,
+      "reason": "no_side",
+      "direction": null,
+      "probability": 0.4797,
       "threshold": 0.55,
-      "size_scale": 0.5,
+      "size_scale": 1.0,
       "w1_bias": "BUY",
       "h4_bias": "BUY",
       "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:29:52+00:00",
+      "time": "2026-12-31T18:01:44+00:00",
       "action": "swing_wait",
       "symbol": "USDCAD",
       "reason": "h4_conflict",
       "direction": "SELL",
-      "probability": 0.3934,
+      "probability": 0.2608,
       "threshold": 0.55,
       "size_scale": 0.5,
       "w1_bias": "BUY",
@@ -4717,12 +4732,12 @@
       "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:29:52+00:00",
+      "time": "2026-12-31T18:01:44+00:00",
       "action": "swing_wait",
       "symbol": "AUDUSD",
       "reason": "no_side",
       "direction": null,
-      "probability": 0.498,
+      "probability": 0.5251,
       "threshold": 0.55,
       "size_scale": 1.0,
       "w1_bias": "SELL",
@@ -4730,45 +4745,51 @@
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-31T12:29:52+00:00",
+      "time": "2026-12-31T18:01:44+00:00",
       "action": "swing_wait",
       "symbol": "NZDUSD",
-      "reason": "no_side",
-      "direction": null,
-      "probability": 0.504,
+      "reason": "h4_conflict",
+      "direction": "BUY",
+      "probability": 0.6863,
       "threshold": 0.55,
-      "size_scale": 1.0,
+      "size_scale": 0.5,
       "w1_bias": "SELL",
       "h4_bias": "SELL",
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-31T12:29:55+00:00",
-      "action": "swing_skip",
+      "time": "2026-12-31T18:01:46+00:00",
+      "action": "swing_wait",
       "symbol": "GBPJPY",
-      "side": "SELL",
-      "reason": "free margin 0.00 below required 774.94"
+      "reason": "no_side",
+      "direction": null,
+      "probability": 0.4577,
+      "threshold": 0.55,
+      "size_scale": 1.0,
+      "w1_bias": "SELL",
+      "h4_bias": "SELL",
+      "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:29:55+00:00",
+      "time": "2026-12-31T18:01:46+00:00",
       "action": "swing_wait",
       "symbol": "USDJPY",
-      "reason": "h4_conflict",
-      "direction": "SELL",
-      "probability": 0.4208,
+      "reason": "no_side",
+      "direction": null,
+      "probability": 0.4797,
       "threshold": 0.55,
-      "size_scale": 0.5,
+      "size_scale": 1.0,
       "w1_bias": "BUY",
       "h4_bias": "BUY",
       "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:29:55+00:00",
+      "time": "2026-12-31T18:01:46+00:00",
       "action": "swing_wait",
       "symbol": "USDCAD",
       "reason": "h4_conflict",
       "direction": "SELL",
-      "probability": 0.3934,
+      "probability": 0.2608,
       "threshold": 0.55,
       "size_scale": 0.5,
       "w1_bias": "BUY",
@@ -4776,12 +4797,12 @@
       "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:29:55+00:00",
+      "time": "2026-12-31T18:01:47+00:00",
       "action": "swing_wait",
       "symbol": "AUDUSD",
       "reason": "no_side",
       "direction": null,
-      "probability": 0.498,
+      "probability": 0.5251,
       "threshold": 0.55,
       "size_scale": 1.0,
       "w1_bias": "SELL",
@@ -4789,45 +4810,51 @@
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-31T12:29:55+00:00",
+      "time": "2026-12-31T18:01:47+00:00",
       "action": "swing_wait",
       "symbol": "NZDUSD",
-      "reason": "no_side",
-      "direction": null,
-      "probability": 0.504,
+      "reason": "h4_conflict",
+      "direction": "BUY",
+      "probability": 0.6863,
       "threshold": 0.55,
-      "size_scale": 1.0,
+      "size_scale": 0.5,
       "w1_bias": "SELL",
       "h4_bias": "SELL",
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-31T12:29:57+00:00",
-      "action": "swing_skip",
+      "time": "2026-12-31T18:01:49+00:00",
+      "action": "swing_wait",
       "symbol": "GBPJPY",
-      "side": "SELL",
-      "reason": "free margin 0.00 below required 774.96"
+      "reason": "no_side",
+      "direction": null,
+      "probability": 0.4577,
+      "threshold": 0.55,
+      "size_scale": 1.0,
+      "w1_bias": "SELL",
+      "h4_bias": "SELL",
+      "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:29:57+00:00",
+      "time": "2026-12-31T18:01:49+00:00",
       "action": "swing_wait",
       "symbol": "USDJPY",
-      "reason": "h4_conflict",
-      "direction": "SELL",
-      "probability": 0.4208,
+      "reason": "no_side",
+      "direction": null,
+      "probability": 0.4797,
       "threshold": 0.55,
-      "size_scale": 0.5,
+      "size_scale": 1.0,
       "w1_bias": "BUY",
       "h4_bias": "BUY",
       "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:29:57+00:00",
+      "time": "2026-12-31T18:01:49+00:00",
       "action": "swing_wait",
       "symbol": "USDCAD",
       "reason": "h4_conflict",
       "direction": "SELL",
-      "probability": 0.391,
+      "probability": 0.2608,
       "threshold": 0.55,
       "size_scale": 0.5,
       "w1_bias": "BUY",
@@ -4835,12 +4862,12 @@
       "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:29:57+00:00",
+      "time": "2026-12-31T18:01:49+00:00",
       "action": "swing_wait",
       "symbol": "AUDUSD",
       "reason": "no_side",
       "direction": null,
-      "probability": 0.498,
+      "probability": 0.5251,
       "threshold": 0.55,
       "size_scale": 1.0,
       "w1_bias": "SELL",
@@ -4848,45 +4875,51 @@
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-31T12:29:57+00:00",
+      "time": "2026-12-31T18:01:49+00:00",
       "action": "swing_wait",
       "symbol": "NZDUSD",
-      "reason": "no_side",
-      "direction": null,
-      "probability": 0.4985,
+      "reason": "h4_conflict",
+      "direction": "BUY",
+      "probability": 0.6863,
       "threshold": 0.55,
-      "size_scale": 1.0,
+      "size_scale": 0.5,
       "w1_bias": "SELL",
       "h4_bias": "SELL",
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-31T12:29:59+00:00",
-      "action": "swing_skip",
+      "time": "2026-12-31T18:01:51+00:00",
+      "action": "swing_wait",
       "symbol": "GBPJPY",
-      "side": "SELL",
-      "reason": "free margin 0.00 below required 774.96"
+      "reason": "no_side",
+      "direction": null,
+      "probability": 0.4577,
+      "threshold": 0.55,
+      "size_scale": 1.0,
+      "w1_bias": "SELL",
+      "h4_bias": "SELL",
+      "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:29:59+00:00",
+      "time": "2026-12-31T18:01:51+00:00",
       "action": "swing_wait",
       "symbol": "USDJPY",
-      "reason": "h4_conflict",
-      "direction": "SELL",
-      "probability": 0.4196,
+      "reason": "no_side",
+      "direction": null,
+      "probability": 0.4797,
       "threshold": 0.55,
-      "size_scale": 0.5,
+      "size_scale": 1.0,
       "w1_bias": "BUY",
       "h4_bias": "BUY",
       "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:30:00+00:00",
+      "time": "2026-12-31T18:01:52+00:00",
       "action": "swing_wait",
       "symbol": "USDCAD",
       "reason": "h4_conflict",
       "direction": "SELL",
-      "probability": 0.3838,
+      "probability": 0.2608,
       "threshold": 0.55,
       "size_scale": 0.5,
       "w1_bias": "BUY",
@@ -4894,12 +4927,12 @@
       "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:30:00+00:00",
+      "time": "2026-12-31T18:01:52+00:00",
       "action": "swing_wait",
       "symbol": "AUDUSD",
       "reason": "no_side",
       "direction": null,
-      "probability": 0.498,
+      "probability": 0.5251,
       "threshold": 0.55,
       "size_scale": 1.0,
       "w1_bias": "SELL",
@@ -4907,45 +4940,51 @@
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-31T12:30:00+00:00",
+      "time": "2026-12-31T18:01:52+00:00",
       "action": "swing_wait",
       "symbol": "NZDUSD",
-      "reason": "no_side",
-      "direction": null,
-      "probability": 0.5013,
+      "reason": "h4_conflict",
+      "direction": "BUY",
+      "probability": 0.6863,
       "threshold": 0.55,
-      "size_scale": 1.0,
+      "size_scale": 0.5,
       "w1_bias": "SELL",
       "h4_bias": "SELL",
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-31T12:30:02+00:00",
-      "action": "swing_skip",
+      "time": "2026-12-31T18:01:54+00:00",
+      "action": "swing_wait",
       "symbol": "GBPJPY",
-      "side": "SELL",
-      "reason": "free margin 0.00 below required 775.02"
+      "reason": "no_side",
+      "direction": null,
+      "probability": 0.4577,
+      "threshold": 0.55,
+      "size_scale": 1.0,
+      "w1_bias": "SELL",
+      "h4_bias": "SELL",
+      "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:30:02+00:00",
+      "time": "2026-12-31T18:01:54+00:00",
       "action": "swing_wait",
       "symbol": "USDJPY",
-      "reason": "h4_conflict",
-      "direction": "SELL",
-      "probability": 0.4189,
+      "reason": "no_side",
+      "direction": null,
+      "probability": 0.4797,
       "threshold": 0.55,
-      "size_scale": 0.5,
+      "size_scale": 1.0,
       "w1_bias": "BUY",
       "h4_bias": "BUY",
       "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:30:02+00:00",
+      "time": "2026-12-31T18:01:54+00:00",
       "action": "swing_wait",
       "symbol": "USDCAD",
       "reason": "h4_conflict",
       "direction": "SELL",
-      "probability": 0.3934,
+      "probability": 0.2608,
       "threshold": 0.55,
       "size_scale": 0.5,
       "w1_bias": "BUY",
@@ -4953,12 +4992,12 @@
       "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:30:02+00:00",
+      "time": "2026-12-31T18:01:54+00:00",
       "action": "swing_wait",
       "symbol": "AUDUSD",
       "reason": "no_side",
       "direction": null,
-      "probability": 0.498,
+      "probability": 0.5251,
       "threshold": 0.55,
       "size_scale": 1.0,
       "w1_bias": "SELL",
@@ -4966,45 +5005,51 @@
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-31T12:30:02+00:00",
+      "time": "2026-12-31T18:01:54+00:00",
       "action": "swing_wait",
       "symbol": "NZDUSD",
-      "reason": "no_side",
-      "direction": null,
-      "probability": 0.4958,
+      "reason": "h4_conflict",
+      "direction": "BUY",
+      "probability": 0.6863,
       "threshold": 0.55,
-      "size_scale": 1.0,
+      "size_scale": 0.5,
       "w1_bias": "SELL",
       "h4_bias": "SELL",
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-31T12:30:04+00:00",
-      "action": "swing_skip",
+      "time": "2026-12-31T18:01:56+00:00",
+      "action": "swing_wait",
       "symbol": "GBPJPY",
-      "side": "SELL",
-      "reason": "free margin 0.00 below required 775.03"
+      "reason": "no_side",
+      "direction": null,
+      "probability": 0.4577,
+      "threshold": 0.55,
+      "size_scale": 1.0,
+      "w1_bias": "SELL",
+      "h4_bias": "SELL",
+      "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:30:04+00:00",
+      "time": "2026-12-31T18:01:57+00:00",
       "action": "swing_wait",
       "symbol": "USDJPY",
-      "reason": "h4_conflict",
-      "direction": "SELL",
-      "probability": 0.4189,
+      "reason": "no_side",
+      "direction": null,
+      "probability": 0.4797,
       "threshold": 0.55,
-      "size_scale": 0.5,
+      "size_scale": 1.0,
       "w1_bias": "BUY",
       "h4_bias": "BUY",
       "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:30:04+00:00",
+      "time": "2026-12-31T18:01:57+00:00",
       "action": "swing_wait",
       "symbol": "USDCAD",
       "reason": "h4_conflict",
       "direction": "SELL",
-      "probability": 0.391,
+      "probability": 0.2608,
       "threshold": 0.55,
       "size_scale": 0.5,
       "w1_bias": "BUY",
@@ -5012,12 +5057,12 @@
       "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:30:04+00:00",
+      "time": "2026-12-31T18:01:57+00:00",
       "action": "swing_wait",
       "symbol": "AUDUSD",
       "reason": "no_side",
       "direction": null,
-      "probability": 0.4945,
+      "probability": 0.5251,
       "threshold": 0.55,
       "size_scale": 1.0,
       "w1_bias": "SELL",
@@ -5025,45 +5070,51 @@
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-31T12:30:05+00:00",
+      "time": "2026-12-31T18:01:57+00:00",
       "action": "swing_wait",
       "symbol": "NZDUSD",
-      "reason": "no_side",
-      "direction": null,
-      "probability": 0.4958,
+      "reason": "h4_conflict",
+      "direction": "BUY",
+      "probability": 0.6863,
       "threshold": 0.55,
-      "size_scale": 1.0,
+      "size_scale": 0.5,
       "w1_bias": "SELL",
       "h4_bias": "SELL",
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-31T12:30:07+00:00",
-      "action": "swing_skip",
+      "time": "2026-12-31T18:01:59+00:00",
+      "action": "swing_wait",
       "symbol": "GBPJPY",
-      "side": "SELL",
-      "reason": "free margin 0.00 below required 774.98"
+      "reason": "no_side",
+      "direction": null,
+      "probability": 0.4577,
+      "threshold": 0.55,
+      "size_scale": 1.0,
+      "w1_bias": "SELL",
+      "h4_bias": "SELL",
+      "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:30:07+00:00",
+      "time": "2026-12-31T18:01:59+00:00",
       "action": "swing_wait",
       "symbol": "USDJPY",
-      "reason": "h4_conflict",
-      "direction": "SELL",
-      "probability": 0.4196,
+      "reason": "no_side",
+      "direction": null,
+      "probability": 0.4797,
       "threshold": 0.55,
-      "size_scale": 0.5,
+      "size_scale": 1.0,
       "w1_bias": "BUY",
       "h4_bias": "BUY",
       "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:30:07+00:00",
+      "time": "2026-12-31T18:01:59+00:00",
       "action": "swing_wait",
       "symbol": "USDCAD",
       "reason": "h4_conflict",
       "direction": "SELL",
-      "probability": 0.3862,
+      "probability": 0.2608,
       "threshold": 0.55,
       "size_scale": 0.5,
       "w1_bias": "BUY",
@@ -5071,12 +5122,12 @@
       "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:30:07+00:00",
+      "time": "2026-12-31T18:01:59+00:00",
       "action": "swing_wait",
       "symbol": "AUDUSD",
       "reason": "no_side",
       "direction": null,
-      "probability": 0.498,
+      "probability": 0.5251,
       "threshold": 0.55,
       "size_scale": 1.0,
       "w1_bias": "SELL",
@@ -5084,45 +5135,51 @@
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-31T12:30:07+00:00",
+      "time": "2026-12-31T18:01:59+00:00",
       "action": "swing_wait",
       "symbol": "NZDUSD",
-      "reason": "no_side",
-      "direction": null,
-      "probability": 0.4985,
+      "reason": "h4_conflict",
+      "direction": "BUY",
+      "probability": 0.6863,
       "threshold": 0.55,
-      "size_scale": 1.0,
+      "size_scale": 0.5,
       "w1_bias": "SELL",
       "h4_bias": "SELL",
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-31T12:30:09+00:00",
-      "action": "swing_skip",
+      "time": "2026-12-31T18:02:02+00:00",
+      "action": "swing_wait",
       "symbol": "GBPJPY",
-      "side": "SELL",
-      "reason": "free margin 0.00 below required 774.97"
+      "reason": "no_side",
+      "direction": null,
+      "probability": 0.4577,
+      "threshold": 0.55,
+      "size_scale": 1.0,
+      "w1_bias": "SELL",
+      "h4_bias": "SELL",
+      "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:30:09+00:00",
+      "time": "2026-12-31T18:02:02+00:00",
       "action": "swing_wait",
       "symbol": "USDJPY",
-      "reason": "h4_conflict",
-      "direction": "SELL",
-      "probability": 0.4196,
+      "reason": "no_side",
+      "direction": null,
+      "probability": 0.4797,
       "threshold": 0.55,
-      "size_scale": 0.5,
+      "size_scale": 1.0,
       "w1_bias": "BUY",
       "h4_bias": "BUY",
       "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:30:09+00:00",
+      "time": "2026-12-31T18:02:02+00:00",
       "action": "swing_wait",
       "symbol": "USDCAD",
       "reason": "h4_conflict",
       "direction": "SELL",
-      "probability": 0.3934,
+      "probability": 0.2608,
       "threshold": 0.55,
       "size_scale": 0.5,
       "w1_bias": "BUY",
@@ -5130,12 +5187,12 @@
       "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:30:09+00:00",
+      "time": "2026-12-31T18:02:02+00:00",
       "action": "swing_wait",
       "symbol": "AUDUSD",
       "reason": "no_side",
       "direction": null,
-      "probability": 0.4974,
+      "probability": 0.5251,
       "threshold": 0.55,
       "size_scale": 1.0,
       "w1_bias": "SELL",
@@ -5143,45 +5200,51 @@
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-31T12:30:09+00:00",
+      "time": "2026-12-31T18:02:02+00:00",
       "action": "swing_wait",
       "symbol": "NZDUSD",
-      "reason": "no_side",
-      "direction": null,
-      "probability": 0.4999,
+      "reason": "h4_conflict",
+      "direction": "BUY",
+      "probability": 0.6863,
       "threshold": 0.55,
-      "size_scale": 1.0,
+      "size_scale": 0.5,
       "w1_bias": "SELL",
       "h4_bias": "SELL",
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-31T12:30:12+00:00",
-      "action": "swing_skip",
+      "time": "2026-12-31T18:02:04+00:00",
+      "action": "swing_wait",
       "symbol": "GBPJPY",
-      "side": "SELL",
-      "reason": "free margin 0.00 below required 774.97"
+      "reason": "no_side",
+      "direction": null,
+      "probability": 0.4577,
+      "threshold": 0.55,
+      "size_scale": 1.0,
+      "w1_bias": "SELL",
+      "h4_bias": "SELL",
+      "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:30:12+00:00",
+      "time": "2026-12-31T18:02:04+00:00",
       "action": "swing_wait",
       "symbol": "USDJPY",
-      "reason": "h4_conflict",
-      "direction": "SELL",
-      "probability": 0.4177,
+      "reason": "no_side",
+      "direction": null,
+      "probability": 0.4797,
       "threshold": 0.55,
-      "size_scale": 0.5,
+      "size_scale": 1.0,
       "w1_bias": "BUY",
       "h4_bias": "BUY",
       "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:30:12+00:00",
+      "time": "2026-12-31T18:02:04+00:00",
       "action": "swing_wait",
       "symbol": "USDCAD",
       "reason": "h4_conflict",
       "direction": "SELL",
-      "probability": 0.3934,
+      "probability": 0.2608,
       "threshold": 0.55,
       "size_scale": 0.5,
       "w1_bias": "BUY",
@@ -5189,12 +5252,12 @@
       "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:30:12+00:00",
+      "time": "2026-12-31T18:02:04+00:00",
       "action": "swing_wait",
       "symbol": "AUDUSD",
       "reason": "no_side",
       "direction": null,
-      "probability": 0.4974,
+      "probability": 0.5251,
       "threshold": 0.55,
       "size_scale": 1.0,
       "w1_bias": "SELL",
@@ -5202,45 +5265,51 @@
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-31T12:30:12+00:00",
+      "time": "2026-12-31T18:02:04+00:00",
       "action": "swing_wait",
       "symbol": "NZDUSD",
-      "reason": "no_side",
-      "direction": null,
-      "probability": 0.4999,
+      "reason": "h4_conflict",
+      "direction": "BUY",
+      "probability": 0.6863,
       "threshold": 0.55,
-      "size_scale": 1.0,
+      "size_scale": 0.5,
       "w1_bias": "SELL",
       "h4_bias": "SELL",
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-31T12:30:14+00:00",
-      "action": "swing_skip",
+      "time": "2026-12-31T18:02:07+00:00",
+      "action": "swing_wait",
       "symbol": "GBPJPY",
-      "side": "SELL",
-      "reason": "free margin 0.00 below required 774.98"
+      "reason": "no_side",
+      "direction": null,
+      "probability": 0.4577,
+      "threshold": 0.55,
+      "size_scale": 1.0,
+      "w1_bias": "SELL",
+      "h4_bias": "SELL",
+      "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:30:14+00:00",
+      "time": "2026-12-31T18:02:07+00:00",
       "action": "swing_wait",
       "symbol": "USDJPY",
-      "reason": "h4_conflict",
-      "direction": "SELL",
-      "probability": 0.4177,
+      "reason": "no_side",
+      "direction": null,
+      "probability": 0.4797,
       "threshold": 0.55,
-      "size_scale": 0.5,
+      "size_scale": 1.0,
       "w1_bias": "BUY",
       "h4_bias": "BUY",
       "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:30:14+00:00",
+      "time": "2026-12-31T18:02:07+00:00",
       "action": "swing_wait",
       "symbol": "USDCAD",
       "reason": "h4_conflict",
       "direction": "SELL",
-      "probability": 0.3934,
+      "probability": 0.2608,
       "threshold": 0.55,
       "size_scale": 0.5,
       "w1_bias": "BUY",
@@ -5248,12 +5317,12 @@
       "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:30:14+00:00",
+      "time": "2026-12-31T18:02:07+00:00",
       "action": "swing_wait",
       "symbol": "AUDUSD",
       "reason": "no_side",
       "direction": null,
-      "probability": 0.4974,
+      "probability": 0.5251,
       "threshold": 0.55,
       "size_scale": 1.0,
       "w1_bias": "SELL",
@@ -5261,45 +5330,51 @@
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-31T12:30:14+00:00",
+      "time": "2026-12-31T18:02:07+00:00",
       "action": "swing_wait",
       "symbol": "NZDUSD",
-      "reason": "no_side",
-      "direction": null,
-      "probability": 0.4985,
+      "reason": "h4_conflict",
+      "direction": "BUY",
+      "probability": 0.6863,
       "threshold": 0.55,
-      "size_scale": 1.0,
+      "size_scale": 0.5,
       "w1_bias": "SELL",
       "h4_bias": "SELL",
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-31T12:30:16+00:00",
-      "action": "swing_skip",
+      "time": "2026-12-31T18:02:09+00:00",
+      "action": "swing_wait",
       "symbol": "GBPJPY",
-      "side": "SELL",
-      "reason": "free margin 0.00 below required 774.98"
+      "reason": "no_side",
+      "direction": null,
+      "probability": 0.4577,
+      "threshold": 0.55,
+      "size_scale": 1.0,
+      "w1_bias": "SELL",
+      "h4_bias": "SELL",
+      "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:30:16+00:00",
+      "time": "2026-12-31T18:02:09+00:00",
       "action": "swing_wait",
       "symbol": "USDJPY",
-      "reason": "h4_conflict",
-      "direction": "SELL",
-      "probability": 0.4177,
+      "reason": "no_side",
+      "direction": null,
+      "probability": 0.4797,
       "threshold": 0.55,
-      "size_scale": 0.5,
+      "size_scale": 1.0,
       "w1_bias": "BUY",
       "h4_bias": "BUY",
       "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:30:17+00:00",
+      "time": "2026-12-31T18:02:09+00:00",
       "action": "swing_wait",
       "symbol": "USDCAD",
       "reason": "h4_conflict",
       "direction": "SELL",
-      "probability": 0.3934,
+      "probability": 0.2608,
       "threshold": 0.55,
       "size_scale": 0.5,
       "w1_bias": "BUY",
@@ -5307,12 +5382,12 @@
       "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:30:17+00:00",
+      "time": "2026-12-31T18:02:09+00:00",
       "action": "swing_wait",
       "symbol": "AUDUSD",
       "reason": "no_side",
       "direction": null,
-      "probability": 0.4974,
+      "probability": 0.5251,
       "threshold": 0.55,
       "size_scale": 1.0,
       "w1_bias": "SELL",
@@ -5320,45 +5395,51 @@
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-31T12:30:17+00:00",
+      "time": "2026-12-31T18:02:10+00:00",
       "action": "swing_wait",
       "symbol": "NZDUSD",
-      "reason": "no_side",
-      "direction": null,
-      "probability": 0.4985,
+      "reason": "h4_conflict",
+      "direction": "BUY",
+      "probability": 0.6863,
       "threshold": 0.55,
-      "size_scale": 1.0,
+      "size_scale": 0.5,
       "w1_bias": "SELL",
       "h4_bias": "SELL",
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-31T12:30:19+00:00",
-      "action": "swing_skip",
+      "time": "2026-12-31T18:02:12+00:00",
+      "action": "swing_wait",
       "symbol": "GBPJPY",
-      "side": "SELL",
-      "reason": "free margin 0.00 below required 774.98"
+      "reason": "no_side",
+      "direction": null,
+      "probability": 0.4577,
+      "threshold": 0.55,
+      "size_scale": 1.0,
+      "w1_bias": "SELL",
+      "h4_bias": "SELL",
+      "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:30:19+00:00",
+      "time": "2026-12-31T18:02:12+00:00",
       "action": "swing_wait",
       "symbol": "USDJPY",
-      "reason": "h4_conflict",
-      "direction": "SELL",
-      "probability": 0.4177,
+      "reason": "no_side",
+      "direction": null,
+      "probability": 0.4797,
       "threshold": 0.55,
-      "size_scale": 0.5,
+      "size_scale": 1.0,
       "w1_bias": "BUY",
       "h4_bias": "BUY",
       "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:30:19+00:00",
+      "time": "2026-12-31T18:02:12+00:00",
       "action": "swing_wait",
       "symbol": "USDCAD",
       "reason": "h4_conflict",
       "direction": "SELL",
-      "probability": 0.3982,
+      "probability": 0.2608,
       "threshold": 0.55,
       "size_scale": 0.5,
       "w1_bias": "BUY",
@@ -5366,12 +5447,12 @@
       "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:30:19+00:00",
+      "time": "2026-12-31T18:02:12+00:00",
       "action": "swing_wait",
       "symbol": "AUDUSD",
       "reason": "no_side",
       "direction": null,
-      "probability": 0.4974,
+      "probability": 0.5251,
       "threshold": 0.55,
       "size_scale": 1.0,
       "w1_bias": "SELL",
@@ -5379,45 +5460,51 @@
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-31T12:30:19+00:00",
+      "time": "2026-12-31T18:02:12+00:00",
       "action": "swing_wait",
       "symbol": "NZDUSD",
-      "reason": "no_side",
-      "direction": null,
-      "probability": 0.4999,
+      "reason": "h4_conflict",
+      "direction": "BUY",
+      "probability": 0.6863,
       "threshold": 0.55,
-      "size_scale": 1.0,
+      "size_scale": 0.5,
       "w1_bias": "SELL",
       "h4_bias": "SELL",
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-31T12:30:21+00:00",
-      "action": "swing_skip",
+      "time": "2026-12-31T18:02:14+00:00",
+      "action": "swing_wait",
       "symbol": "GBPJPY",
-      "side": "SELL",
-      "reason": "free margin 0.00 below required 774.99"
+      "reason": "no_side",
+      "direction": null,
+      "probability": 0.4577,
+      "threshold": 0.55,
+      "size_scale": 1.0,
+      "w1_bias": "SELL",
+      "h4_bias": "SELL",
+      "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:30:21+00:00",
+      "time": "2026-12-31T18:02:14+00:00",
       "action": "swing_wait",
       "symbol": "USDJPY",
-      "reason": "h4_conflict",
-      "direction": "SELL",
-      "probability": 0.4183,
+      "reason": "no_side",
+      "direction": null,
+      "probability": 0.4797,
       "threshold": 0.55,
-      "size_scale": 0.5,
+      "size_scale": 1.0,
       "w1_bias": "BUY",
       "h4_bias": "BUY",
       "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:30:21+00:00",
+      "time": "2026-12-31T18:02:14+00:00",
       "action": "swing_wait",
       "symbol": "USDCAD",
       "reason": "h4_conflict",
       "direction": "SELL",
-      "probability": 0.4055,
+      "probability": 0.2608,
       "threshold": 0.55,
       "size_scale": 0.5,
       "w1_bias": "BUY",
@@ -5425,12 +5512,12 @@
       "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:30:21+00:00",
+      "time": "2026-12-31T18:02:15+00:00",
       "action": "swing_wait",
       "symbol": "AUDUSD",
       "reason": "no_side",
       "direction": null,
-      "probability": 0.4974,
+      "probability": 0.5251,
       "threshold": 0.55,
       "size_scale": 1.0,
       "w1_bias": "SELL",
@@ -5438,45 +5525,51 @@
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-31T12:30:22+00:00",
+      "time": "2026-12-31T18:02:15+00:00",
       "action": "swing_wait",
       "symbol": "NZDUSD",
-      "reason": "no_side",
-      "direction": null,
-      "probability": 0.4971,
+      "reason": "h4_conflict",
+      "direction": "BUY",
+      "probability": 0.6863,
       "threshold": 0.55,
-      "size_scale": 1.0,
+      "size_scale": 0.5,
       "w1_bias": "SELL",
       "h4_bias": "SELL",
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-31T12:30:24+00:00",
-      "action": "swing_skip",
+      "time": "2026-12-31T18:02:17+00:00",
+      "action": "swing_wait",
       "symbol": "GBPJPY",
-      "side": "SELL",
-      "reason": "free margin 0.00 below required 775.00"
+      "reason": "no_side",
+      "direction": null,
+      "probability": 0.4577,
+      "threshold": 0.55,
+      "size_scale": 1.0,
+      "w1_bias": "SELL",
+      "h4_bias": "SELL",
+      "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:30:24+00:00",
+      "time": "2026-12-31T18:02:17+00:00",
       "action": "swing_wait",
       "symbol": "USDJPY",
-      "reason": "h4_conflict",
-      "direction": "SELL",
-      "probability": 0.4177,
+      "reason": "no_side",
+      "direction": null,
+      "probability": 0.4797,
       "threshold": 0.55,
-      "size_scale": 0.5,
+      "size_scale": 1.0,
       "w1_bias": "BUY",
       "h4_bias": "BUY",
       "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:30:24+00:00",
+      "time": "2026-12-31T18:02:17+00:00",
       "action": "swing_wait",
       "symbol": "USDCAD",
       "reason": "h4_conflict",
       "direction": "SELL",
-      "probability": 0.3982,
+      "probability": 0.2608,
       "threshold": 0.55,
       "size_scale": 0.5,
       "w1_bias": "BUY",
@@ -5484,12 +5577,12 @@
       "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:30:24+00:00",
+      "time": "2026-12-31T18:02:17+00:00",
       "action": "swing_wait",
       "symbol": "AUDUSD",
       "reason": "no_side",
       "direction": null,
-      "probability": 0.4974,
+      "probability": 0.5251,
       "threshold": 0.55,
       "size_scale": 1.0,
       "w1_bias": "SELL",
@@ -5497,45 +5590,51 @@
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-31T12:30:24+00:00",
+      "time": "2026-12-31T18:02:17+00:00",
       "action": "swing_wait",
       "symbol": "NZDUSD",
-      "reason": "no_side",
-      "direction": null,
-      "probability": 0.4985,
+      "reason": "h4_conflict",
+      "direction": "BUY",
+      "probability": 0.6863,
       "threshold": 0.55,
-      "size_scale": 1.0,
+      "size_scale": 0.5,
       "w1_bias": "SELL",
       "h4_bias": "SELL",
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-31T12:30:26+00:00",
-      "action": "swing_skip",
+      "time": "2026-12-31T18:02:19+00:00",
+      "action": "swing_wait",
       "symbol": "GBPJPY",
-      "side": "SELL",
-      "reason": "free margin 0.00 below required 774.99"
+      "reason": "no_side",
+      "direction": null,
+      "probability": 0.4577,
+      "threshold": 0.55,
+      "size_scale": 1.0,
+      "w1_bias": "SELL",
+      "h4_bias": "SELL",
+      "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:30:26+00:00",
+      "time": "2026-12-31T18:02:19+00:00",
       "action": "swing_wait",
       "symbol": "USDJPY",
-      "reason": "h4_conflict",
-      "direction": "SELL",
-      "probability": 0.4177,
+      "reason": "no_side",
+      "direction": null,
+      "probability": 0.4797,
       "threshold": 0.55,
-      "size_scale": 0.5,
+      "size_scale": 1.0,
       "w1_bias": "BUY",
       "h4_bias": "BUY",
       "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:30:26+00:00",
+      "time": "2026-12-31T18:02:20+00:00",
       "action": "swing_wait",
       "symbol": "USDCAD",
       "reason": "h4_conflict",
       "direction": "SELL",
-      "probability": 0.3934,
+      "probability": 0.2608,
       "threshold": 0.55,
       "size_scale": 0.5,
       "w1_bias": "BUY",
@@ -5543,12 +5642,12 @@
       "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:30:26+00:00",
+      "time": "2026-12-31T18:02:20+00:00",
       "action": "swing_wait",
       "symbol": "AUDUSD",
       "reason": "no_side",
       "direction": null,
-      "probability": 0.4974,
+      "probability": 0.5251,
       "threshold": 0.55,
       "size_scale": 1.0,
       "w1_bias": "SELL",
@@ -5556,45 +5655,51 @@
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-31T12:30:26+00:00",
+      "time": "2026-12-31T18:02:20+00:00",
       "action": "swing_wait",
       "symbol": "NZDUSD",
-      "reason": "no_side",
-      "direction": null,
-      "probability": 0.4985,
+      "reason": "h4_conflict",
+      "direction": "BUY",
+      "probability": 0.6863,
       "threshold": 0.55,
-      "size_scale": 1.0,
+      "size_scale": 0.5,
       "w1_bias": "SELL",
       "h4_bias": "SELL",
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-31T12:30:28+00:00",
-      "action": "swing_skip",
+      "time": "2026-12-31T18:02:22+00:00",
+      "action": "swing_wait",
       "symbol": "GBPJPY",
-      "side": "SELL",
-      "reason": "free margin 0.00 below required 774.97"
+      "reason": "no_side",
+      "direction": null,
+      "probability": 0.4577,
+      "threshold": 0.55,
+      "size_scale": 1.0,
+      "w1_bias": "SELL",
+      "h4_bias": "SELL",
+      "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:30:29+00:00",
+      "time": "2026-12-31T18:02:22+00:00",
       "action": "swing_wait",
       "symbol": "USDJPY",
-      "reason": "h4_conflict",
-      "direction": "SELL",
-      "probability": 0.4171,
+      "reason": "no_side",
+      "direction": null,
+      "probability": 0.4797,
       "threshold": 0.55,
-      "size_scale": 0.5,
+      "size_scale": 1.0,
       "w1_bias": "BUY",
       "h4_bias": "BUY",
       "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:30:29+00:00",
+      "time": "2026-12-31T18:02:22+00:00",
       "action": "swing_wait",
       "symbol": "USDCAD",
       "reason": "h4_conflict",
       "direction": "SELL",
-      "probability": 0.3934,
+      "probability": 0.2608,
       "threshold": 0.55,
       "size_scale": 0.5,
       "w1_bias": "BUY",
@@ -5602,12 +5707,12 @@
       "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:30:29+00:00",
+      "time": "2026-12-31T18:02:22+00:00",
       "action": "swing_wait",
       "symbol": "AUDUSD",
       "reason": "no_side",
       "direction": null,
-      "probability": 0.4974,
+      "probability": 0.5251,
       "threshold": 0.55,
       "size_scale": 1.0,
       "w1_bias": "SELL",
@@ -5615,45 +5720,51 @@
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-31T12:30:29+00:00",
+      "time": "2026-12-31T18:02:22+00:00",
       "action": "swing_wait",
       "symbol": "NZDUSD",
-      "reason": "no_side",
-      "direction": null,
-      "probability": 0.4999,
+      "reason": "h4_conflict",
+      "direction": "BUY",
+      "probability": 0.6863,
       "threshold": 0.55,
-      "size_scale": 1.0,
+      "size_scale": 0.5,
       "w1_bias": "SELL",
       "h4_bias": "SELL",
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-31T12:30:32+00:00",
-      "action": "swing_skip",
+      "time": "2026-12-31T18:02:24+00:00",
+      "action": "swing_wait",
       "symbol": "GBPJPY",
-      "side": "SELL",
-      "reason": "free margin 0.00 below required 774.97"
+      "reason": "no_side",
+      "direction": null,
+      "probability": 0.4577,
+      "threshold": 0.55,
+      "size_scale": 1.0,
+      "w1_bias": "SELL",
+      "h4_bias": "SELL",
+      "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:30:33+00:00",
+      "time": "2026-12-31T18:02:24+00:00",
       "action": "swing_wait",
       "symbol": "USDJPY",
-      "reason": "h4_conflict",
-      "direction": "SELL",
-      "probability": 0.4171,
+      "reason": "no_side",
+      "direction": null,
+      "probability": 0.4797,
       "threshold": 0.55,
-      "size_scale": 0.5,
+      "size_scale": 1.0,
       "w1_bias": "BUY",
       "h4_bias": "BUY",
       "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:30:33+00:00",
+      "time": "2026-12-31T18:02:25+00:00",
       "action": "swing_wait",
       "symbol": "USDCAD",
       "reason": "h4_conflict",
       "direction": "SELL",
-      "probability": 0.391,
+      "probability": 0.2608,
       "threshold": 0.55,
       "size_scale": 0.5,
       "w1_bias": "BUY",
@@ -5661,12 +5772,12 @@
       "cot_z": -0.009
     },
     {
-      "time": "2026-12-31T12:30:33+00:00",
+      "time": "2026-12-31T18:02:25+00:00",
       "action": "swing_wait",
       "symbol": "AUDUSD",
       "reason": "no_side",
       "direction": null,
-      "probability": 0.4974,
+      "probability": 0.5251,
       "threshold": 0.55,
       "size_scale": 1.0,
       "w1_bias": "SELL",
@@ -5674,14 +5785,14 @@
       "cot_z": 0.009
     },
     {
-      "time": "2026-12-31T12:30:33+00:00",
+      "time": "2026-12-31T18:02:25+00:00",
       "action": "swing_wait",
       "symbol": "NZDUSD",
-      "reason": "no_side",
-      "direction": null,
-      "probability": 0.5013,
+      "reason": "h4_conflict",
+      "direction": "BUY",
+      "probability": 0.6863,
       "threshold": 0.55,
-      "size_scale": 1.0,
+      "size_scale": 0.5,
       "w1_bias": "SELL",
       "h4_bias": "SELL",
       "cot_z": 0.009
@@ -5689,3001 +5800,3001 @@
   ],
   "history": [
     {
-      "time": "2026-12-31T12:10:19+00:00",
+      "time": "2026-12-31T17:41:15+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:10:21+00:00",
+      "time": "2026-12-31T17:41:17+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:10:24+00:00",
+      "time": "2026-12-31T17:41:20+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:10:26+00:00",
+      "time": "2026-12-31T17:41:22+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:10:29+00:00",
+      "time": "2026-12-31T17:41:25+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:10:31+00:00",
+      "time": "2026-12-31T17:41:28+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:10:33+00:00",
+      "time": "2026-12-31T17:41:30+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:10:36+00:00",
+      "time": "2026-12-31T17:41:33+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:10:38+00:00",
+      "time": "2026-12-31T17:41:35+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:10:41+00:00",
+      "time": "2026-12-31T17:41:38+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:10:43+00:00",
+      "time": "2026-12-31T17:41:40+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:10:46+00:00",
+      "time": "2026-12-31T17:41:43+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:10:48+00:00",
+      "time": "2026-12-31T17:41:45+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:10:50+00:00",
+      "time": "2026-12-31T17:41:48+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:10:53+00:00",
+      "time": "2026-12-31T17:41:50+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:10:55+00:00",
+      "time": "2026-12-31T17:41:53+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:10:58+00:00",
+      "time": "2026-12-31T17:41:56+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:11:00+00:00",
+      "time": "2026-12-31T17:41:58+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:11:03+00:00",
+      "time": "2026-12-31T17:42:01+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:11:05+00:00",
+      "time": "2026-12-31T17:42:03+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:11:07+00:00",
+      "time": "2026-12-31T17:42:06+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:11:10+00:00",
+      "time": "2026-12-31T17:42:08+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:11:12+00:00",
+      "time": "2026-12-31T17:42:11+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:11:15+00:00",
+      "time": "2026-12-31T17:42:13+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:11:17+00:00",
+      "time": "2026-12-31T17:42:16+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:11:20+00:00",
+      "time": "2026-12-31T17:42:19+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:11:22+00:00",
+      "time": "2026-12-31T17:42:21+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:11:25+00:00",
+      "time": "2026-12-31T17:42:24+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:11:27+00:00",
+      "time": "2026-12-31T17:42:26+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:11:29+00:00",
+      "time": "2026-12-31T17:42:29+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:11:32+00:00",
+      "time": "2026-12-31T17:42:31+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:11:34+00:00",
+      "time": "2026-12-31T17:42:34+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:11:37+00:00",
+      "time": "2026-12-31T17:42:36+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:11:39+00:00",
+      "time": "2026-12-31T17:42:39+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:11:42+00:00",
+      "time": "2026-12-31T17:42:41+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:11:44+00:00",
+      "time": "2026-12-31T17:42:44+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:11:46+00:00",
+      "time": "2026-12-31T17:42:47+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:11:49+00:00",
+      "time": "2026-12-31T17:42:49+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:11:51+00:00",
+      "time": "2026-12-31T17:42:52+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:11:54+00:00",
+      "time": "2026-12-31T17:42:54+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:11:56+00:00",
+      "time": "2026-12-31T17:42:57+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:11:59+00:00",
+      "time": "2026-12-31T17:42:59+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:12:01+00:00",
+      "time": "2026-12-31T17:43:02+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:12:03+00:00",
+      "time": "2026-12-31T17:43:04+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:12:06+00:00",
+      "time": "2026-12-31T17:43:07+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:12:08+00:00",
+      "time": "2026-12-31T17:43:09+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:12:11+00:00",
+      "time": "2026-12-31T17:43:12+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:12:13+00:00",
+      "time": "2026-12-31T17:43:14+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:12:16+00:00",
+      "time": "2026-12-31T17:43:17+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:12:18+00:00",
+      "time": "2026-12-31T17:43:20+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:12:20+00:00",
+      "time": "2026-12-31T17:43:22+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:12:23+00:00",
+      "time": "2026-12-31T17:43:25+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:12:25+00:00",
+      "time": "2026-12-31T17:43:27+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:12:28+00:00",
+      "time": "2026-12-31T17:43:30+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:12:30+00:00",
+      "time": "2026-12-31T17:43:32+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:12:33+00:00",
+      "time": "2026-12-31T17:43:35+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:12:35+00:00",
+      "time": "2026-12-31T17:43:37+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:12:38+00:00",
+      "time": "2026-12-31T17:43:40+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:12:40+00:00",
+      "time": "2026-12-31T17:43:42+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:12:42+00:00",
+      "time": "2026-12-31T17:43:45+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:12:45+00:00",
+      "time": "2026-12-31T17:43:48+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:12:47+00:00",
+      "time": "2026-12-31T17:43:50+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:12:50+00:00",
+      "time": "2026-12-31T17:43:53+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:12:52+00:00",
+      "time": "2026-12-31T17:43:55+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:12:55+00:00",
+      "time": "2026-12-31T17:43:58+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:12:57+00:00",
+      "time": "2026-12-31T17:44:00+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:13:00+00:00",
+      "time": "2026-12-31T17:44:03+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:13:02+00:00",
+      "time": "2026-12-31T17:44:05+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:13:04+00:00",
+      "time": "2026-12-31T17:44:08+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:13:07+00:00",
+      "time": "2026-12-31T17:44:10+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:13:09+00:00",
+      "time": "2026-12-31T17:44:13+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:13:12+00:00",
+      "time": "2026-12-31T17:44:16+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:13:14+00:00",
+      "time": "2026-12-31T17:44:18+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:13:17+00:00",
+      "time": "2026-12-31T17:44:21+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:13:19+00:00",
+      "time": "2026-12-31T17:44:23+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:13:21+00:00",
+      "time": "2026-12-31T17:44:26+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:13:24+00:00",
+      "time": "2026-12-31T17:44:28+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:13:26+00:00",
+      "time": "2026-12-31T17:44:31+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:13:29+00:00",
+      "time": "2026-12-31T17:44:33+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:13:31+00:00",
+      "time": "2026-12-31T17:44:36+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:13:34+00:00",
+      "time": "2026-12-31T17:44:38+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:13:36+00:00",
+      "time": "2026-12-31T17:44:41+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:13:39+00:00",
+      "time": "2026-12-31T17:44:44+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:13:41+00:00",
+      "time": "2026-12-31T17:44:46+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:13:43+00:00",
+      "time": "2026-12-31T17:44:49+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:13:46+00:00",
+      "time": "2026-12-31T17:44:51+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:13:48+00:00",
+      "time": "2026-12-31T17:44:54+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:13:51+00:00",
+      "time": "2026-12-31T17:44:56+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:13:53+00:00",
+      "time": "2026-12-31T17:44:59+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:13:56+00:00",
+      "time": "2026-12-31T17:45:01+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:13:58+00:00",
+      "time": "2026-12-31T17:45:04+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:14:00+00:00",
+      "time": "2026-12-31T17:45:07+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:14:03+00:00",
+      "time": "2026-12-31T17:45:09+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:14:05+00:00",
+      "time": "2026-12-31T17:45:12+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:14:08+00:00",
+      "time": "2026-12-31T17:45:14+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:14:10+00:00",
+      "time": "2026-12-31T17:45:17+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:14:13+00:00",
+      "time": "2026-12-31T17:45:19+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:14:15+00:00",
+      "time": "2026-12-31T17:45:22+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:14:18+00:00",
+      "time": "2026-12-31T17:45:24+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:14:20+00:00",
+      "time": "2026-12-31T17:45:27+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:14:22+00:00",
+      "time": "2026-12-31T17:45:29+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:14:25+00:00",
+      "time": "2026-12-31T17:45:32+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:14:27+00:00",
+      "time": "2026-12-31T17:45:35+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:14:30+00:00",
+      "time": "2026-12-31T17:45:37+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:14:32+00:00",
+      "time": "2026-12-31T17:45:40+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:14:35+00:00",
+      "time": "2026-12-31T17:45:42+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:14:37+00:00",
+      "time": "2026-12-31T17:45:45+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:14:40+00:00",
+      "time": "2026-12-31T17:45:47+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:14:42+00:00",
+      "time": "2026-12-31T17:45:50+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:14:44+00:00",
+      "time": "2026-12-31T17:45:52+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:14:47+00:00",
+      "time": "2026-12-31T17:45:55+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:14:49+00:00",
+      "time": "2026-12-31T17:45:57+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:14:52+00:00",
+      "time": "2026-12-31T17:46:00+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:14:54+00:00",
+      "time": "2026-12-31T17:46:02+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:14:57+00:00",
+      "time": "2026-12-31T17:46:05+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:14:59+00:00",
+      "time": "2026-12-31T17:46:08+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:15:01+00:00",
+      "time": "2026-12-31T17:46:10+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:15:04+00:00",
+      "time": "2026-12-31T17:46:13+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:15:06+00:00",
+      "time": "2026-12-31T17:46:15+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:15:09+00:00",
+      "time": "2026-12-31T17:46:18+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:15:11+00:00",
+      "time": "2026-12-31T17:46:20+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:15:14+00:00",
+      "time": "2026-12-31T17:46:23+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:15:16+00:00",
+      "time": "2026-12-31T17:46:25+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:15:19+00:00",
+      "time": "2026-12-31T17:46:28+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:15:21+00:00",
+      "time": "2026-12-31T17:46:30+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:15:23+00:00",
+      "time": "2026-12-31T17:46:33+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:15:26+00:00",
+      "time": "2026-12-31T17:46:36+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:15:28+00:00",
+      "time": "2026-12-31T17:46:38+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:15:31+00:00",
+      "time": "2026-12-31T17:46:41+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:15:33+00:00",
+      "time": "2026-12-31T17:46:43+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:15:36+00:00",
+      "time": "2026-12-31T17:46:46+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:15:38+00:00",
+      "time": "2026-12-31T17:46:48+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:15:40+00:00",
+      "time": "2026-12-31T17:46:51+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:15:43+00:00",
+      "time": "2026-12-31T17:46:53+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:15:45+00:00",
+      "time": "2026-12-31T17:46:56+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:15:48+00:00",
+      "time": "2026-12-31T17:46:58+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:15:50+00:00",
+      "time": "2026-12-31T17:47:01+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:15:52+00:00",
+      "time": "2026-12-31T17:47:03+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:15:55+00:00",
+      "time": "2026-12-31T17:47:06+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:15:57+00:00",
+      "time": "2026-12-31T17:47:09+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:16:00+00:00",
+      "time": "2026-12-31T17:47:11+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:16:02+00:00",
+      "time": "2026-12-31T17:47:14+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:16:05+00:00",
+      "time": "2026-12-31T17:47:16+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:16:07+00:00",
+      "time": "2026-12-31T17:47:19+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:16:09+00:00",
+      "time": "2026-12-31T17:47:21+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:16:12+00:00",
+      "time": "2026-12-31T17:47:24+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:16:14+00:00",
+      "time": "2026-12-31T17:47:26+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:16:17+00:00",
+      "time": "2026-12-31T17:47:29+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:16:19+00:00",
+      "time": "2026-12-31T17:47:31+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:16:22+00:00",
+      "time": "2026-12-31T17:47:34+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:16:24+00:00",
+      "time": "2026-12-31T17:47:36+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:16:26+00:00",
+      "time": "2026-12-31T17:47:39+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:16:29+00:00",
+      "time": "2026-12-31T17:47:42+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:16:31+00:00",
+      "time": "2026-12-31T17:47:44+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:16:34+00:00",
+      "time": "2026-12-31T17:47:47+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:16:36+00:00",
+      "time": "2026-12-31T17:47:49+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:16:39+00:00",
+      "time": "2026-12-31T17:47:52+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:16:41+00:00",
+      "time": "2026-12-31T17:47:54+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:16:43+00:00",
+      "time": "2026-12-31T17:47:57+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:16:46+00:00",
+      "time": "2026-12-31T17:47:59+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:16:48+00:00",
+      "time": "2026-12-31T17:48:02+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:16:51+00:00",
+      "time": "2026-12-31T17:48:04+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:16:53+00:00",
+      "time": "2026-12-31T17:48:07+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:16:56+00:00",
+      "time": "2026-12-31T17:48:10+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:16:58+00:00",
+      "time": "2026-12-31T17:48:12+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:17:00+00:00",
+      "time": "2026-12-31T17:48:15+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:17:03+00:00",
+      "time": "2026-12-31T17:48:17+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:17:05+00:00",
+      "time": "2026-12-31T17:48:20+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:17:08+00:00",
+      "time": "2026-12-31T17:48:22+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:17:10+00:00",
+      "time": "2026-12-31T17:48:25+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:17:13+00:00",
+      "time": "2026-12-31T17:48:27+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:17:15+00:00",
+      "time": "2026-12-31T17:48:30+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:17:17+00:00",
+      "time": "2026-12-31T17:48:32+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:17:20+00:00",
+      "time": "2026-12-31T17:48:35+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:17:22+00:00",
+      "time": "2026-12-31T17:48:38+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:17:25+00:00",
+      "time": "2026-12-31T17:48:40+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:17:27+00:00",
+      "time": "2026-12-31T17:48:43+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:17:30+00:00",
+      "time": "2026-12-31T17:48:45+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:17:32+00:00",
+      "time": "2026-12-31T17:48:48+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:17:34+00:00",
+      "time": "2026-12-31T17:48:50+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:17:37+00:00",
+      "time": "2026-12-31T17:48:53+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:17:39+00:00",
+      "time": "2026-12-31T17:48:55+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:17:42+00:00",
+      "time": "2026-12-31T17:48:58+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:17:44+00:00",
+      "time": "2026-12-31T17:49:00+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:17:47+00:00",
+      "time": "2026-12-31T17:49:03+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:17:49+00:00",
+      "time": "2026-12-31T17:49:06+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:17:51+00:00",
+      "time": "2026-12-31T17:49:08+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:17:54+00:00",
+      "time": "2026-12-31T17:49:11+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:17:56+00:00",
+      "time": "2026-12-31T17:49:13+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:17:59+00:00",
+      "time": "2026-12-31T17:49:16+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:18:01+00:00",
+      "time": "2026-12-31T17:49:18+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:18:04+00:00",
+      "time": "2026-12-31T17:49:21+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:18:06+00:00",
+      "time": "2026-12-31T17:49:23+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:18:08+00:00",
+      "time": "2026-12-31T17:49:26+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:18:11+00:00",
+      "time": "2026-12-31T17:49:28+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:18:13+00:00",
+      "time": "2026-12-31T17:49:31+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:18:16+00:00",
+      "time": "2026-12-31T17:49:33+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:18:18+00:00",
+      "time": "2026-12-31T17:49:36+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:18:21+00:00",
+      "time": "2026-12-31T17:49:39+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:18:23+00:00",
+      "time": "2026-12-31T17:49:41+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:18:25+00:00",
+      "time": "2026-12-31T17:49:44+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:18:28+00:00",
+      "time": "2026-12-31T17:49:46+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:18:30+00:00",
+      "time": "2026-12-31T17:49:49+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:18:33+00:00",
+      "time": "2026-12-31T17:49:51+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:18:35+00:00",
+      "time": "2026-12-31T17:49:54+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:18:38+00:00",
+      "time": "2026-12-31T17:49:56+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:18:40+00:00",
+      "time": "2026-12-31T17:49:59+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:18:42+00:00",
+      "time": "2026-12-31T17:50:01+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:18:45+00:00",
+      "time": "2026-12-31T17:50:04+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:18:47+00:00",
+      "time": "2026-12-31T17:50:07+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:18:50+00:00",
+      "time": "2026-12-31T17:50:09+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:18:52+00:00",
+      "time": "2026-12-31T17:50:12+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:18:55+00:00",
+      "time": "2026-12-31T17:50:14+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:18:57+00:00",
+      "time": "2026-12-31T17:50:17+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:18:59+00:00",
+      "time": "2026-12-31T17:50:19+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:19:02+00:00",
+      "time": "2026-12-31T17:50:22+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:19:04+00:00",
+      "time": "2026-12-31T17:50:24+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:19:07+00:00",
+      "time": "2026-12-31T17:50:27+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:19:09+00:00",
+      "time": "2026-12-31T17:50:29+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:19:12+00:00",
+      "time": "2026-12-31T17:50:32+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:19:14+00:00",
+      "time": "2026-12-31T17:50:34+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:19:16+00:00",
+      "time": "2026-12-31T17:50:37+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:19:19+00:00",
+      "time": "2026-12-31T17:50:40+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:19:21+00:00",
+      "time": "2026-12-31T17:50:42+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:19:24+00:00",
+      "time": "2026-12-31T17:50:45+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:19:26+00:00",
+      "time": "2026-12-31T17:50:47+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:19:29+00:00",
+      "time": "2026-12-31T17:50:50+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:19:31+00:00",
+      "time": "2026-12-31T17:50:52+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:19:33+00:00",
+      "time": "2026-12-31T17:50:55+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:19:36+00:00",
+      "time": "2026-12-31T17:50:57+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:19:38+00:00",
+      "time": "2026-12-31T17:51:00+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:19:41+00:00",
+      "time": "2026-12-31T17:51:02+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:19:43+00:00",
+      "time": "2026-12-31T17:51:05+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:19:45+00:00",
+      "time": "2026-12-31T17:51:08+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:19:48+00:00",
+      "time": "2026-12-31T17:51:10+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:19:50+00:00",
+      "time": "2026-12-31T17:51:13+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:19:53+00:00",
+      "time": "2026-12-31T17:51:15+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:19:55+00:00",
+      "time": "2026-12-31T17:51:18+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:19:58+00:00",
+      "time": "2026-12-31T17:51:20+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:20:00+00:00",
+      "time": "2026-12-31T17:51:23+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:20:02+00:00",
+      "time": "2026-12-31T17:51:25+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:20:05+00:00",
+      "time": "2026-12-31T17:51:28+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:20:07+00:00",
+      "time": "2026-12-31T17:51:31+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:20:10+00:00",
+      "time": "2026-12-31T17:51:33+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:20:12+00:00",
+      "time": "2026-12-31T17:51:36+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:20:14+00:00",
+      "time": "2026-12-31T17:51:38+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:20:17+00:00",
+      "time": "2026-12-31T17:51:41+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:20:19+00:00",
+      "time": "2026-12-31T17:51:43+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:20:22+00:00",
+      "time": "2026-12-31T17:51:46+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:20:24+00:00",
+      "time": "2026-12-31T17:51:48+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:20:27+00:00",
+      "time": "2026-12-31T17:51:51+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:20:29+00:00",
+      "time": "2026-12-31T17:51:53+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:20:31+00:00",
+      "time": "2026-12-31T17:51:56+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:20:34+00:00",
+      "time": "2026-12-31T17:51:59+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:20:36+00:00",
+      "time": "2026-12-31T17:52:01+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:20:39+00:00",
+      "time": "2026-12-31T17:52:04+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:20:41+00:00",
+      "time": "2026-12-31T17:52:06+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:20:44+00:00",
+      "time": "2026-12-31T17:52:09+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:20:46+00:00",
+      "time": "2026-12-31T17:52:11+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:20:48+00:00",
+      "time": "2026-12-31T17:52:14+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:20:51+00:00",
+      "time": "2026-12-31T17:52:16+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:20:53+00:00",
+      "time": "2026-12-31T17:52:19+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:20:56+00:00",
+      "time": "2026-12-31T17:52:21+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:20:58+00:00",
+      "time": "2026-12-31T17:52:24+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:21:01+00:00",
+      "time": "2026-12-31T17:52:27+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:21:03+00:00",
+      "time": "2026-12-31T17:52:29+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:21:05+00:00",
+      "time": "2026-12-31T17:52:32+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:21:08+00:00",
+      "time": "2026-12-31T17:52:34+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:21:10+00:00",
+      "time": "2026-12-31T17:52:37+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:21:13+00:00",
+      "time": "2026-12-31T17:52:39+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:21:15+00:00",
+      "time": "2026-12-31T17:52:42+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:21:18+00:00",
+      "time": "2026-12-31T17:52:44+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:21:20+00:00",
+      "time": "2026-12-31T17:52:47+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:21:22+00:00",
+      "time": "2026-12-31T17:52:49+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:21:25+00:00",
+      "time": "2026-12-31T17:52:52+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:21:27+00:00",
+      "time": "2026-12-31T17:52:55+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:21:30+00:00",
+      "time": "2026-12-31T17:52:57+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:21:32+00:00",
+      "time": "2026-12-31T17:53:00+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:21:35+00:00",
+      "time": "2026-12-31T17:53:02+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:21:37+00:00",
+      "time": "2026-12-31T17:53:05+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:21:39+00:00",
+      "time": "2026-12-31T17:53:07+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:21:42+00:00",
+      "time": "2026-12-31T17:53:10+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:21:44+00:00",
+      "time": "2026-12-31T17:53:12+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:21:47+00:00",
+      "time": "2026-12-31T17:53:15+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:21:49+00:00",
+      "time": "2026-12-31T17:53:17+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:21:52+00:00",
+      "time": "2026-12-31T17:53:20+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:21:54+00:00",
+      "time": "2026-12-31T17:53:23+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:21:56+00:00",
+      "time": "2026-12-31T17:53:25+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:21:59+00:00",
+      "time": "2026-12-31T17:53:28+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:22:01+00:00",
+      "time": "2026-12-31T17:53:30+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:22:04+00:00",
+      "time": "2026-12-31T17:53:33+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:22:06+00:00",
+      "time": "2026-12-31T17:53:35+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:22:09+00:00",
+      "time": "2026-12-31T17:53:38+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:22:11+00:00",
+      "time": "2026-12-31T17:53:40+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:22:13+00:00",
+      "time": "2026-12-31T17:53:43+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:22:16+00:00",
+      "time": "2026-12-31T17:53:45+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:22:18+00:00",
+      "time": "2026-12-31T17:53:48+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:22:21+00:00",
+      "time": "2026-12-31T17:53:51+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:22:23+00:00",
+      "time": "2026-12-31T17:53:53+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:22:26+00:00",
+      "time": "2026-12-31T17:53:56+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:22:28+00:00",
+      "time": "2026-12-31T17:53:58+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:22:30+00:00",
+      "time": "2026-12-31T17:54:01+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:22:33+00:00",
+      "time": "2026-12-31T17:54:03+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:22:35+00:00",
+      "time": "2026-12-31T17:54:06+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:22:38+00:00",
+      "time": "2026-12-31T17:54:08+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:22:40+00:00",
+      "time": "2026-12-31T17:54:11+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:22:43+00:00",
+      "time": "2026-12-31T17:54:14+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:22:45+00:00",
+      "time": "2026-12-31T17:54:16+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:22:47+00:00",
+      "time": "2026-12-31T17:54:19+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:22:50+00:00",
+      "time": "2026-12-31T17:54:21+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:22:52+00:00",
+      "time": "2026-12-31T17:54:24+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:22:55+00:00",
+      "time": "2026-12-31T17:54:26+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:22:57+00:00",
+      "time": "2026-12-31T17:54:29+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:23:00+00:00",
+      "time": "2026-12-31T17:54:31+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:23:02+00:00",
+      "time": "2026-12-31T17:54:34+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:23:05+00:00",
+      "time": "2026-12-31T17:54:36+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:23:07+00:00",
+      "time": "2026-12-31T17:54:39+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:23:09+00:00",
+      "time": "2026-12-31T17:54:41+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:23:12+00:00",
+      "time": "2026-12-31T17:54:44+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:23:14+00:00",
+      "time": "2026-12-31T17:54:47+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:23:17+00:00",
+      "time": "2026-12-31T17:54:49+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:23:19+00:00",
+      "time": "2026-12-31T17:54:52+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:23:22+00:00",
+      "time": "2026-12-31T17:54:54+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:23:24+00:00",
+      "time": "2026-12-31T17:54:57+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:23:26+00:00",
+      "time": "2026-12-31T17:54:59+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:23:29+00:00",
+      "time": "2026-12-31T17:55:02+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:23:31+00:00",
+      "time": "2026-12-31T17:55:04+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:23:34+00:00",
+      "time": "2026-12-31T17:55:07+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:23:36+00:00",
+      "time": "2026-12-31T17:55:10+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:23:39+00:00",
+      "time": "2026-12-31T17:55:12+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:23:41+00:00",
+      "time": "2026-12-31T17:55:15+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:23:43+00:00",
+      "time": "2026-12-31T17:55:17+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:23:46+00:00",
+      "time": "2026-12-31T17:55:20+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:23:48+00:00",
+      "time": "2026-12-31T17:55:22+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:23:51+00:00",
+      "time": "2026-12-31T17:55:25+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:23:53+00:00",
+      "time": "2026-12-31T17:55:27+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:23:56+00:00",
+      "time": "2026-12-31T17:55:30+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:23:58+00:00",
+      "time": "2026-12-31T17:55:32+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:24:00+00:00",
+      "time": "2026-12-31T17:55:35+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:24:03+00:00",
+      "time": "2026-12-31T17:55:38+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:24:05+00:00",
+      "time": "2026-12-31T17:55:40+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:24:08+00:00",
+      "time": "2026-12-31T17:55:43+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:24:10+00:00",
+      "time": "2026-12-31T17:55:45+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:24:13+00:00",
+      "time": "2026-12-31T17:55:48+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:24:15+00:00",
+      "time": "2026-12-31T17:55:50+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:24:17+00:00",
+      "time": "2026-12-31T17:55:53+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:24:20+00:00",
+      "time": "2026-12-31T17:55:55+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:24:22+00:00",
+      "time": "2026-12-31T17:55:58+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:24:25+00:00",
+      "time": "2026-12-31T17:56:00+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:24:27+00:00",
+      "time": "2026-12-31T17:56:03+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:24:30+00:00",
+      "time": "2026-12-31T17:56:06+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:24:32+00:00",
+      "time": "2026-12-31T17:56:08+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:24:34+00:00",
+      "time": "2026-12-31T17:56:11+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:24:37+00:00",
+      "time": "2026-12-31T17:56:13+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:24:39+00:00",
+      "time": "2026-12-31T17:56:16+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:24:42+00:00",
+      "time": "2026-12-31T17:56:18+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:24:44+00:00",
+      "time": "2026-12-31T17:56:21+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:24:46+00:00",
+      "time": "2026-12-31T17:56:23+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:24:49+00:00",
+      "time": "2026-12-31T17:56:26+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:24:51+00:00",
+      "time": "2026-12-31T17:56:28+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:24:54+00:00",
+      "time": "2026-12-31T17:56:31+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:24:56+00:00",
+      "time": "2026-12-31T17:56:34+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:24:59+00:00",
+      "time": "2026-12-31T17:56:36+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:25:01+00:00",
+      "time": "2026-12-31T17:56:39+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:25:03+00:00",
+      "time": "2026-12-31T17:56:41+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:25:06+00:00",
+      "time": "2026-12-31T17:56:44+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:25:08+00:00",
+      "time": "2026-12-31T17:56:46+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:25:11+00:00",
+      "time": "2026-12-31T17:56:49+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:25:13+00:00",
+      "time": "2026-12-31T17:56:51+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:25:16+00:00",
+      "time": "2026-12-31T17:56:54+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:25:18+00:00",
+      "time": "2026-12-31T17:56:56+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:25:20+00:00",
+      "time": "2026-12-31T17:56:59+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:25:23+00:00",
+      "time": "2026-12-31T17:57:02+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:25:25+00:00",
+      "time": "2026-12-31T17:57:04+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:25:28+00:00",
+      "time": "2026-12-31T17:57:07+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:25:30+00:00",
+      "time": "2026-12-31T17:57:09+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:25:33+00:00",
+      "time": "2026-12-31T17:57:12+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:25:35+00:00",
+      "time": "2026-12-31T17:57:14+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:25:37+00:00",
+      "time": "2026-12-31T17:57:17+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:25:40+00:00",
+      "time": "2026-12-31T17:57:19+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:25:42+00:00",
+      "time": "2026-12-31T17:57:22+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:25:45+00:00",
+      "time": "2026-12-31T17:57:25+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:25:47+00:00",
+      "time": "2026-12-31T17:57:27+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:25:50+00:00",
+      "time": "2026-12-31T17:57:30+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:25:52+00:00",
+      "time": "2026-12-31T17:57:32+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:25:54+00:00",
+      "time": "2026-12-31T17:57:35+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:25:57+00:00",
+      "time": "2026-12-31T17:57:37+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:25:59+00:00",
+      "time": "2026-12-31T17:57:40+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:26:02+00:00",
+      "time": "2026-12-31T17:57:42+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:26:04+00:00",
+      "time": "2026-12-31T17:57:45+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:26:07+00:00",
+      "time": "2026-12-31T17:57:47+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:26:09+00:00",
+      "time": "2026-12-31T17:57:50+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:26:11+00:00",
+      "time": "2026-12-31T17:57:53+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:26:14+00:00",
+      "time": "2026-12-31T17:57:55+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:26:16+00:00",
+      "time": "2026-12-31T17:57:58+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:26:19+00:00",
+      "time": "2026-12-31T17:58:00+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:26:21+00:00",
+      "time": "2026-12-31T17:58:03+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:26:23+00:00",
+      "time": "2026-12-31T17:58:05+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:26:26+00:00",
+      "time": "2026-12-31T17:58:08+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:26:28+00:00",
+      "time": "2026-12-31T17:58:10+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:26:31+00:00",
+      "time": "2026-12-31T17:58:13+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:26:33+00:00",
+      "time": "2026-12-31T17:58:15+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:26:36+00:00",
+      "time": "2026-12-31T17:58:18+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:26:38+00:00",
+      "time": "2026-12-31T17:58:21+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:26:40+00:00",
+      "time": "2026-12-31T17:58:23+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:26:43+00:00",
+      "time": "2026-12-31T17:58:26+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:26:45+00:00",
+      "time": "2026-12-31T17:58:28+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:26:48+00:00",
+      "time": "2026-12-31T17:58:31+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:26:50+00:00",
+      "time": "2026-12-31T17:58:33+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:26:53+00:00",
+      "time": "2026-12-31T17:58:36+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:26:55+00:00",
+      "time": "2026-12-31T17:58:38+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:26:57+00:00",
+      "time": "2026-12-31T17:58:41+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:27:00+00:00",
+      "time": "2026-12-31T17:58:44+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:27:02+00:00",
+      "time": "2026-12-31T17:58:46+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:27:05+00:00",
+      "time": "2026-12-31T17:58:49+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:27:07+00:00",
+      "time": "2026-12-31T17:58:51+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:27:10+00:00",
+      "time": "2026-12-31T17:58:54+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:27:12+00:00",
+      "time": "2026-12-31T17:58:56+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:27:14+00:00",
+      "time": "2026-12-31T17:58:59+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:27:17+00:00",
+      "time": "2026-12-31T17:59:01+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:27:19+00:00",
+      "time": "2026-12-31T17:59:04+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:27:22+00:00",
+      "time": "2026-12-31T17:59:06+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:27:24+00:00",
+      "time": "2026-12-31T17:59:09+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:27:26+00:00",
+      "time": "2026-12-31T17:59:12+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:27:29+00:00",
+      "time": "2026-12-31T17:59:14+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:27:31+00:00",
+      "time": "2026-12-31T17:59:17+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:27:34+00:00",
+      "time": "2026-12-31T17:59:19+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:27:36+00:00",
+      "time": "2026-12-31T17:59:22+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:27:39+00:00",
+      "time": "2026-12-31T17:59:24+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:27:41+00:00",
+      "time": "2026-12-31T17:59:27+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:27:43+00:00",
+      "time": "2026-12-31T17:59:29+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:27:46+00:00",
+      "time": "2026-12-31T17:59:32+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:27:48+00:00",
+      "time": "2026-12-31T17:59:35+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:27:51+00:00",
+      "time": "2026-12-31T17:59:37+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:27:53+00:00",
+      "time": "2026-12-31T17:59:40+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:27:56+00:00",
+      "time": "2026-12-31T17:59:42+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:27:58+00:00",
+      "time": "2026-12-31T17:59:45+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:28:01+00:00",
+      "time": "2026-12-31T17:59:47+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:28:03+00:00",
+      "time": "2026-12-31T17:59:50+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:28:05+00:00",
+      "time": "2026-12-31T17:59:52+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:28:08+00:00",
+      "time": "2026-12-31T17:59:55+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:28:10+00:00",
+      "time": "2026-12-31T17:59:57+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:28:13+00:00",
+      "time": "2026-12-31T18:00:00+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:28:15+00:00",
+      "time": "2026-12-31T18:00:03+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:28:18+00:00",
+      "time": "2026-12-31T18:00:05+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:28:20+00:00",
+      "time": "2026-12-31T18:00:08+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:28:22+00:00",
+      "time": "2026-12-31T18:00:10+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:28:25+00:00",
+      "time": "2026-12-31T18:00:13+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:28:27+00:00",
+      "time": "2026-12-31T18:00:15+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:28:30+00:00",
+      "time": "2026-12-31T18:00:18+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:28:32+00:00",
+      "time": "2026-12-31T18:00:20+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:28:35+00:00",
+      "time": "2026-12-31T18:00:23+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:28:37+00:00",
+      "time": "2026-12-31T18:00:25+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:28:39+00:00",
+      "time": "2026-12-31T18:00:28+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:28:42+00:00",
+      "time": "2026-12-31T18:00:30+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:28:44+00:00",
+      "time": "2026-12-31T18:00:33+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:28:47+00:00",
+      "time": "2026-12-31T18:00:36+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:28:49+00:00",
+      "time": "2026-12-31T18:00:38+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:28:52+00:00",
+      "time": "2026-12-31T18:00:41+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:28:54+00:00",
+      "time": "2026-12-31T18:00:43+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:28:56+00:00",
+      "time": "2026-12-31T18:00:46+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:28:59+00:00",
+      "time": "2026-12-31T18:00:48+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:29:01+00:00",
+      "time": "2026-12-31T18:00:51+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:29:04+00:00",
+      "time": "2026-12-31T18:00:53+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:29:06+00:00",
+      "time": "2026-12-31T18:00:56+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:29:09+00:00",
+      "time": "2026-12-31T18:00:58+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:29:11+00:00",
+      "time": "2026-12-31T18:01:01+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:29:13+00:00",
+      "time": "2026-12-31T18:01:04+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:29:16+00:00",
+      "time": "2026-12-31T18:01:06+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:29:18+00:00",
+      "time": "2026-12-31T18:01:09+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:29:21+00:00",
+      "time": "2026-12-31T18:01:11+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:29:23+00:00",
+      "time": "2026-12-31T18:01:14+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:29:26+00:00",
+      "time": "2026-12-31T18:01:16+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:29:28+00:00",
+      "time": "2026-12-31T18:01:19+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:29:31+00:00",
+      "time": "2026-12-31T18:01:21+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:29:33+00:00",
+      "time": "2026-12-31T18:01:24+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:29:35+00:00",
+      "time": "2026-12-31T18:01:26+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:29:38+00:00",
+      "time": "2026-12-31T18:01:29+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:29:40+00:00",
+      "time": "2026-12-31T18:01:31+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:29:43+00:00",
+      "time": "2026-12-31T18:01:34+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:29:45+00:00",
+      "time": "2026-12-31T18:01:37+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:29:48+00:00",
+      "time": "2026-12-31T18:01:39+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:29:50+00:00",
+      "time": "2026-12-31T18:01:42+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:29:52+00:00",
+      "time": "2026-12-31T18:01:44+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:29:55+00:00",
+      "time": "2026-12-31T18:01:47+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:29:57+00:00",
+      "time": "2026-12-31T18:01:49+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:30:00+00:00",
+      "time": "2026-12-31T18:01:52+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:30:02+00:00",
+      "time": "2026-12-31T18:01:54+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:30:05+00:00",
+      "time": "2026-12-31T18:01:57+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:30:07+00:00",
+      "time": "2026-12-31T18:01:59+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:30:09+00:00",
+      "time": "2026-12-31T18:02:02+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:30:12+00:00",
+      "time": "2026-12-31T18:02:05+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:30:14+00:00",
+      "time": "2026-12-31T18:02:07+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:30:17+00:00",
+      "time": "2026-12-31T18:02:10+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:30:19+00:00",
+      "time": "2026-12-31T18:02:12+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:30:22+00:00",
+      "time": "2026-12-31T18:02:15+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:30:24+00:00",
+      "time": "2026-12-31T18:02:17+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:30:26+00:00",
+      "time": "2026-12-31T18:02:20+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:30:29+00:00",
+      "time": "2026-12-31T18:02:22+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
     },
     {
-      "time": "2026-12-31T12:30:33+00:00",
+      "time": "2026-12-31T18:02:25+00:00",
       "equity": 0.0,
       "balance": 0.0,
       "drawdown_pct": 0.0
@@ -8694,9 +8805,9 @@
     "kind": "trade",
     "error": null,
     "errors": [],
-    "started_at": "2026-12-31T12:30:32+00:00",
-    "finished_at": "2026-12-31T12:30:33+00:00",
-    "duration_ms": 420,
+    "started_at": "2026-12-31T18:02:24+00:00",
+    "finished_at": "2026-12-31T18:02:25+00:00",
+    "duration_ms": 530,
     "actions": 5
   },
   "check": {
@@ -9627,6 +9738,18 @@
       "reason": "basket_trail",
       "profit": 2.82,
       "peak": 4.8,
+      "external": false
+    },
+    {
+      "time": "2026-12-18T14:32:32+00:00",
+      "symbol": "NZDUSD",
+      "side": "SELL",
+      "levels": 1,
+      "volume": 0.01,
+      "entry": 0.5348,
+      "reason": "swing_reversal",
+      "profit": -0.28,
+      "peak": null,
       "external": false
     }
   ],
